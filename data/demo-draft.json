@@ -1,0 +1,59 @@
+{
+  "draft": {
+    "basics": {
+      "full_name": "Mira Rao",
+      "headline": "Computer science student",
+      "email": "mira@example.com",
+      "phone": "",
+      "location": "Hyderabad, India",
+      "linkedin": "",
+      "github": "",
+      "website": "",
+      "summary": "I build practical tools for student communities and enjoy working with data."
+    },
+    "education": [
+      {
+        "institution": "Horizon Institute of Technology",
+        "degree": "B.Tech",
+        "field": "Computer Science",
+        "start_year": "2024",
+        "end_year": "2028",
+        "grade": "",
+        "source_quote": "Horizon Institute of Technology"
+      }
+    ],
+    "skills": [
+      {
+        "category": "Development",
+        "items": [
+          "React",
+          "Python",
+          "JavaScript"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Campus Pulse",
+        "description": "An attendance dashboard for student clubs.",
+        "tech_stack": [
+          "React",
+          "Python"
+        ],
+        "role": "Developer",
+        "highlights": [
+          "Grouped event attendance by club."
+        ],
+        "links": {
+          "github": "",
+          "live": ""
+        },
+        "source_quote": "Campus Pulse"
+      }
+    ],
+    "experience": [],
+    "achievements": [],
+    "extraction_notes": []
+  },
+  "text": "Fictional sample résumé\nMira Rao\nmira@example.com\nHyderabad, India\nB.Tech in Computer Science, Horizon Institute of Technology, 2024–2028\nSkills: React, Python, JavaScript\nCampus Pulse — Developer\nAn attendance dashboard for student clubs. Grouped event attendance by club."
+}

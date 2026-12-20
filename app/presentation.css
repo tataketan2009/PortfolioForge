@@ -1,0 +1,122 @@
+/* Resume designs */
+.resume-document[data-resume-style="executive"] { font-family: Georgia, "Times New Roman", serif; }
+.resume-document[data-resume-style="executive"] .resume-header { text-align: center; border-bottom: 3px double #646052; }
+.resume-document[data-resume-style="executive"] .resume-header h1,
+.resume-document[data-resume-style="executive"] .resume-body h2,
+.resume-document[data-resume-style="executive"] .resume-body h3 { font-family: Georgia, "Times New Roman", serif; }
+.resume-document[data-resume-style="compact"] { font-size: 13px; }
+.resume-document[data-resume-style="compact"] .resume-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.resume-document[data-resume-style="compact"] .resume-body section[data-section="profile"],
+.resume-document[data-resume-style="compact"] .resume-body section[data-section="experience"],
+.resume-document[data-resume-style="compact"] .resume-body section[data-section="projects"] { grid-column: 1 / -1; }
+.resume-document[data-resume-style="atelier"] .resume-header { background: #f4e1d1; padding: 20px; border: 0; border-left: 7px solid #a35432; }
+.resume-document[data-resume-style="atelier"] .resume-header h1 { font-family: Georgia, serif; font-weight: 400; }
+.resume-document[data-resume-style="atelier"] .resume-body h2 { color: #884322; border-color: #d9b5a0; }
+.resume-document[data-resume-style="technical"] .resume-header { border-bottom: 3px solid #206e68; }
+.resume-document[data-resume-style="technical"] .resume-header h1,
+.resume-document[data-resume-style="technical"] .resume-body h2 { font-family: Consolas, "Courier New", monospace; }
+.resume-document[data-resume-style="technical"] .resume-body h2 { color: #17635c; letter-spacing: 0; }
+.resume-document[data-density="compact"] .resume-body section { margin-bottom: 9px; }
+.resume-document[data-density="compact"] .resume-item { margin-bottom: 6px; }
+.resume-document[data-density="spacious"] .resume-body section { margin-bottom: 26px; }
+.resume-document[data-density="spacious"] .resume-item { margin-bottom: 18px; }
+.resume-document[data-custom-accent="true"] .resume-header,
+.resume-document[data-custom-accent="true"] .resume-body h2 { border-color: var(--custom-accent); }
+.resume-document[data-custom-accent="true"] .resume-body h2 { color: #22252b; border-bottom: 2px solid var(--custom-accent); }
+.resume-document[data-custom-accent="true"][data-resume-style="creative"],
+.resume-document[data-custom-accent="true"][data-resume-style="atelier"] .resume-header { border-left-color: var(--custom-accent); }
+.resume-document[data-font="sans"], .resume-document[data-font="sans"] .resume-header h1,
+.resume-document[data-font="sans"] .resume-body h2, .resume-document[data-font="sans"] .resume-body h3 { font-family: Arial, Helvetica, sans-serif; }
+.resume-document[data-font="serif"], .resume-document[data-font="serif"] .resume-header h1,
+.resume-document[data-font="serif"] .resume-body h2, .resume-document[data-font="serif"] .resume-body h3 { font-family: Georgia, "Times New Roman", serif; }
+.resume-document[data-font="mono"], .resume-document[data-font="mono"] .resume-header h1,
+.resume-document[data-font="mono"] .resume-body h2, .resume-document[data-font="mono"] .resume-body h3 { font-family: Consolas, "Courier New", monospace; }
+
+/* Portfolio designs */
+.portfolio-theme[data-theme="aurora"] {
+  --paper: #0e211e; --ink: #e5f6ed; --muted: #a0bdb1; --line: #335449; --accent: #75e3b0;
+  background: radial-gradient(ellipse at 80% 0%, #20483b, transparent 45%), var(--paper);
+}
+.portfolio-theme[data-theme="aurora"] .brand-mark,
+.portfolio-theme[data-theme="aurora"] .portrait-frame,
+.portfolio-theme[data-theme="aurora"] .art-0 { background: #64dca7; }
+.portfolio-theme[data-theme="aurora"] .wave-field { stroke: #164e3c; }
+.portfolio-theme[data-theme="aurora"] .portrait-frame::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(#164e3c55 1px, transparent 1px), linear-gradient(90deg, #164e3c55 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.portfolio-theme[data-theme="aurora"] .art-1 { background: #b8e8cf; }
+.portfolio-theme[data-theme="mono"] {
+  --paper: #171717; --ink: #f5f3ed; --muted: #adadad; --line: #454545; --accent: #d9d9d9;
+  background: var(--paper);
+}
+.portfolio-theme[data-theme="mono"] .brand-mark,
+.portfolio-theme[data-theme="mono"] .portrait-frame,
+.portfolio-theme[data-theme="mono"] .art-0 { background: #d9d9d4; color: #171717; }
+.portfolio-theme[data-theme="mono"] .wave-field { stroke: #424242; }
+.portfolio-theme[data-theme="mono"] .hero-heading h1 { font-family: "Courier New", monospace; letter-spacing: -.09em; }
+.portfolio-theme[data-theme="mono"] .art-1 { background: #a4a4a4; }
+.portfolio-theme[data-theme="sunset"] {
+  --paper: #24161c; --ink: #fff0e8; --muted: #d5b3ad; --line: #5d3b43; --accent: #ffad89;
+  background: radial-gradient(ellipse at 78% 8%, #512632, transparent 38%), var(--paper);
+}
+.portfolio-theme[data-theme="sunset"] .brand-mark,
+.portfolio-theme[data-theme="sunset"] .art-0 { background: #f27755; }
+.portfolio-theme[data-theme="sunset"] .portrait-frame, .portfolio-theme[data-theme="sunset"] .art-1 { background: linear-gradient(135deg, #e55365, #f8ad60); }
+.portfolio-theme[data-theme="sunset"] .wave-field { stroke: #752b35; }
+.portfolio-theme[data-theme="sunset"] .portrait-image { border-radius: 48% 48% 0 0; }
+.portfolio-theme[data-theme="sunset"] .project-art { border-radius: 22px; }
+.portfolio-theme[data-theme="gallery"] {
+  --paper: #20221f; --ink: #f0efe5; --muted: #b7baaa; --line: #4d5146; --accent: #d4dc91;
+  background: var(--paper);
+}
+.portfolio-theme[data-theme="gallery"] .brand-mark,
+.portfolio-theme[data-theme="gallery"] .art-0 { background: #c9d579; color: #20221f; }
+.portfolio-theme[data-theme="gallery"] .portrait-frame { background: #a7b363; border: 12px solid #34382c; }
+.portfolio-theme[data-theme="gallery"] .portrait-image { inset: 8% 9% 8% auto; width: 40%; border: 5px solid #e1dfc8; }
+.portfolio-theme[data-theme="gallery"] .wave-field { stroke: #424b25; }
+.portfolio-theme[data-theme="gallery"] .project-art { aspect-ratio: 1.5; border: 8px solid #34382c; }
+.portfolio-theme[data-theme="mono"] .project-grid { grid-template-columns: 1fr; }
+.portfolio-theme[data-theme="mono"] .project-art { aspect-ratio: 3.5; }
+.portfolio-theme[data-theme="aurora"] .wordmark-dot,
+.portfolio-theme[data-theme="mono"] .wordmark-dot,
+.portfolio-theme[data-theme="sunset"] .wordmark-dot,
+.portfolio-theme[data-theme="gallery"] .wordmark-dot { color: var(--accent); }
+.portfolio-theme[data-theme="aurora"] .nav-links a,
+.portfolio-theme[data-theme="mono"] .nav-links a,
+.portfolio-theme[data-theme="sunset"] .nav-links a,
+.portfolio-theme[data-theme="gallery"] .nav-links a { border-color: var(--line); }
+.portfolio-theme[data-custom-accent="true"] { --accent: var(--custom-accent); }
+.portfolio-theme[data-custom-accent="true"] .wordmark-dot,
+.portfolio-theme[data-custom-accent="true"] .status-dot { color: var(--accent); }
+.portfolio-theme[data-custom-accent="true"] .status-dot,
+.portfolio-theme[data-custom-accent="true"] .brand-mark { background: var(--accent); }
+.portfolio-theme[data-custom-accent="true"] .portrait-frame,
+.portfolio-theme[data-custom-accent="true"] .art-0 { background: var(--accent); }
+.portfolio-theme[data-custom-accent="true"] .wave-field { stroke: #20202b; }
+.portfolio-theme[data-font="sans"] h1, .portfolio-theme[data-font="sans"] h2, .portfolio-theme[data-font="sans"] h3,
+.portfolio-theme[data-font="sans"] .hero-heading h1 { font-family: Arial, Helvetica, sans-serif; }
+.portfolio-theme[data-font="serif"] h1, .portfolio-theme[data-font="serif"] h2, .portfolio-theme[data-font="serif"] h3,
+.portfolio-theme[data-font="serif"] .hero-heading h1 { font-family: Georgia, "Times New Roman", serif; }
+.portfolio-theme[data-font="mono"] h1, .portfolio-theme[data-font="mono"] h2, .portfolio-theme[data-font="mono"] h3,
+.portfolio-theme[data-font="mono"] .hero-heading h1 { font-family: Consolas, "Courier New", monospace; }
+.portfolio-theme[data-density="compact"] .editorial-hero { padding-top: 20px; padding-bottom: 18px; }
+.portfolio-theme[data-density="compact"] .work-section,
+.portfolio-theme[data-density="compact"] .home-about,
+.portfolio-theme[data-density="compact"] .home-contact { padding-top: 22px; padding-bottom: 28px; }
+.portfolio-theme[data-density="spacious"] .editorial-hero { padding-top: 70px; padding-bottom: 60px; }
+.portfolio-theme[data-density="spacious"] .work-section,
+.portfolio-theme[data-density="spacious"] .home-about,
+.portfolio-theme[data-density="spacious"] .home-contact { padding-top: 70px; padding-bottom: 90px; }
+.portfolio-theme[data-hero="centered"] .hero-heading,
+.portfolio-theme[data-hero="centered"] .hero-copy { text-align: center; }
+.portfolio-theme[data-hero="centered"] .hero-heading .eyebrow { justify-content: center; }
+.portfolio-theme[data-hero="centered"] .editorial-hero .hero-copy { grid-column: 1 / -1; align-items: center; border: 1px solid var(--line); }
+.portfolio-theme[data-hero="centered"] .hero-portrait { grid-column: 1 / -1; }
+.portfolio-theme[data-hero="portrait-left"] .hero-with-portrait .hero-portrait { grid-column: 1; grid-row: 2; }
+.portfolio-theme[data-hero="portrait-left"] .hero-with-portrait .hero-copy { grid-column: 2; grid-row: 2; border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .portfolio-theme[data-hero="portrait-left"] .hero-with-portrait .hero-portrait,
+  .portfolio-theme[data-hero="portrait-left"] .hero-with-portrait .hero-copy { grid-column: 1; grid-row: auto; }
+}

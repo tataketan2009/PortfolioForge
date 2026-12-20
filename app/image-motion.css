@@ -1,0 +1,85 @@
+.image-motion { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
+.motion-parallax-layer, .motion-content { width: 100%; height: 100%; }
+.motion-content { transform-origin: center; }
+.image-motion[data-trigger="parallax"] .motion-parallax-layer { transform: translateY(var(--parallax-y, 0px)) scale(1.1); }
+.image-motion[data-state="pending"] .motion-content { opacity: 0; }
+.image-motion[data-state="playing"] .motion-content {
+  animation-duration: var(--motion-duration); animation-delay: var(--motion-delay);
+  animation-timing-function: cubic-bezier(.2,.7,.2,1); animation-fill-mode: both;
+}
+.image-motion[data-effect$="-up"] { --from-x: 0%; --from-y: 28%; --slide-x: 0%; --slide-y: 100%; }
+.image-motion[data-effect$="-down"] { --from-x: 0%; --from-y: -28%; --slide-x: 0%; --slide-y: -100%; }
+.image-motion[data-effect$="-left"] { --from-x: -28%; --from-y: 0%; --slide-x: -100%; --slide-y: 0%; }
+.image-motion[data-effect$="-right"] { --from-x: 28%; --from-y: 0%; --slide-x: 100%; --slide-y: 0%; }
+.image-motion[data-effect^="fade"][data-state="playing"] .motion-content { animation-name: image-fade; }
+.image-motion[data-effect^="slide"][data-state="playing"] .motion-content { animation-name: image-slide; }
+.image-motion[data-effect^="bounce"][data-state="playing"] .motion-content { animation-name: image-bounce; }
+@keyframes image-fade { from { opacity: 0; transform: translate(var(--from-x, 0), var(--from-y, 0)); } to { opacity: 1; transform: none; } }
+@keyframes image-slide { from { opacity: .65; transform: translate(var(--slide-x, 0), var(--slide-y, 0)); } to { opacity: 1; transform: none; } }
+@keyframes image-bounce {
+  0% { opacity: 0; transform: translate(var(--slide-x, 0), var(--slide-y, 0)); }
+  65% { opacity: 1; transform: translate(calc(var(--slide-x, 0%) * -.08), calc(var(--slide-y, 0%) * -.08)); }
+  82% { transform: translate(calc(var(--slide-x, 0%) * .03), calc(var(--slide-y, 0%) * .03)); }
+  100% { opacity: 1; transform: none; }
+}
+.image-motion[data-effect="zoom-in"][data-state="playing"] .motion-content { animation-name: image-zoom-in; }
+.image-motion[data-effect="zoom-out"][data-state="playing"] .motion-content { animation-name: image-zoom-out; }
+.image-motion[data-effect="pop"][data-state="playing"] .motion-content { animation-name: image-pop; }
+.image-motion[data-effect="ken-burns"][data-state="playing"] .motion-content { animation-name: image-ken; }
+@keyframes image-zoom-in { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+@keyframes image-zoom-out { from { opacity: 0; transform: scale(1.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes image-pop { 0% { opacity: 0; transform: scale(.55); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes image-ken { from { opacity: .5; transform: scale(1.28) translate(-2%, 2%); } to { opacity: 1; transform: scale(1); } }
+.image-motion[data-effect="clip"][data-state="playing"] .motion-content { animation-name: image-clip; }
+.image-motion[data-effect="curtain"][data-state="playing"] .motion-content { animation-name: image-curtain; }
+.image-motion[data-effect="iris"][data-state="playing"] .motion-content { animation-name: image-iris; }
+.image-motion[data-effect="shutter"][data-state="playing"] .motion-content {
+  animation-name: image-shutter;
+  mask-image: repeating-linear-gradient(to bottom, #000 0 var(--shutter-open), transparent var(--shutter-open) 12.5%);
+}
+@keyframes image-clip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes image-curtain { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+@keyframes image-iris { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@property --shutter-open { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes image-shutter { from { --shutter-open: 0%; } to { --shutter-open: 12.5%; } }
+.image-motion[data-effect="flip-x"][data-state="playing"] .motion-content { animation-name: image-flip-x; }
+.image-motion[data-effect="flip-y"][data-state="playing"] .motion-content { animation-name: image-flip-y; }
+.image-motion[data-effect="rotate"][data-state="playing"] .motion-content { animation-name: image-rotate; }
+.image-motion[data-effect="tilt"][data-state="playing"] .motion-content { animation-name: image-tilt; }
+@keyframes image-flip-x { from { opacity: 0; transform: perspective(800px) rotateX(85deg); } to { opacity: 1; transform: perspective(800px) rotateX(0); } }
+@keyframes image-flip-y { from { opacity: 0; transform: perspective(800px) rotateY(-85deg); } to { opacity: 1; transform: perspective(800px) rotateY(0); } }
+@keyframes image-rotate { from { opacity: 0; transform: rotate(-25deg) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes image-tilt { from { opacity: 0; transform: skew(-15deg, 8deg) translateY(15%); } to { opacity: 1; transform: none; } }
+.image-motion[data-effect="blur"][data-state="playing"] .motion-content { animation-name: image-blur; }
+.image-motion[data-effect="glitch"][data-state="playing"] .motion-content { animation-name: image-glitch; }
+.image-motion[data-effect="dissolve"][data-state="playing"] .motion-content { animation-name: image-dissolve; }
+@keyframes image-blur { from { opacity: 0; filter: blur(18px); transform: scale(1.04); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes image-glitch {
+  0% { opacity: 0; transform: translateX(-8%); filter: hue-rotate(90deg); }
+  25% { opacity: 1; transform: translateX(5%); clip-path: inset(10% 0 45%); }
+  50% { transform: translateX(-4%); clip-path: inset(42% 0 10%); filter: hue-rotate(-70deg); }
+  75% { transform: translateX(2%); clip-path: inset(0); }
+  100% { opacity: 1; transform: none; filter: none; clip-path: inset(0); }
+}
+@keyframes image-dissolve {
+  0% { opacity: 0; filter: blur(14px); clip-path: polygon(50% 50%,50% 50%,50% 50%,50% 50%); }
+  55% { opacity: .85; filter: blur(5px); clip-path: polygon(0 12%,80% 0,100% 58%,72% 100%,10% 90%); }
+  100% { opacity: 1; filter: none; clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+}
+.image-motion:is([data-effect="particles"],[data-effect="pixels"],[data-effect="dispersion"])[data-state="playing"] .motion-content {
+  animation-name: image-fade;
+}
+.image-motion[data-particle-ready="true"] .motion-content { opacity: 0 !important; animation: none !important; }
+.motion-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.portrait-image:has(.image-motion) { animation: none; }
+.portrait-image .motion-content img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.project-art .motion-content { display: grid; place-items: center; }
+.project-art .project-photo { width: 100%; height: 100%; object-fit: cover; }
+.project-detail-image { width: min(100%, 900px); aspect-ratio: 16 / 9; overflow: hidden; margin: 28px 0; }
+.project-detail-image img { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) {
+  .image-motion .motion-content { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  .image-motion .motion-parallax-layer { transform: none !important; }
+  .motion-particles { display: none; }
+  .image-motion[data-particle-ready="true"] .motion-content { opacity: 1 !important; }
+}

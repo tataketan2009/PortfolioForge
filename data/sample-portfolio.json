@@ -1,0 +1,83 @@
+{
+  "basics": {
+    "full_name": "Aarav Sharma",
+    "headline": "Data science student & developer",
+    "email": "aarav@example.com",
+    "location": "Hyderabad, India",
+    "summary": "I turn curious questions into useful digital tools. My work explores data, thoughtful interfaces, and the small details that make software feel human."
+  },
+  "education": [
+    {
+      "institution": "Horizon Institute of Technology",
+      "degree": "B.Tech",
+      "field": "Computer Science",
+      "start_year": "2024",
+      "end_year": "2028"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Development",
+      "items": [
+        "JavaScript",
+        "React",
+        "Python"
+      ]
+    },
+    {
+      "category": "Data",
+      "items": [
+        "Pandas",
+        "SQL",
+        "Data visualization"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Campus Pulse",
+      "description": "A dashboard that helps student clubs understand event participation and plan their next gathering.",
+      "tech_stack": [
+        "React",
+        "Python"
+      ],
+      "category": "Product design",
+      "year": "2026",
+      "slug": "campus-pulse",
+      "highlights": [
+        "Designed a participation overview for student organizers.",
+        "Grouped event attendance by date and club."
+      ]
+    },
+    {
+      "title": "Rainfall Atlas",
+      "description": "An interactive exploration of regional rainfall patterns built from public weather datasets.",
+      "tech_stack": [
+        "Python",
+        "Plotly"
+      ],
+      "category": "Data visualization",
+      "year": "2026",
+      "slug": "rainfall-atlas",
+      "highlights": [
+        "Prepared regional weather data for interactive charts.",
+        "Added comparisons across months."
+      ]
+    },
+    {
+      "title": "Study Ledger",
+      "description": "A lightweight study tracker for planning sessions and reflecting on weekly progress.",
+      "tech_stack": [
+        "JavaScript",
+        "CSS"
+      ],
+      "category": "Web application",
+      "year": "2025",
+      "slug": "study-ledger",
+      "highlights": [
+        "Created a weekly planning view.",
+        "Added a simple reflection log."
+      ]
+    }
+  ]
+}
