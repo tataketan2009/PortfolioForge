@@ -52,11 +52,16 @@ export default function TemplateGallery({ kind, theme, presentation, onPresentat
         <p>Each layout changes image placement, navigation, type hierarchy and the project grid. Flagship layouts include their own default and exclusive colour themes.</p>
       </div>
       <div className="layout-grid" role="group" aria-label="Portfolio layouts">
-        {portfolioLayouts.map(([id, label, description]) => {
+        {portfolioLayouts.map(([id, label, description], index) => {
           const selected = activeLayout === id;
+          const exclusiveCount = themesForLayout(id).length;
           return <button key={id} type="button" className={`layout-card layout-${id}`} aria-pressed={selected}
             onClick={() => selectLayout(id)}>
-            <span className="layout-thumb" aria-hidden="true">{layoutSketches[id]}</span>
+            <span className="layout-thumb" aria-hidden="true">
+              <span className="thumb-number">{String(index + 1).padStart(2, "0")}</span>
+              {exclusiveCount > 0 && <span className="layout-badge">{exclusiveCount} themes</span>}
+              {layoutSketches[id]}
+            </span>
             <span className="template-caption"><strong>{label}</strong><span>{description}</span>{selected && <b>Selected ✓</b>}</span>
           </button>;
         })}

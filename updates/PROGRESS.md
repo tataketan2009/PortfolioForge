@@ -381,3 +381,9 @@
 - Made `.live-draft-preview` a sticky flex column (`top: 16px`, `max-height: calc(100vh - 32px)`) with a pinned translucent toolbar, hairline divider, subtle elevation, `overscroll-behavior: contain`, thin scrollbar styling, and crisp `:focus-visible` outlines on the device toggle.
 - Raised narrow-screen preview height slightly (`min-height: 220px`, `max-height: 38vh`) for easier mobile/tablet editing.
 - Verification: `npm test` passed **36/36**.
+
+## 2026-12-22 - Template gallery card polish
+
+- Added `01`–`12` index numbers and frosted `N themes` pill badges on layout cards that include exclusive colour themes in `components/TemplateGallery.js`.
+- Polished `.template-card` and `.layout-card` in `app/studio/workflow.css` with consistent card heights, smooth hover lift (`translateY(-4px)` + shadow), and crisp `:focus-visible` keyboard outlines.
+- Verification: `npm test` passed **36/36**.
