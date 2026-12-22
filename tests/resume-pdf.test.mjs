@@ -39,3 +39,17 @@ test("all 15 visual design styles render valid styled PDFs", () => {
     assert.ok(text.includes("0 0 595.28 841.89 re f Q"), `${designStyle}: draws full-page backdrop`);
   }
 });
+
+test("styled PDFs include clickable link annotations and style-matched Type1 fonts", () => {
+  const edText = new TextDecoder("latin1").decode(
+    buildResumePdfBytes(draft, { theme: "classic", presentation: { designStyle: "editorial" }, showEmail: true, showLinks: true })
+  );
+  assert.ok(edText.includes("/Subtype /Link"), "includes clickable PDF link annotation");
+  assert.ok(edText.includes("/F4 22 Tf"), "uses Times-Bold serif heading for editorial style");
+  assert.ok(edText.includes("/F3 "), "uses Times-Roman serif body for editorial style");
+
+  const cpText = new TextDecoder("latin1").decode(
+    buildResumePdfBytes(draft, { theme: "technical", presentation: { designStyle: "cyberpunk" }, showEmail: true, showLinks: true })
+  );
+  assert.ok(cpText.includes("/F6 22 Tf"), "uses Courier-Bold mono heading for cyberpunk style");
+});

@@ -362,3 +362,9 @@
 - Added `tests/resume-pdf.test.mjs` and `tests/public-links.test.mjs` into the `npm test` script in `package.json`.
 - Generated and structurally verified a Glassmorphism PDF from `data/demo-draft.json` (`8,727` bytes, `1` page, `4` ambient orbs, `5` translucent frosted cards, `5` borders, valid `%PDF-1.4` header and `%%EOF`).
 - Verification: `npm test` passed **35/35**.
+
+## 2026-12-22 - PDF layout fidelity upgrade (clickable links, Type1 fonts, minimalism dividers)
+
+- Upgraded `lib/resume-pdf.mjs` with clickable PDF `/Subtype /Link` URI annotations (project GitHub/live URLs + header `mailto:`), style-matched Type1 fonts (`Times-Roman`/`Times-Bold` for `editorial`, `Courier-Bold` headings for `cyberpunk`), and bottom-rule-only dividers for `minimalism`.
+- Added test coverage in `tests/resume-pdf.test.mjs` verifying link annotations, serif fonts on `editorial`, and mono headings on `cyberpunk`.
+- Verification: `npm test` passed **36/36**.
