@@ -1,0 +1,28 @@
+.account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.account-card-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-card-action {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.account-card .studio-button {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .account-card {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

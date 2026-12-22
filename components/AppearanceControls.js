@@ -1,5 +1,5 @@
 "use client";
-import { defaultPresentation, moveSection, sectionKeys, sectionLabels } from "../lib/presentation.mjs";
+import { defaultPresentation, moveSection, sectionKeys, sectionLabels, portfolioLayouts, portfolioLayoutId } from "../lib/presentation.mjs";
 import DesignStylePicker from "./DesignStylePicker";
 
 const colors = [["#315cff", "Blue"], ["#167b60", "Emerald"], ["#a04e83", "Orchid"], ["#bd492c", "Terracotta"], ["#6454b8", "Violet"]];
@@ -32,6 +32,12 @@ export default function AppearanceControls({ value, onChange, kind }) {
           <option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="spacious">Spacious</option>
         </select></label>
       </fieldset>
+      {kind === "portfolio" && <fieldset><legend>Portfolio layout</legend>
+        <label className="studio-field"><span>Structural layout</span><select value={portfolioLayoutId(value.portfolioLayout)} onChange={event => update("portfolioLayout", event.target.value)}>
+          {portfolioLayouts.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select></label>
+        <p className="control-hint">Changes navigation, image placement and the project grid.</p>
+      </fieldset>}
       {kind === "portfolio" && <fieldset><legend>Hero layout</legend>
         <label className="studio-field"><span>Arrangement</span><select value={value.hero} onChange={event => update("hero", event.target.value)}>
           <option value="default">Template default</option><option value="centered">Centered</option><option value="portrait-left">Portrait on the left</option>

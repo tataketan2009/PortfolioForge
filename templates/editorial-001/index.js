@@ -66,15 +66,18 @@ export function PortfolioShell({ data, basePath = "", active, children, LinkComp
 
 function ProjectCard({ project, index, basePath, LinkComponent, imageMotion }) {
   const motion = project.image_effect ? { ...imageMotion, effect: project.image_effect } : imageMotion;
+  const art = <div className={`project-art art-${index % 3}`} aria-hidden={!project.image && motion?.trigger !== "click" ? true : undefined}>
+    <ImageMotion source={project.image} config={motion} index={index + 1} label={`Play animation for ${project.title}`}>
+      {project.image ? <img className="project-photo" src={project.image} alt={`Project image for ${project.title}`} /> : <ProjectVisual variant={index % 3} />}
+    </ImageMotion>
+    {!project.image && <span className="art-index">FIG. {String(index + 1).padStart(2, "0")}</span>}
+  </div>;
+  const clickToPlay = motion?.trigger === "click";
   return (
     <article className="project-card" data-reveal="">
+      {clickToPlay && art}
       <LinkComponent href={pagePath(basePath, `projects/${projectSlug(project)}`)} className="project-card-link">
-        <div className={`project-art art-${index % 3}`} aria-hidden={project.image ? undefined : true}>
-          <ImageMotion source={project.image} config={motion} index={index + 1}>
-            {project.image ? <img className="project-photo" src={project.image} alt={`Project image for ${project.title}`} /> : <ProjectVisual variant={index % 3} />}
-          </ImageMotion>
-          {!project.image && <span className="art-index">FIG. {String(index + 1).padStart(2, "0")}</span>}
-        </div>
+        {!clickToPlay && art}
         <div className="project-meta"><span>{project.category}</span><span>{project.year}</span></div>
         <h3>{project.title} <span className="card-arrow" aria-hidden="true">↗</span></h3>
       </LinkComponent>
@@ -108,7 +111,7 @@ export function Home({ data, basePath = "", LinkComponent = Link, portrait = "" 
         <div className="portrait-frame">
           <WaveField />
           <span className="portrait-coordinate" aria-hidden="true">PF / 001</span>
-          <div className="portrait-image"><ImageMotion source={portrait} config={data.image_motion}>
+          <div className="portrait-image" data-photo-color={data.photo_color === "color" ? "color" : "bw"}><ImageMotion source={portrait} config={data.image_motion} label="Play portrait animation">
             <img src={portrait} alt={portrait === SAMPLE_PORTRAIT ? "Illustrative sample portrait" : "Portfolio portrait"} />
           </ImageMotion></div>
         </div>
@@ -176,7 +179,7 @@ export function ProjectDetail({ project, data, basePath = "", LinkComponent = Li
     <h1>{project.title}<span className="wordmark-dot">.</span></h1>
     <p className="hero-intro">{project.description}</p>
     {project.image && <div className="project-detail-image">
-      <ImageMotion source={project.image} config={{ ...data?.image_motion, ...(project.image_effect ? { effect: project.image_effect } : {}) }}>
+      <ImageMotion source={project.image} config={{ ...data?.image_motion, ...(project.image_effect ? { effect: project.image_effect } : {}) }} label={`Play animation for ${project.title}`}>
         <img src={project.image} alt={`Project image for ${project.title}`} />
       </ImageMotion>
     </div>}

@@ -98,3 +98,228 @@
 - All 21 offline tests, the production build, studio HTTP checks and template HTTP checks passed.
 - Particle effects use actual images. Illustrated artwork falls back to a fade. Photos and settings reset on refresh. Every effect was not individually visually checked.
 - Next task remains Milestone 4, accounts and saved drafts, including durable image storage.
+
+## 2026-12-20 — Fix image animation preview
+
+- Found that the browser's reduced-motion preference disabled the sample and editor animations.
+- Enabled explicit playback in the testing previews and added an opt-in for image motion in the final portfolio.
+- Verified Iris playback and the opt-in in the browser with reduced motion enabled.
+- Final portfolios respect reduced motion by default. Settings still reset on refresh.
+- Next task remains accounts and secure saved drafts.
+
+## 2026-12-20 — Click-to-play images
+
+- Added a Click to play editor button and On Click image trigger.
+- Images can replay their selected effect on each click, with keyboard-accessible buttons. Project titles remain links.
+- Verified portrait and project playback in the live editor and portrait playback in the portfolio preview.
+- Manual playback works with reduced motion enabled. Drafts and settings still reset on refresh.
+- Next task remains student accounts and secure saved drafts.
+- All 23 offline tests and the production build passed.
+
+
+## 2026-12-20 — Private accounts and drafts
+
+- Added email/password account screens, confirmation callback and session refresh for Next.js.
+- Added private draft save/load with template, design, motion and visibility settings. Uploaded portraits and project images use a private Supabase bucket and owner-scoped paths.
+- Created a SQL migration with owner-based row and storage policies. Added setup instructions and offline draft validation tests.
+- All 26 offline tests and the production build passed. Hosted signup, storage and two-user isolation remain unverified because the selected organization is not connected. No changes were made to the Kirana Keeper project.
+- Next configure a separate Supabase project, apply the migration and verify two-account isolation before public publishing.
+
+## 2026-12-20 — Hosted Supabase setup
+
+- Connected the dedicated PortfolioForge project and configured its URL and publishable key in the ignored local environment file.
+- Applied the portfolio_drafts migration. Aligned the local migration version with the hosted history.
+- Verified RLS, the private image bucket and all owner policies. A rolled-back SQL test passed for owner updates and cross-user read, update and insert denial.
+- Security advisors reported no findings. Performance reported the new, currently unused owner index as informational.
+- All 26 offline tests, production build and studio HTTP checks passed.
+- Real email signup, confirmation and image upload still need a browser test. Configure the Supabase Auth site URL and callback allowlist before testing.
+- Next verify the account flow with two test accounts, then continue to public publishing.
+## 2026-12-20 — Account loading fix
+
+- Moved Supabase browser initialization into the client effect and used the local session for initial display.
+- Added a six-second fallback to show the sign-in form if session restoration stalls.
+- Account JSX parsed and all 26 offline tests passed. Browser verification was blocked by a tab connection timeout.
+- Next refresh the account page and verify sign-in in the browser.
+
+## 2026-12-20 — Account form recovery
+
+- Replaced the client-dependent account form with server-rendered sign-in and signup forms and server actions.
+- Confirmed Supabase Auth settings and health respond successfully, and email signup is enabled.
+- Verified the local page returns both form fields, invalid signup redirects to validation, and a synthetic invalid login returns the expected credentials error.
+- Real signup, email confirmation and a successful login still require testing with a user account.
+
+## 2026-12-20 — Confirmation recovery
+
+- Supabase reported one pending email confirmation. Added a resend form and clearer guidance.
+- Added a token-hash confirmation route for cross-browser links and fixed callback redirects to use the configured site origin.
+- Verified route parsing, the resend form response and fallback redirects. The hosted email template has not been changed; see the setup guide for optional configuration.
+
+## 2026-12-21 — Account card alignment
+
+- Moved Sign out and Open Studio to the right side of their respective cards. Narrow screens can wrap the action.
+- JSX and CSS parsing passed.
+
+## 2026-12-21 — Account inside Studio
+
+- Added an inline account and saved-drafts panel to Studio. Sign in, sign out and open drafts without a new tab.
+- Opening a saved draft prompts before replacing an active editor. Email confirmation returns to the Studio account panel.
+- JSX and CSS parsed successfully and all 26 offline tests passed. Signed-in browser interaction remains to be verified.
+
+## 2026-12-21 — Website sidebar and appearance
+
+- Added a site-wide menu drawer with Account and Settings sections.
+- Added dark/light appearance and four text sizes, stored in the current browser. Portfolio previews preserve their selected designs and print uses the default text scale.
+- Moved Studio account actions into the drawer while retaining the active editor. Saved drafts open in the current tab.
+- CSS and JSX checks, all 26 offline tests and the production build passed. Visual browser interaction remains to be verified.
+
+## 2026-12-21 — Studio sign-in gate verified (signed out)
+
+- Studio now requires a signed-in account server-side; signed-out visitors are redirected to `/?account=1&next=studio` with the account drawer open. `/account` redirects into the drawer, and `/api/resume` returns 401 when signed out.
+- Restarted the dev server, which had been running since 20 Dec 22:40. The old process served pages without hydrating (HMR websocket handshake failed, 404 resource), so the Menu button did nothing. Fresh server started on `127.0.0.1:3000` with `npm run dev -- -H 127.0.0.1 -p 3000`.
+- Headless Chromium (playwright-core) check passed 11/11: homepage dark/normal defaults, drawer opens on Settings, Light + Large apply (background and body font change), preferences persist across reload, Reset restores dark/normal, `/studio` gate opens the Account tab sign-in form, `/account` redirect, invalid login shows "Could not sign in. Check your email and password." and stays signed out, signed-out upload API returns 401.
+- Signed-in flow (login, saved drafts list, opening a draft in place, replace-editor prompt, sign out) is still unverified. Supabase email confirmation is required (`mailer_autoconfirm` is false), so a confirmed test account is needed. Live AI, print output and every design/style still not individually inspected.
+- Next task: verify the signed-in flow with a confirmed test account in the browser, then continue to public publishing. All 26 offline tests passed.
+
+## 2026-12-21 — Studio entry link and sign-out drawer
+
+- Fixed the "Open Portfolio Studio" link: it uses client-side navigation, so `SiteSidebar`'s mount-only URL check never ran. Added a Suspense-wrapped `useSearchParams` watcher (`SidebarRouteSync`) that opens the Account drawer whenever `?account=1` appears during navigation.
+- Signing out now reopens the Account drawer (Sign in / Create account) instead of closing it, and lands on `/?account=1`.
+- Headless Chromium checks passed 12/12, including a real click on "Open Portfolio Studio" from the homepage: lands on `/?account=1&next=studio`, drawer open on Account tab with both Sign in and Create account buttons.
+- All 26 offline tests, the production build and `npm run check:studio` passed. Dev server restarted on `127.0.0.1:3000` after the build.
+- Still unverified: signing out inside a real signed-in session (no test credentials in `.env.local` yet), signed-in drafts flow, live AI, print output.
+
+## 2026-12-21 — Login-first entry, editor after sign-in
+
+- `/` is now a direct login / sign-up page (`components/LoginLanding.js`, `app/login.css`) instead of the sample portfolio. It is dynamic: an already signed-in visitor is redirected to `/studio`; the account panel is visible directly, with no floating menu on `/`.
+- Signing in from `/` opens `/studio` (the portfolio editor). Signing in from the drawer on any other page also goes to `/studio`. Signing out sends the user to `/` (the login page).
+- `/studio` and `/account` signed-out redirects now go to `/`; confirmation failure goes to `/?confirmation=failed`; auth callback/confirm successes go to `/studio`.
+- The sample template moved from `/` (and `/about`, `/projects`, `/projects/[slug]`, `/contact`) to `/sample`, `/sample/about`, `/sample/projects`, `/sample/projects/[slug]`, `/sample/contact`. `SamplePortfolio` now passes `basePath="/sample"` so sample navigation stays inside `/sample`. `scripts/check-template.cjs` checks the `/sample` routes; `scripts/check-studio.mjs` expects the `/` redirect.
+- Headless Chromium login-first checks passed 14/14: login/signup form directly on `/`, no sample or menu trigger on `/`, `/account` and `/studio` signed-out redirects to `/`, confirmation-failed message, invalid login error, `/sample` routes and nav links, sample project detail and contact pages, drawer menu still available on sample pages.
+- All 26 offline tests, the production build, `check-template --http` (7 pages + 404) and `check:studio` passed. Dev server restarted on `127.0.0.1:3000`.
+- Still unverified: a real signed-in login redirecting to `/studio`, saved drafts flow, sign-out from a live session, live AI, print output.
+
+## 2026-12-21 — Signed-in flow verified with real account
+
+- User supplied a confirmed Supabase test account; `PORTFOLIOFORGE_TEST_EMAIL` and `PORTFOLIOFORGE_TEST_PASSWORD` were appended to `.env.local` (git-ignored via `.env*`). Values are not recorded in logs.
+- Headless Chromium signed-in check passed 11/11: sign in on `/` opens `/studio`; signed-in `/` redirects to `/studio`; "Try fictional example" → "Edit information" → edit Full name → "Save private draft" reports "Draft saved to your account." with `?draft=<id>`; drawer "Account / drafts" shows the email and the draft; "Open draft" while editing shows the replace-editor warning; "Replace editor contents" loads the draft in place with the saved edit and `?draft=<id>` (no `account` param); re-save updates the single row instead of duplicating; "Sign out" returns to `/` with the login form and no menu button; the old `/studio?draft=<id>` link redirects to login after sign-out; the draft row returns 401 with only the public key.
+- `node --env-file=.env.local scripts/check-studio.mjs` passed with credentials: Studio gate, PDF/DOCX uploads, cross-origin rejection and disabled AI. (`npm run check:studio` alone skips the signed-in part unless `PORTFOLIOFORGE_TEST_*` are in the process env, and it also needs `NEXT_PUBLIC_SUPABASE_*` in the process env — use `node --env-file=.env.local scripts/check-studio.mjs`.)
+- Test draft was deleted from the account afterwards; no leftover data.
+- Not yet verified: live AI mode (needs OpenAI key), print/PDF output, every template/design and image-animation option, browser-side visual polish of the login page on mobile widths beyond CSS review.
+- Next task: public publishing, or continue polishing the studio workflow.
+
+## 2026-12-21 — Preview résumé / portfolio blank-screen fix
+
+- Reported: clicking "Preview résumé →" or "Preview portfolio →" appeared to do nothing. Root cause: the preview branch in `components/PortfolioStudio.js` wrapped the shared `accountHeader` in `<div className="studio">`, and `app/studio/studio.css` gives `.studio` `min-height: 100vh`. That pushed the actual preview one full screen below the fold, so the user only saw the top bar and a blank dark area.
+- Fix: the preview stage now wraps the header in `<header className="studio-preview-header">` (no full-height class) and both previews' Back buttons use a shared `backToReview()` that clears errors, returns to the edit stage and scrolls to top. Added `.studio-preview-header { color: var(--ink); }` to `app/studio/studio.css`.
+- Headless Chromium check passed 4/4 (no console/page errors): Preview résumé shows the white résumé sheet at the top of the viewport (docTop=165 at 1280×900), Back to editing returns to the editor; Preview portfolio shows the portfolio toolbar and hero at the top (barTop=76, heroTop=302), Back to review returns to the editor at the top.
+- Re-ran 26 offline tests, production build, `node scripts/check-template.cjs --http` and `node --env-file=.env.local scripts/check-studio.mjs`: all passed. Dev server restarted on `127.0.0.1:3000`.
+
+## 2026-12-21 — Photo colour option (black & white / full colour)
+
+- Added a **Photo colour** control in the Studio **Portfolio photo** panel with two pressed-state buttons: **Black & white** (default, matches the template) and **Full colour**. The chosen colour treatment affects the portfolio portrait in the photo picker preview, the Image animations demo, the live preview and the final portfolio preview; the project images are unchanged.
+- Data flow: `presentation.photoColor` (default `"bw"`) → `presentDraft` adds `photo_color` → `templates/editorial-001` `Home` renders `<div className="portrait-image" data-photo-color="…">` → `app/dark-portfolio.css` drops the grayscale filter when `data-photo-color="color"`. Saved-draft validation in `lib/supabase/draft-format.mjs` whitelists `photoColor` (`"bw"` / `"color"`, invalid values fall back to `"bw"`). Old saved drafts without the field default to black & white. The `/sample` portfolio keeps the default black & white portrait.
+- Other files: `components/PortfolioStudio.js` (control + picker preview), `components/ImageAnimationControls.js` (demo preview + `photoColor` prop), `app/studio/workflow.css` (`.photo-color-control`), `docs/portfolio-studio.md` (Portraits and motion section).
+- Verification: `npm test` 27/27 passed (new tests for the default/normalization and draft round-trip/bounds). Headless Chromium check passed 10/10 with no console/page errors: default B&W in live preview, picker preview and animation demo; switching to Full colour updates all three; Preview portfolio shows `filter: none` for colour; draft saved with colour reopens with Full colour selected and colour live preview; switching back to B&W updates live and final preview; `/sample` stays B&W. Test draft was deleted afterwards.
+- Production build, `check-template --http` and signed-in `check-studio` passed. Dev server restarted on `127.0.0.1:3000`. Not verified: visual check on a real phone width, publishing flow (not built yet).
+
+## 2026-12-21 - Structural layout templates (4 new layouts)
+
+- Replaced the single-layout setup with real structural templates. The studio layout picker and `AppearanceControls` "Portfolio layout" select now switch the rendered layout component, not just colours. Layout ID lives in `presentation.portfolioLayout` (default `editorial-001`), validated by `portfolioLayoutId` in `lib/presentation.mjs`, whitelisted in `lib/supabase/draft-format.mjs`, and persisted with saved drafts.
+- New templates under `templates/` (all `"use client"`, same exported API as `editorial-001`, bound only to the parsed portfolio schema with fallbacks):
+  - `split-sidebar`: sticky 35% left sidebar (portrait, name, role, bio, numbered section nav with IntersectionObserver scroll-spy, bottom contact/social icons) + scrollable right pane (About, Experience, tech-filterable project cards, case-study view). Collapses below 900px to a top header with a sticky horizontal jump nav.
+  - `bento-grid`: centred floating pill navbar (frosted backdrop after 40px scroll), modular rounded-card grid (headline + CTA, portrait, dark count-up metrics/skills card, asymmetric project row), diagonal wave reveal.
+  - `poster-checkerboard`: minimal top bar with `MENU` pill opening a full-screen overlay (Esc closes), oversized condensed display hero that scrubs horizontally on scroll, framed monochrome portrait with pixel/parallax motion, alternating media/text checkerboard project rows.
+  - `editorial-strip`: thin vertical left rail (hamburger + slide-out index drawer, rotated `INDEX 2026` label, bottom icons), asymmetric hero with line-by-line clip reveal and parallax photo, numbered horizontal scroll-snap project strip with arrows when there are more than 3 projects.
+- Shared helpers in `templates/shared.js` (`scrollToId`, `contactActions`, `ProjectMedia`, `ProjectGlyph`, `Icon`, `useStickyFit` to keep sticky sidebars inside the viewport below the studio header). All motion respects `prefers-reduced-motion: reduce`.
+- Gallery: `TemplateGallery` now shows a "Portfolio layouts" library (5 layout cards with CSS sketch thumbs) before the 7 colour themes and 15 visual design styles. Design styles remain pure visual presets and apply cleanly on any layout (verified with Cyberpunk on Bento).
+- Styling lives in new `app/templates.css` (imported in `app/layout.js`), scoped under `.portfolio-theme[data-portfolio-layout="..."]`.
+- Added `app/icon.svg` (Next app icon) which removes the favicon 404 console noise.
+- Verification: `npm test` 28/28. Headless Chromium layout suite passed 31/31 (each layout has distinct desktop geometry, own DOM in live + full preview, no horizontal overflow at 1440x900 or 390x844, draft save/reopen restores layout, style on top of layout). Interaction suite passed all checks: scroll-spy, tech filter, case-study open/back, count-up, 84px anchored scroll offset, contact focus, display scrub, overlay/drawer open + Esc close, hero reveal, snap strip, mobile clipping detector, no console errors. Production build, `check-template --http` and signed-in `check-studio` passed. Dev server restarted on `127.0.0.1:3000`.
+- Not verified: every one of the 15 design styles on each of the 4 new layouts, real phone hardware, live AI extraction, print/PDF.
+
+## 2026-12-21 - Poster Checkerboard restyled to the supplied GIF reference
+
+- The user supplied a GIF reference (`Gemini_Generated_Gif_...gif`, 640x360) and asked for the same animation and colour combo. It shows a near-black background, off-white condensed uppercase display type, a rectangular black-and-white portrait in a thin off-white frame, tiny mono labels, an acid-lime solid pill CTA plus a dark outlined CTA, a white round `MENU` pill, and checkerboard project rows with a lime highlight strip behind the first word of each project title.
+- `poster-checkerboard` now matches that look: signature palette scoped to `[data-portfolio-layout="poster-checkerboard"][data-theme="cobalt"][data-design-style="template"]` (paper `#090a0a`, ink `#f2f2ec`, accent `#c8f53e`, subtle `#2a2d26` lines). Any other colour theme or visual design style still overrides it.
+- Markup/CSS changes in `templates/poster-checkerboard/index.js` and `app/templates.css`: hero shows `PORTFOLIO` + full name as two condensed lines with the framed portrait card overlapping on the right, mono bio/skills under the portrait, lime `GET IN TOUCH` pill + outlined `VIEW WORK` button; overlay adds a Home link and hover accent is lime; project titles use the lime highlight on the first word; outlined lime row numbers.
+- Kept the motion: horizontal scroll-scrub on the display lines, pixel/parallax portrait load, checkerboard rows sliding in from opposite sides with an 80ms media/text delay, overlay open/close with Esc, reduced-motion fallbacks.
+- Checks: interaction suite passes including palette, display/portrait overlap, alternating rows + highlighted title, scrub, menu/Esc, CTAs, back/All work/Home, mobile overflow at 390x844.
+## 2026-12-21 - Out-of-the-box portfolio now uses the reference look (Poster Acid default)
+
+- Request: if the user does not select a template (layout) or colour theme, the default portfolio should have the same colour contrast as the supplied reference GIF.
+- Added a new first colour theme **Poster Acid** (`poster`) to `templates.portfolio` in `lib/presentation.mjs`: near-black `#090a0a` background, off-white `#f2f2ec` ink, muted `#a3a59e`, `#2a2d26` lines and acid-lime `#c8f53e` accent. It is the default when no colour theme has been chosen; the other seven themes (Cobalt Studio, Editorial Paper, Red Signal, Aurora Grid, Mono Index, Sunset Studio, Gallery Frame) are unchanged and still override it.
+- Default structural layout is now `poster-checkerboard` (`defaultPortfolioLayout`; `portfolioLayoutId` and `PortfolioMotion`/`TemplateGallery` fallbacks updated; layout list starts with Poster Checkerboard). `defaultPresentation().portfolioLayout` and saved drafts with an invalid/unknown layout fall back to it.
+- The palette applies to every layout when no colour theme is picked: `app/presentation.css` has the `.portfolio-theme[data-theme="poster"]` palette plus overrides for Editorial / 001 hardcoded colours (brand mark, portrait frame, art blocks, wave field, project visuals, wordmark/status dots, eyebrows). The old Poster-only cobalt-scoped signature rule was removed from `app/templates.css`. Choosing another colour theme or any of the 15 visual design styles still overrides it (design-styles.css specificity).
+- Other polish: gallery thumbnails for the new theme (`.template-poster` in `app/studio/workflow.css`), layout sketch for Poster Checkerboard recoloured to lime/off-white, Bento metrics "＋" accent switched from purple to lime, poster portrait fallback neutral dark.
+- `/sample` deliberately stays on the original Cobalt Studio look: `SamplePortfolio` now passes `theme="cobalt"` and `presentation={{ portfolioLayout: "editorial-001" }}` explicitly (it previously relied on defaults).
+- Docs: `docs/portfolio-studio.md` updated (8 colour themes, 5 layouts, default look, `/sample` note).
+- Tests: `tests/presentation.test.mjs` (8 themes, default theme `poster`, default layout `poster-checkerboard`, fallback, poster CSS palette tokens) and `tests/supabase-drafts.test.mjs` (invalid layout falls back to poster-checkerboard, `poster` theme round-trips) updated. `npm test` 29/29.
+- Headless Chromium: new mint check 14/14 — gallery preselects Poster Checkerboard + Poster Acid, 15 styles unselected; default live preview `data-theme="poster"`, `data-portfolio-layout="poster-checkerboard"`, `--accent: #c8f53e`, bg `rgb(9,10,10)`, ink `#f2f2ec`; lime solid CTA; all 5 layouts inherit the palette when no theme is picked; Editorial Paper overrides it (light bg, red accent); Cyberpunk style overrides it (`#53f4e2`); Template default restores it; full preview 1440x900 and 390x844 use the default look with no horizontal overflow; `/sample` keeps cobalt `#91afff` + editorial-001. Re-ran layout suite 32/32 and interaction suite 56/56 against the new defaults, no browser errors. Screenshots reviewed for gallery (layouts + themes) and all 5 layouts under the default palette.
+- Production build, `check-template --http` and signed-in `check-studio` passed; dev server restarted on `127.0.0.1:3000`.
+- Not verified: every one of the 8 themes x 5 layouts x 15 styles combination (spot checks only), real phone hardware, live AI, print/PDF.
+
+## 2026-12-21 - Restored structural template modules and layout hook
+
+- Recreated the four missing template modules (`templates/split-sidebar/index.js`, `templates/bento-grid/index.js`, `templates/poster-checkerboard/index.js`, `templates/editorial-strip/index.js`) matching the existing CSS classes and breakpoints in `app/templates.css`.
+- Registered all five layouts (`editorial-001`, `split-sidebar`, `bento-grid`, `poster-checkerboard`, `editorial-strip`) in `templates/index.js` with `poster-checkerboard` as the default fallback.
+- Added `data-portfolio-layout={portfolioLayoutId(presentation.portfolioLayout)}` to `components/PortfolioMotion.js` so layout-scoped CSS rules apply cleanly.
+- Verification: `npm test` passed 29/29. `npm run build` could not complete inside the sandboxed runner (`EPERM` on `.env.local` and timeout), so a local `npm run build` / `npm run dev` visual check is still needed.
+
+## 2026-12-21 - Flagship luxury layouts and layout-exclusive colour themes
+
+- Added three flagship structural templates under `templates/` with distinct spatial systems and advanced motion (all respecting `prefers-reduced-motion: reduce`):
+  - `obsidian-monolith`: floating glass topbar, split serif display scrubbing horizontally on scroll around a centered rim-lit glass portrait with coordinate badges, pause-on-hover infinite marquee ticker, and widescreen exhibition cards with frosted-glass caption overlays and glare sweep.
+  - `atelier-gallery`: warm stone architectural canvas, animated vertical hairline column grid, italic serif clip-path reveal overlapping an offset portrait, dual-speed staggered museum exhibition grid with watermark index numbers and vertical margin captions, and floating dark bottom dock.
+  - `kinetic-blueprint`: precision micro-grid, telemetry topbar, interactive `CMD+K` / `Ctrl+K` quick-jump command palette modal, corner-bracketed glass portrait frame with scanning highlight line, scroll-linked timeline progress rail, and 3D mouse-tracking perspective-tilt project slabs.
+- Added 9 layout-exclusive colour themes (`layoutThemes` in `lib/presentation.mjs`, 3 per flagship layout with the first as each layout's default) and updated `TemplateGallery` to auto-select the layout's default theme and show an "Exclusive to {Layout}" swatch row.
+- Updated `templates/index.js`, `app/flagship-layouts.css` (imported in `app/layout.js`), `lib/supabase/draft-format.mjs` (whitelisted exclusive themes via `allPortfolioThemeIds`), and `tests/presentation.test.mjs`.
+- Added a behind-the-portrait headline reveal in `obsidian-monolith` (`om-emerge-wrap` / `om-from-behind-left` / `om-from-behind-right`) so both name lines slide outward from behind the centered portrait on load while keeping continuous scroll-scrub intact.
+
+## 2026-12-21 - Royal god-mode layouts (Imperial Sovereign & Celestial Throne)
+
+- Refined `obsidian-monolith` hero into a 3-column staggered lockup (first name raised left, last name lowered right, larger serif scale, half-letter overlap behind portrait edges, `8000ms` always-visible in-to-out reveal, `Replay reveal` button, `data-force-motion` override for Studio live preview).
+- Added two maximum-animation royal templates with dedicated exclusive themes (`app/royal-layouts.css`, imported in `app/layout.js`):
+  - `imperial-sovereign` (themes: `imperial-gold`, `imperial-crimson`, `imperial-emerald`): Palatino classical serif, golden scroll progress bar, floating embers, scroll-rotating royal seal & crest, breathing gold portrait arch aura, click-anywhere gold shockwave ripples, shimmering CTA buttons, 3D hover tilt/sheen cards, animated drawer, and `Replay Royal Entrance` button.
+  - `celestial-throne` (themes: `celestial-astral`, `celestial-amethyst`, `celestial-solar`): Didot editorial serif, drifting aurora backdrop, twinkling starfield, counter-rotating scroll-linked orbital rings, spinning conic-gradient circular portrait halo, right-edge constellation progress rail, click-anywhere astral bursts, mouse-tracking 3D tilt/spotlight cards, and `Replay Ascent` button.
+
+## 2026-12-21 - Executive high-IQ layouts (Research Dossier & Carbon Index)
+
+- Kept all 10 existing layouts untouched (including `imperial-sovereign` and `celestial-throne`).
+- Added two professional, intellectual flagship templates with dedicated exclusive themes (`app/executive-layouts.css`, imported in `app/layout.js`):
+  - `research-dossier` (themes: `dossier-alabaster`, `dossier-graphite`, `dossier-parchment`): Swiss hairline editorial monograph grid, high-contrast serif display name, monochrome portrait with corner coordinate ticks, live right-edge vertical scroll progress rail, count-up profile metrics, expandable dossier rows with inline monograph preview, ink-invert sweep buttons, and `↻ REPLAY` button.
+  - `carbon-index` (themes: `carbon-signal`, `carbon-ledger`, `carbon-titanium`): matte architectural bento with 1px translucent borders, tight-tracked Swiss sans hero, monochrome portrait, floating `CMD+K` / `Ctrl+K` quick-jump command palette (`Esc` closes), cursor-following radial border spotlight on every card, rectangular focus pulse on click, scroll-scrubbed index counter (`01`–`04`), slide-over specification drawer, and `↻` replay button.
+- Updated `templates/index.js`, `lib/presentation.mjs`, `components/TemplateGallery.js` (thumbnail sketches), and `tests/presentation.test.mjs` (12 layouts).
+- Verification: `npm test` passed 29/29. `npm run build` still needs to be run locally because `.env.local` is blocked in the sandbox runner.
+
+## 2026-12-21 - Global PortfolioForge loading animation & unmount guards
+
+- Added `components/ForgeLoader.js` and `app/forge-loader.css` (mounted in `app/layout.js`) so clicking the `PortfolioForge.` brand link or any internal route shows a matte blurred overlay, top lime/white sweep bar, pulsing wordmark dot, and smooth fade-out. Auto-dismisses on route change or after 950ms (so signed-in redirects back to `/studio` never hang) and includes `mountedRef`/`visibleRef` guards.
+- Added `app/loading.js` and `app/studio/loading.js` using the same loader style for App Router transitions.
+- Guarded async state updates on unmount in `components/StudioAccountPanel.js`, `templates/research-dossier/index.js` (`CountStat` RAF loop), `templates/imperial-sovereign/index.js`, and `templates/celestial-throne/index.js` (timer ref cleanup).
+## 2026-12-22 - Login page: Create account button always visible
+
+- Problem: `/` could show "Account unavailable. Retry" with no Sign in / Create account buttons whenever the account check had not resolved yet or failed (the pre-hydration HTML rendered the fallback instead of the form). The user could not find the Create account button.
+- Fix in `components/StudioAccountPanel.js`: the auth form (Email, Password, **Sign in**, **Create account**) is now rendered immediately (SSR + before the account check finishes) and also when the account check fails ("Could not load your account. You can still sign in or create an account below."). Account check uses its own `checking` state so it no longer disables the form; failures/timeouts no longer hide it.
+- Buttons stay disabled until React hydrates (`ready` state) so a click before hydration cannot trigger a native GET form submit that would put the password in the URL.
+- Signed-in state in the site sidebar Account panel now shows both **Create another account** (signs out, closes the sidebar and returns to `/` with the form) and **Sign out**; `signOut(reason)` and `onSignedOut(reason)` support this. `.studio-account-actions` styles added in `app/studio/account-panel.css`.
+- Verified with headless Chromium: login page probe 6/6 - form visible right away with both buttons enabled after hydration, form still visible when server actions are aborted with the error message, Create account submits sign-up intent and shows the response without any URL navigation, Sign in opens `/studio`, signed-in `/` redirects to `/studio`, zero console errors. Sidebar probe: signed-in Account panel lists "Create another account", "Sign out", "Open draft"; switching account lands on `/` with Sign in + Create account. Screenshots reviewed (normal + failed-check fallback).
+- `npm test` 29/29, `check-template.cjs --http` passed, signed-in `check-studio.mjs` passed. Dev server still on http://127.0.0.1:3000 (production build not re-run for this client-only change).
+
+## 2026-12-22 - Layout audit, universal default animations, Bento Grid upgrade & preview GIFs
+
+- Audited all 12 portfolio templates: verified all 7 required exports on every layout (`projectSlug`, `PortfolioShell`, `Home`, `About`, `Projects`, `ProjectDetail`, `Contact`).
+- Fixed `prefers-reduced-motion` suppressing scroll reveals in Studio live preview by forwarding `allowReducedMotion: true` from `components/LiveDraftPreview.js` to `components/PortfolioMotion.js` and emitting `data-force-motion="true"`.
+- Added `app/layout-animations.css` (imported in `app/layout.js`) providing default hero/portrait entrances, unified `[data-reveal-state]` scroll reveals, hover lifts, and subtle press feedback across all 12 layouts while preserving signature motion and respecting reduced motion for normal visitors. Added `data-reveal=""` to `research-dossier` (`#rd-record`) and `carbon-index` (`#ci-stack`, `#ci-contact`).
+- Upgraded `templates/bento-grid/index.js` + `app/layout-animations.css` to match the animated Bento Grid preview: diagonal wave stagger (`--bg-wave-delay`), floating frosted-glass pill navbar settling on load/scroll, `↻` replay pill button, ticking `CountUp` numbers with unmount/force-motion guards, and hover lift with diagonal sheen sweep.
+- Generated the remaining 2 animated mockup preview GIFs (**Bento Grid** and **Editorial Strip**).
+- Verification: `npm test` passed 29/29. `npm run build` still needs to be run locally because `.env.local` is blocked in the sandbox runner.
+
+## 2026-12-22 - Editorial Strip upgrade & universal scroll + click animations (all 12 layouts)
+
+- Upgraded `templates/editorial-strip/index.js` + `app/layout-animations.css`: line-by-line `clip-path` hero reveal (`esClipReveal`), scroll-linked portrait parallax (`--es-parallax`), hairline rule draw (`esLineDraw`), sideways strip glide (`esStripIn`), `↻` replay button, and `data-reveal=""` sections.
+- Upgraded `components/PortfolioMotion.js` + `app/layout-animations.css` with unified motion across all 12 layouts:
+  - Fixed top hairline scroll-progress bar (`.pm-scroll-progress`) driven by `requestAnimationFrame` (`--pm-scroll-progress` / `--pm-scroll-y`).
+  - Auto-discovered staggered scroll reveals across cards, rows, slabs, dossiers, and sections (wave stagger `(index % 6) * 55ms`, hero content immediately visible, `data-force-motion="true"` support for Studio live preview).
+  - Global accent-tinted tactile click ripple layer (`.pm-ripple-layer` / `.pm-click-ripple`) expanding from the exact pointer position on every click (slightly larger on interactive controls; skipped on `imperial-sovereign` and `celestial-throne` so they keep their own shockwaves/bursts). Cleaned up timers and DOM nodes on unmount.
+  - Spring press feedback (`scale(0.975)`) and smooth transitions across all links and buttons.
+- Verification: `npm test` passed 29/29.

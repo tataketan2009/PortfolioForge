@@ -4,7 +4,7 @@
 .resume-document[data-resume-style="executive"] .resume-header h1,
 .resume-document[data-resume-style="executive"] .resume-body h2,
 .resume-document[data-resume-style="executive"] .resume-body h3 { font-family: Georgia, "Times New Roman", serif; }
-.resume-document[data-resume-style="compact"] { font-size: 13px; }
+.resume-document[data-resume-style="compact"] { font-size: 0.8125rem; }
 .resume-document[data-resume-style="compact"] .resume-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
 .resume-document[data-resume-style="compact"] .resume-body section[data-section="profile"],
 .resume-document[data-resume-style="compact"] .resume-body section[data-section="experience"],
@@ -87,6 +87,29 @@
 .portfolio-theme[data-theme="mono"] .nav-links a,
 .portfolio-theme[data-theme="sunset"] .nav-links a,
 .portfolio-theme[data-theme="gallery"] .nav-links a { border-color: var(--line); }
+/* Poster Acid - the default palette when no colour theme or visual style has been chosen:
+   near-black surface, off-white ink and acid-lime accent, matching the poster reference.
+   Any other colour theme, visual design style or custom accent overrides these values. */
+.portfolio-theme[data-theme="poster"] {
+  --paper: #090a0a; --ink: #f2f2ec; --muted: #a3a59e; --line: #2a2d26; --accent: #c8f53e;
+  background: var(--paper);
+}
+.portfolio-theme[data-theme="poster"] .wordmark-dot { color: var(--accent); }
+.portfolio-theme[data-theme="poster"] .eyebrow { color: var(--muted); }
+.portfolio-theme[data-theme="poster"] .status-dot { background: var(--accent); }
+.portfolio-theme[data-theme="poster"] .brand-mark { background: var(--accent); color: #0a0b0b; }
+.portfolio-theme[data-theme="poster"] .portrait-frame,
+.portfolio-theme[data-theme="poster"] .art-0 { background: var(--accent); }
+.portfolio-theme[data-theme="poster"] .portrait-coordinate { color: #0a0b0b; }
+.portfolio-theme[data-theme="poster"] .wave-field { stroke: #4a5a16; }
+.portfolio-theme[data-theme="poster"] .art-1 { background: #dfe6c8; }
+.portfolio-theme[data-theme="poster"] .art-2 { background: #1d2018; }
+.portfolio-theme[data-theme="poster"] .project-visual { stroke: #2c3413; }
+.portfolio-theme[data-theme="poster"] .art-2 .project-visual { stroke: var(--accent); }
+.portfolio-theme[data-theme="poster"] .visual-point { fill: #2c3413; }
+.portfolio-theme[data-theme="poster"] .visual-panel { fill: #171a12; }
+.portfolio-theme[data-theme="poster"] .art-index { color: #0a0b0b; }
+.portfolio-theme[data-theme="poster"] .art-1 .art-index { color: #1d2018; }
 .portfolio-theme[data-custom-accent="true"] { --accent: var(--custom-accent); }
 .portfolio-theme[data-custom-accent="true"] .wordmark-dot,
 .portfolio-theme[data-custom-accent="true"] .status-dot { color: var(--accent); }

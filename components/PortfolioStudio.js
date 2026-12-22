@@ -8,9 +8,12 @@ import LiveDraftPreview from "./LiveDraftPreview";
 import ResumeResult from "./ResumeResult";
 import AppearanceControls from "./AppearanceControls";
 import ImageAnimationControls from "./ImageAnimationControls";
+import { useSiteSidebar } from "./SiteSidebar";
 import { defaultPresentation } from "../lib/presentation.mjs";
 import { emptyPortfolio, safeEmail, SAMPLE_PORTRAIT } from "../lib/portfolio-draft.mjs";
 import demo from "../data/demo-draft.json";
+import { loadDraft, saveDraft } from "../lib/supabase/drafts";
+import { browserSupabase } from "../lib/supabase/browser";
 
 export default function PortfolioStudio({ aiAvailable }) {
   const [stage, setStage] = useState("upload");
@@ -29,6 +32,58 @@ export default function PortfolioStudio({ aiAvailable }) {
   const [kind, setKind] = useState("resume");
   const [theme, setTheme] = useState("classic");
   const [presentation, setPresentation] = useState(defaultPresentation);
+  const [savedId, setSavedId] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+  const { openSidebar, registerDraftOpener } = useSiteSidebar();
+  const draftOpener = useRef(null);
+  const imagePaths = useRef(new Map());
+  useEffect(() => {
+    const params = new URL(window.location.href).searchParams;
+    const id = params.get("draft");
+    if (!id) return;
+    let active = true;
+    setBusy(true);
+    loadDraft(id, imagePaths.current).then(result => {
+      if (!active) return;
+      setDraft(result.draft); setKind(result.kind); setTheme(result.theme);
+      setPresentation(result.presentation); setPortrait(result.portrait);
+      setShowEmail(result.showEmail); setShowLinks(result.showLinks);
+      setSavedId(id); setApproved(false); setStage("review");
+      setSaveMessage("Draft loaded.");
+    }).catch(err => { if (active) setError(err.message); })
+      .finally(() => { if (active) setBusy(false); });
+    return () => { active = false; };
+  }, []);
+  async function openAccountDraft(id, confirmed) {
+    if (stage !== "upload" && !confirmed) return false;
+    const paths = new Map();
+    const result = await loadDraft(id, paths);
+    imagePaths.current = paths;
+    setDraft(result.draft); setKind(result.kind); setTheme(result.theme);
+    setPresentation(result.presentation); setPortrait(result.portrait);
+    setShowEmail(result.showEmail); setShowLinks(result.showLinks);
+    setSource(""); setFlags([]); setSavedId(id); setApproved(false);
+    setError(""); setSaveMessage("Draft loaded."); setStage("review");
+    const url = new URL(window.location.href);
+    url.searchParams.delete("account"); url.searchParams.set("draft", id);
+    window.history.replaceState(null, "", url);
+    return true;
+  }
+  draftOpener.current = openAccountDraft;
+  useEffect(() => registerDraftOpener((...args) => draftOpener.current(...args)), [registerDraftOpener]);
+  async function saveCurrentDraft() {
+    setSaving(true); setError(""); setSaveMessage("");
+    try {
+      const id = await saveDraft({ draft, kind, theme, presentation, portrait, showEmail, showLinks }, savedId, imagePaths.current);
+      setSavedId(id);
+      const url = new URL(window.location.href);
+      url.searchParams.set("draft", id);
+      window.history.replaceState(null, "", url);
+      setSaveMessage("Draft saved to your account.");
+    } catch (err) { setError(err.message || "Could not save your draft."); }
+    finally { setSaving(false); }
+  }
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [stage]);
   useEffect(() => () => { if (portrait.startsWith("blob:")) URL.revokeObjectURL(portrait); }, [portrait]);
   const controller = useRef(null);
@@ -56,6 +111,8 @@ export default function PortfolioStudio({ aiAvailable }) {
     setDraft(data); setSource(text); setFlags(warnings || []); setPortrait(""); setKind("resume"); setTheme("classic");
     setPresentation(defaultPresentation());
     setApproved(false); setShowEmail(false); setShowLinks(false); setError(""); setStage("template");
+    setSavedId(""); setSaveMessage(""); imagePaths.current.clear();
+    if (new URL(window.location.href).searchParams.has("draft")) window.history.replaceState(null, "", "/studio");
   }
   async function upload(event) {
     event.preventDefault();
@@ -112,12 +169,26 @@ export default function PortfolioStudio({ aiAvailable }) {
     setShowLinks(kind === "resume");
     setApproved(false); setError(""); setStage("review");
   }
-  if (stage === "preview") return kind === "resume"
-    ? <ResumeResult draft={draft} theme={theme} presentation={presentation} showEmail={showEmail} showLinks={showLinks} onBack={() => setStage("review")} />
-    : <PortfolioPreview draft={draft} showEmail={showEmail} showLinks={showLinks} portrait={portrait} theme={theme} presentation={presentation} onBack={() => setStage("review")} />;
+  const accountHeader = <div className="studio-top">
+    <Link href="/" className="studio-brand">PortfolioForge<span>.</span></Link>
+    <div className="studio-actions">
+      <button type="button" className="text-button" onClick={() => openSidebar("account")}>Account / drafts</button>
+      <Link href="/">View sample site ↗</Link>
+    </div>
+  </div>;
+
+
+  if (stage === "preview") return <>
+    <header className="studio-preview-header">{accountHeader}</header>
+    {kind === "resume"
+    ? <ResumeResult draft={draft} theme={theme} presentation={presentation} showEmail={showEmail} showLinks={showLinks} onBack={backToReview} />
+    : <PortfolioPreview draft={draft} showEmail={showEmail} showLinks={showLinks} portrait={portrait} theme={theme} presentation={presentation} onBack={backToReview} />}</>;
+  function backToReview() {
+    setError(""); setStage("review"); window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
   return <main className="studio">
-    <div className="studio-top"><Link href="/" className="studio-brand">PortfolioForge<span>.</span></Link><Link href="/">View sample site ↗</Link></div>
+    {accountHeader}
     <div className="studio-wrap">
       <p className="studio-kicker">Portfolio workspace</p>
       <h1>Portfolio Studio</h1>
@@ -146,19 +217,36 @@ export default function PortfolioStudio({ aiAvailable }) {
         onContinue={startEditing} onBack={() => { setError(""); setStage("upload"); }} /> : <form onSubmit={review}>
         <div className="studio-panel review-intro">
           <h2>Edit your information</h2>
-          <p>Check the extracted details and edit them while watching the live preview. Changes stay in this tab until you leave or refresh.</p>
-          <button type="button" className="studio-button secondary" onClick={() => { setError(""); setStage("template"); }}>Change template</button>
+          <p>Check the extracted details and edit them while watching the live preview. Save your draft to your account to keep it across sessions.</p>
+          <div className="studio-actions">
+            <button type="button" className="studio-button" disabled={saving} onClick={saveCurrentDraft}>{saving ? "Saving…" : "Save private draft"}</button>
+            <button type="button" className="studio-button secondary" onClick={() => { setError(""); setStage("template"); }}>Change template</button>
+          </div>
+          {!browserSupabase() && <p className="studio-note">Connect Supabase to enable account saving. See the setup guide.</p>}
+          <p className="studio-note">Open Menu and select Account to sign in or load a saved draft.</p>
+          {saveMessage && <p role="status">{saveMessage}</p>}
           {flags.length > 0 && <div className="studio-warning"><strong>Check these extracted fields</strong>
             <ul>{flags.map((flag, i) => <li key={i}>{flag.path} — {flag.reason}</li>)}</ul></div>}
           {source && <details className="source-details"><summary>Show original résumé text</summary><pre>{source}</pre></details>}
         </div>
           {kind === "portfolio" && <div className="studio-panel">
             <h2>Portfolio photo</h2>
-          <p>Add a JPG, PNG or WebP up to 5 MB. The photo stays in this tab for the preview.</p>
-          {portrait && <div className="portrait-picker-preview"><img src={portrait} alt="Selected portfolio photo" />
+          <p>Add a JPG, PNG or WebP up to 5 MB. Save your private draft to store the photo.</p>
+          {portrait && <div className="portrait-picker-preview"><img src={portrait} alt="Selected portfolio photo"
+            style={{ filter: presentation.photoColor === "color" ? "none" : "grayscale(1) contrast(1.08)" }} />
             <button type="button" className="studio-button secondary" onClick={() => setPortrait("")}>Remove photo</button></div>}
           <label className="studio-field"><span>{portrait ? "Replace photo" : "Choose a photo"}</span>
             <input type="file" accept="image/jpeg,image/png,image/webp" onChange={selectPortrait} /></label>
+          <fieldset className="photo-color-control">
+            <legend>Photo colour</legend>
+            <div className="site-choice-group" role="group" aria-label="Portfolio photo colour">
+              <button type="button" aria-pressed={presentation.photoColor !== "color"}
+                onClick={() => setPresentation(current => ({ ...current, photoColor: "bw" }))}>Black &amp; white</button>
+              <button type="button" aria-pressed={presentation.photoColor === "color"}
+                onClick={() => setPresentation(current => ({ ...current, photoColor: "color" }))}>Full colour</button>
+            </div>
+            <p className="control-hint">Choose how your portfolio photo appears in the live preview and published design.</p>
+          </fieldset>
         </div>}
         <div className="studio-panel">
           <div className="studio-options">
@@ -170,7 +258,7 @@ export default function PortfolioStudio({ aiAvailable }) {
           <div className="editor-controls">
             <AppearanceControls value={presentation} onChange={setPresentation} kind={kind} />
             {kind === "portfolio" && <ImageAnimationControls value={presentation.imageMotion}
-              onChange={imageMotion => setPresentation(current => ({ ...current, imageMotion }))} portrait={portrait} />}
+              onChange={imageMotion => setPresentation(current => ({ ...current, imageMotion }))} portrait={portrait} photoColor={presentation.photoColor} />}
             <DraftEditor draft={draft} kind={kind} onProjectImage={selectProjectImage} onChange={value => { setDraft(value); setApproved(false); }} />
           </div>
           <LiveDraftPreview draft={draft} kind={kind} theme={theme} presentation={presentation} portrait={portrait} showEmail={showEmail} showLinks={showLinks} />

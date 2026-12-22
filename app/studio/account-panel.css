@@ -1,0 +1,10 @@
+.studio-account-wrap { padding: 22px 0 0; }
+.studio-account-heading, .studio-account-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.studio-account-heading h2, .studio-account-heading p { margin: 0; }
+.studio-account-panel h3 { margin: 22px 0 10px; font-weight: 700; }
+.studio-account-list { list-style: none; padding: 0; margin: 0; }
+.studio-account-list li { padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.studio-account-actions { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.studio-account-actions .studio-button { white-space: nowrap; }
+
+@media print { .studio-account-wrap, .studio-top { display: none; } }

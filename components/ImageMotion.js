@@ -59,12 +59,15 @@ function ParticleCanvas({ source, effect, duration, delay, onReady }) {
   return <canvas ref={ref} className="motion-particles" aria-hidden="true" />;
 }
 
-export default function ImageMotion({ children, source = "", config, index = 0, replay = 0 }) {
-  const { effect, trigger, duration, stagger } = normalizeImageMotion(config);
+export default function ImageMotion({ children, source = "", config, index = 0, replay = 0, forceMotion = false, label = "Play image animation" }) {
+  const { effect, trigger, duration, stagger, allowReducedMotion } = normalizeImageMotion(config);
+  // A deliberate click can play motion even when automatic motion is reduced.
+  const motionOverride = forceMotion || allowReducedMotion || trigger === "click";
   const delay = trigger === "stagger" ? Math.min(index, 12) * stagger : 0;
   const root = useRef(null);
   const [state, setState] = useState("idle");
   const [ready, setReady] = useState(false);
+  const [clickCount, setClickCount] = useState(0);
   useEffect(() => {
     const element = root.current;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,7 +78,7 @@ export default function ImageMotion({ children, source = "", config, index = 0, 
       timer = window.setTimeout(() => { setState("done"); setReady(false); }, duration + delay + 100);
     }
     function updateParallax() {
-      if (preference.matches || trigger !== "parallax") return;
+      if ((preference.matches && !motionOverride) || trigger !== "parallax") return;
       const rect = element.getBoundingClientRect();
       const offset = Math.max(-24, Math.min(24, (window.innerHeight / 2 - rect.top - rect.height / 2) * .08));
       element.style.setProperty("--parallax-y", `${offset}px`);
@@ -83,9 +86,10 @@ export default function ImageMotion({ children, source = "", config, index = 0, 
     function setup() {
       observer?.disconnect(); cancelAnimationFrame(frame); clearTimeout(timer);
       started = false; setReady(false);
-      if (preference.matches) { setState("done"); element.style.setProperty("--parallax-y", "0px"); return; }
+      if (preference.matches && !motionOverride) { setState("done"); element.style.setProperty("--parallax-y", "0px"); return; }
+      if (trigger === "click" && !clickCount && !replay) { setState("done"); return; }
       setState("pending");
-      if (trigger === "load" || !("IntersectionObserver" in window)) {
+      if (trigger === "load" || trigger === "click" || !("IntersectionObserver" in window)) {
         frame = requestAnimationFrame(() => { frame = requestAnimationFrame(play); });
       } else {
         observer = new IntersectionObserver(entries => {
@@ -104,12 +108,14 @@ export default function ImageMotion({ children, source = "", config, index = 0, 
       window.removeEventListener("scroll", updateParallax); window.removeEventListener("resize", updateParallax);
       element.style.removeProperty("--parallax-y");
     };
-  }, [effect, trigger, duration, delay, replay, source]);
+  }, [effect, trigger, duration, delay, replay, source, motionOverride, clickCount]);
   const particles = particleEffects.has(effect) && Boolean(source) && state === "playing";
   return <div ref={root} className="image-motion" data-effect={effect} data-trigger={trigger} data-state={state}
-    data-particle-ready={particles && ready ? "true" : undefined}
+    data-motion-override={motionOverride ? "true" : undefined} data-particle-ready={particles && ready ? "true" : undefined}
     style={{ "--motion-duration": `${duration}ms`, "--motion-delay": `${delay}ms` }}>
     <div className="motion-parallax-layer"><div className="motion-content">{children}</div></div>
     {particles && <ParticleCanvas source={source} effect={effect} duration={duration} delay={delay} onReady={setReady} />}
+    {trigger === "click" && <button type="button" className="image-motion-play" aria-label={label}
+      onClick={() => setClickCount(count => count + 1)}><span aria-hidden="true">▶</span> Play animation</button>}
   </div>;
 }

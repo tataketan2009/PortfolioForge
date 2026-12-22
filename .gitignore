@@ -4,3 +4,7 @@ out/
 .env*
 !.env.example
 *.log
+
+
+# Supabase local CLI state
+supabase/.temp/

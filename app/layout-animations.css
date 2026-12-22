@@ -1,0 +1,353 @@
+/* Universal default entrance, scroll-reveal & hover animations for all 12 portfolio layouts */
+
+@keyframes pfHeroRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pfFadeScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pfCardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Universal top scroll-progress hairline bar across all 12 layouts */
+.portfolio-theme .pm-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent, var(--custom-accent, currentColor));
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Smooth default scroll-reveal transitions across ALL 12 layouts */
+.portfolio-theme [data-reveal-state] {
+  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.portfolio-theme [data-reveal-state="pending"]:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+}
+
+.portfolio-theme [data-reveal-state="visible"],
+.portfolio-theme [data-reveal-state]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.portfolio-theme[data-force-motion="true"] [data-reveal-state] {
+  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition-delay: var(--reveal-delay, 0ms) !important;
+}
+
+.portfolio-theme[data-force-motion="true"] [data-reveal-state="pending"]:not(:focus-within) {
+  opacity: 0 !important;
+  transform: translateY(24px) scale(0.985) !important;
+}
+
+.portfolio-theme[data-force-motion="true"] [data-reveal-state="visible"],
+.portfolio-theme[data-force-motion="true"] [data-reveal-state]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 1. Editorial / 001 */
+.portfolio-theme[data-portfolio-layout="editorial-001"] .hero-title,
+.portfolio-theme[data-portfolio-layout="editorial-001"] .editorial-hero h1 {
+  animation: pfHeroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.portfolio-theme[data-portfolio-layout="editorial-001"] .portrait-image {
+  animation: pfFadeScale 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.portfolio-theme[data-portfolio-layout="editorial-001"] .project-card {
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.32s ease;
+}
+.portfolio-theme[data-portfolio-layout="editorial-001"] .project-card:hover {
+  transform: translateY(-4px);
+}
+
+/* 2. Split Sidebar */
+.portfolio-theme[data-portfolio-layout="split-sidebar"] .ss-profile,
+.portfolio-theme[data-portfolio-layout="split-sidebar"] .ss-side-head {
+  animation: pfHeroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.portfolio-theme[data-portfolio-layout="split-sidebar"] .ss-card {
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.28s ease;
+}
+.portfolio-theme[data-portfolio-layout="split-sidebar"] .ss-card:hover {
+  transform: translateY(-3px);
+}
+
+/* 3. Bento Grid — Frosted pill navbar, diagonal wave ripple, hover lift & sheen */
+@keyframes bgWaveIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes bgPillSettle {
+  from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-nav-wrap {
+  animation: bgPillSettle 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-nav-wrap[data-scrolled="true"] .bg-nav {
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-replay-pill {
+  border: 1px solid rgba(127, 127, 127, 0.28);
+  background: transparent;
+  color: inherit;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-replay-pill:hover {
+  transform: rotate(-160deg);
+  border-color: currentColor;
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-card,
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-project {
+  position: relative;
+  overflow: hidden;
+  animation: bgWaveIn 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--bg-wave-delay, 0ms) both;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.28s ease;
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-card::after,
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-card:hover,
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-project:hover {
+  transform: translateY(-5px) scale(1.008);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16);
+}
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-card:hover::after,
+.portfolio-theme[data-portfolio-layout="bento-grid"] .bg-project:hover::after {
+  transform: translateX(120%);
+}
+
+/* 4. Poster Checkerboard */
+.portfolio-theme[data-portfolio-layout="poster-checkerboard"] .pc-display {
+  animation: pfHeroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.portfolio-theme[data-portfolio-layout="poster-checkerboard"] .pc-portrait {
+  animation: pfFadeScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+.portfolio-theme[data-portfolio-layout="poster-checkerboard"] .pc-row {
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.portfolio-theme[data-portfolio-layout="poster-checkerboard"] .pc-row:hover {
+  transform: translateX(4px);
+}
+
+/* 5. Editorial Strip — Line-by-line clip-path reveal, parallax portrait & hairline strip glide */
+@keyframes esClipReveal {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(28px); opacity: 0.2; }
+  to { clip-path: inset(0 0 0% 0); transform: translateY(0); opacity: 1; }
+}
+@keyframes esLineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes esStripIn {
+  from { opacity: 0; transform: translateX(34px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-replay-btn {
+  border: 1px solid rgba(127, 127, 127, 0.32);
+  background: transparent;
+  color: inherit;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-replay-btn:hover {
+  transform: rotate(-160deg);
+  border-color: currentColor;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-line {
+  display: block;
+  overflow: hidden;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-line-inner {
+  display: block;
+  animation: esClipReveal 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--line-delay, 0ms) both;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-hero-media {
+  transform: translateY(var(--es-parallax, 0px));
+  transition: transform 0.25s ease-out;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-project-line {
+  transform-origin: left center;
+  animation: esLineDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--es-i, 0) * 90ms + 120ms) both;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-project {
+  animation: esStripIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--es-i, 0) * 90ms) both;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+}
+.portfolio-theme[data-portfolio-layout="editorial-strip"] .es-project:hover {
+  transform: translateY(-6px);
+}
+
+/* 6. Obsidian Monolith (preserves signature 8000ms hero reveal) */
+.portfolio-theme[data-portfolio-layout="obsidian-monolith"] .om-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+.portfolio-theme[data-portfolio-layout="obsidian-monolith"] .om-card:hover {
+  transform: translateY(-5px);
+}
+
+/* 7. Atelier Gallery */
+.portfolio-theme[data-portfolio-layout="atelier-gallery"] .ag-hero h1 {
+  animation: pfHeroRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.portfolio-theme[data-portfolio-layout="atelier-gallery"] .ag-piece {
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.portfolio-theme[data-portfolio-layout="atelier-gallery"] .ag-piece:hover {
+  transform: translateY(-6px);
+}
+
+/* 8. Kinetic Blueprint */
+.portfolio-theme[data-portfolio-layout="kinetic-blueprint"] .kb-hero-copy {
+  animation: pfHeroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.portfolio-theme[data-portfolio-layout="kinetic-blueprint"] .kb-frame {
+  animation: pfFadeScale 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* 9. Research Dossier scroll reveals */
+.portfolio-theme[data-portfolio-layout="research-dossier"] [data-reveal-state] {
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.portfolio-theme[data-portfolio-layout="research-dossier"] [data-reveal-state="pending"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.portfolio-theme[data-portfolio-layout="research-dossier"] [data-reveal-state="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 10. Carbon Index scroll reveals */
+.portfolio-theme[data-portfolio-layout="carbon-index"] [data-reveal-state] {
+  transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.portfolio-theme[data-portfolio-layout="carbon-index"] [data-reveal-state="pending"] {
+  opacity: 0;
+  transform: scale(0.98) translateY(18px);
+}
+.portfolio-theme[data-portfolio-layout="carbon-index"] [data-reveal-state="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Global accent-tinted click ripple layer across all layouts */
+.portfolio-theme .pm-ripple-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+
+@keyframes pmClickRipple {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.portfolio-theme .pm-click-ripple {
+  position: fixed;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent, var(--custom-accent, currentColor));
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent, var(--custom-accent, currentColor)) 22%, transparent) 0%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0.15);
+  animation: pmClickRipple 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.portfolio-theme .pm-click-ripple.is-interactive {
+  width: 68px;
+  height: 68px;
+  border-width: 2px;
+}
+
+/* Tactile spring press & hover polish tuned across all 12 layouts */
+.portfolio-theme a,
+.portfolio-theme button {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.portfolio-theme a:active,
+.portfolio-theme button:active {
+  transform: scale(0.975);
+}
+
+/* Respect visitor reduced-motion preference outside Studio force-motion previews */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-theme:not([data-force-motion="true"]) [data-reveal-state],
+  .portfolio-theme:not([data-force-motion="true"]) .pm-click-ripple,
+  .portfolio-theme:not([data-force-motion="true"]) .hero-title,
+  .portfolio-theme:not([data-force-motion="true"]) .editorial-hero h1,
+  .portfolio-theme:not([data-force-motion="true"]) .portrait-image,
+  .portfolio-theme:not([data-force-motion="true"]) .ss-profile,
+  .portfolio-theme:not([data-force-motion="true"]) .bg-hero,
+  .portfolio-theme:not([data-force-motion="true"]) .bg-card,
+  .portfolio-theme:not([data-force-motion="true"]) .pc-display,
+  .portfolio-theme:not([data-force-motion="true"]) .pc-portrait,
+  .portfolio-theme:not([data-force-motion="true"]) .es-hero-copy,
+  .portfolio-theme:not([data-force-motion="true"]) .ag-hero h1,
+  .portfolio-theme:not([data-force-motion="true"]) .kb-hero-copy,
+  .portfolio-theme:not([data-force-motion="true"]) .kb-frame {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

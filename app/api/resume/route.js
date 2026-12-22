@@ -1,6 +1,7 @@
 import { aiConfigured, createRateLimit, processUpload } from "../../../lib/resume/upload.mjs";
 import { createOpenAIProvider } from "../../../lib/resume/openai-provider.mjs";
 import { ResumeError } from "../../../lib/resume/errors.mjs";
+import { serverSupabase } from "../../../lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,6 +9,13 @@ const allowAI = createRateLimit();
 const headers = { "Cache-Control": "no-store" };
 
 export async function POST(request) {
+  const client = await serverSupabase();
+  let user = null;
+  if (client) {
+    try { const result = await client.auth.getUser(); user = result.data?.user || null; }
+    catch { /* Require a verified session. */ }
+  }
+  if (!user) return Response.json({ error: "UNAUTHENTICATED", message: "Sign in to use Portfolio Studio." }, { status: 401, headers });
   try {
     const enabled = aiConfigured();
     const result = await processUpload(request, {

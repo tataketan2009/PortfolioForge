@@ -1,0 +1,39 @@
+.studio.login-landing {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: clamp(28px, 5vw, 64px) 20px; color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 44%),
+    radial-gradient(circle at 90% 88%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 42%),
+    var(--paper);
+}
+.login-shell {
+  width: min(100%, 1080px); display: grid; gap: clamp(28px, 5vw, 64px); align-items: center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+.login-brand { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.625rem; letter-spacing: -.05em; margin: 0 0 46px; }
+.login-brand span { color: var(--accent); }
+.login-intro h1 {
+  font-family: Arial, Helvetica, sans-serif; font-weight: 700;
+  font-size: clamp(2.5rem, calc(5.2vw * var(--site-text-scale, 1)), 4.5rem);
+  line-height: 1.02; letter-spacing: -.055em; margin: 14px 0 22px;
+}
+.login-intro .studio-lede { max-width: 44ch; font-size: 1.0625rem; line-height: 1.65; color: var(--muted); margin: 0; }
+.studio .login-card {
+  background: var(--surface, #191c27); border: 1px solid var(--line); border-radius: 20px;
+  padding: clamp(22px, 3.4vw, 36px); margin: 0; box-shadow: 0 26px 70px #0005; min-width: 0;
+}
+.login-card > h2 { font: 700 clamp(1.5rem, 2.6vw, 1.9rem)/1.2 Arial, Helvetica, sans-serif; letter-spacing: -.03em; margin: 0 0 8px; }
+.login-card > .login-card-sub { color: var(--muted); font-size: .875rem; line-height: 1.55; margin: 0 0 8px; }
+.studio .login-card .studio-account-panel {
+  background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none;
+}
+.login-card .studio-account-panel > p { color: var(--muted); }
+.login-card .studio-actions { margin-top: 22px; }
+.login-card .studio-button { min-height: 42px; }
+[data-site-theme="light"] .studio .login-card .studio-account-panel { background: transparent; border: 0; }
+@media (max-width: 860px) {
+  .login-shell { grid-template-columns: minmax(0, 1fr); }
+  .login-brand { margin-bottom: 28px; }
+  .login-intro h1 { margin: 10px 0 16px; }
+}
+@media print { .login-landing { min-height: auto; background: none; } }

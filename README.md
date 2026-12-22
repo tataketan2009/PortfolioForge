@@ -7,7 +7,8 @@ An AI-assisted portfolio generator for students. Structured résumé data is ren
 1. Install Node.js 20.9 or newer.
 2. In this folder run `npm install`.
 3. Run `npm run dev` and open http://127.0.0.1:3000.
-4. Select **Open Portfolio Studio** or visit http://127.0.0.1:3000/studio.
+4. Sign in or create an account. After signing in, Portfolio Studio opens at http://127.0.0.1:3000/studio.
+5. The fictional sample portfolio templates remain available for preview at http://127.0.0.1:3000/sample.
 
 Try the fictional example or upload a text-based résumé, choose a résumé or portfolio template, and edit the fields with a live preview. Common fields are extracted locally. AI extraction is optional and disabled by default. Résumés can be printed or saved as PDF.
 
@@ -31,8 +32,8 @@ Try the fictional example or upload a text-based résumé, choose a résumé or 
 - `updates/NEXT-PROMPT.md` — copy into a new chat to continue.
 - `AGENTS.md` — session instructions.
 
-The studio keeps drafts in the current tab. Accounts, saved drafts and publishing are future milestones. Keep secrets in `.env.local` and never put real résumés in the progress log.
+The studio supports private account drafts and image storage when Supabase is configured. See [Supabase setup](docs/supabase-setup.md). Public publishing remains a future milestone. Keep secrets in `.env.local` and never put real résumés in the progress log.
 
 ## Dark portfolio preview
 
-The EDITORIAL / 001 homepage includes an animated portrait and scroll reveals. In Portfolio Studio, select a photo during review to personalize the preview. Photos stay in the browser tab and are lost on refresh. Reduced-motion settings are respected. See [portrait credits](docs/portrait-credits.md).
+The EDITORIAL / 001 homepage includes an animated portrait and scroll reveals. In Portfolio Studio, select a photo during review to personalize the preview. Photos stay in the browser tab until you save a private draft. Reduced-motion settings are respected. See [portrait credits](docs/portrait-credits.md).
