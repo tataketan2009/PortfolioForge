@@ -1,1 +1,4 @@
-export default { agentRules: false };
+export default {
+  agentRules: false,
+  outputFileTracingRoot: process.cwd(),
+};

@@ -36,9 +36,16 @@
 .studio-wrap:has(.editor-workspace) { width: min(100% - 36px, 1280px); }
 .editor-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: start; gap: 24px; }
 .live-draft-preview { position: sticky; top: 12px; min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #191c27; }
-.live-preview-label { display: flex; justify-content: space-between; gap: 8px; padding: 12px 15px; font-size: 0.8125rem; }
+.live-preview-label { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 15px; font-size: 0.8125rem; }
+.live-preview-label > div:first-child { display: flex; align-items: baseline; gap: 8px; }
 .live-preview-label span { color: var(--muted); }
-.live-preview-canvas { max-height: 78vh; overflow: auto; padding: 12px; background: #292c38; }
+.live-device-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line, rgba(255,255,255,0.14)); border-radius: 999px; background: rgba(0,0,0,0.22); }
+.live-device-toggle button { border: 0; background: transparent; color: var(--muted); font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: background 180ms ease, color 180ms ease; }
+.live-device-toggle button[aria-pressed="true"] { background: var(--ink, #f4f4f0); color: var(--paper, #0c0d10); }
+.live-preview-canvas { max-height: 78vh; overflow: auto; padding: 12px; background: #292c38; display: flex; justify-content: center; }
+.live-preview-frame { width: 100%; max-width: 100%; transition: max-width 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+.live-preview-canvas[data-device="tablet"] .live-preview-frame { max-width: 768px; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+.live-preview-canvas[data-device="mobile"] .live-preview-frame { max-width: 390px; border: 1px solid rgba(255,255,255,0.22); border-radius: 18px; overflow: hidden; box-shadow: 0 22px 48px rgba(0,0,0,0.45); }
 .live-preview-canvas .resume-document { padding: 22px; font-size: 0.75rem; min-height: 480px; }
 .live-preview-canvas .resume-header h1 { font-size: 1.75rem; margin: 0 0 6px; letter-spacing: -.045em; }
 .live-preview-canvas .resume-body h2 { font-size: 0.75rem; margin: 0 0 9px; letter-spacing: .08em; }

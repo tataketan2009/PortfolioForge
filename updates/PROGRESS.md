@@ -323,3 +323,23 @@
   - Global accent-tinted tactile click ripple layer (`.pm-ripple-layer` / `.pm-click-ripple`) expanding from the exact pointer position on every click (slightly larger on interactive controls; skipped on `imperial-sovereign` and `celestial-throne` so they keep their own shockwaves/bursts). Cleaned up timers and DOM nodes on unmount.
   - Spring press feedback (`scale(0.975)`) and smooth transitions across all links and buttons.
 - Verification: `npm test` passed 29/29.
+
+## 2026-12-22 - Studio Device Preview toggle, mobile 390px polish & Next config fix
+
+- Added **Desktop / Tablet / Mobile** segmented viewport toggle inside `components/LiveDraftPreview.js` + `app/studio/workflow.css` (smoothly frames preview to `100%`, `768px`, or `390px`).
+- Added comprehensive responsive & mobile (`<= 640px` and `.live-preview-canvas[data-device="mobile"]`) polish rules in `app/layout-animations.css` covering all 12 layouts: single-column hero/grid stacking, overflow clipping, hidden cramped desktop navs/rails/constellation bars, clean `obsidian-monolith` mobile lockup, and comfortable padding.
+- Silenced the `Next.js ignored package-lock.json` warning by setting `outputFileTracingRoot: process.cwd()` in `next.config.mjs`.
+- Verification: `npm test` passed 29/29.
+
+## 2026-12-22 - Direct one-click résumé PDF download
+
+- Added zero-dependency ATS-friendly vector PDF generator in `lib/resume-pdf.mjs` (A4 multi-page, Helvetica/Helvetica-Bold, respects section order, hidden sections, custom titles, theme/custom accent colour, email/link visibility, and safe character sanitization).
+- Added one-click **Download PDF ↓** button alongside **Print** in `components/ResumeResult.js`.
+- Added `tests/resume-pdf.test.mjs` verifying PDF 1.4 header, EOF, xref table, candidate name, and safe filename generation.
+- Verification: `tests/resume-pdf.test.mjs` 1/1 passed, `npm test` 29/29 passed.
+
+## 2026-12-22 - Glassmorphism & visual-style support in direct PDF downloads
+
+- Upgraded `lib/resume-pdf.mjs` from a plain-white ATS-only layout to a card-based PDF 1.4 renderer supporting `presentation.designStyle` (`glassmorphism`, `neumorphism`, `claymorphism`, `brutalism`, `neo-brutalism`, `cyberpunk`) via PDF `ExtGState` alpha transparency (`A16`–`A90`), rounded translucent frosted cards, ambient glow orbs, and multi-page backdrop redraws while keeping all text selectable and ATS-readable.
+- Added a dedicated Glassmorphism test in `tests/resume-pdf.test.mjs` verifying `/ExtGState`, alpha operators (`/A16 gs`, `/A65 gs`), and selectable candidate text.
+- Verification: `tests/resume-pdf.test.mjs` 2/2 passed, `npm test` 29/29 passed.

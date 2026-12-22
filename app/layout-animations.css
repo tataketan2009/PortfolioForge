@@ -351,3 +351,111 @@
     transform: none !important;
   }
 }
+
+/* ================================================================ */
+/* Responsive & mobile (390×844) polish pass across all 12 layouts  */
+/* Works on both real narrow screens and Studio Mobile preview      */
+/* ================================================================ */
+.live-preview-canvas[data-device="mobile"] .portfolio-theme {
+  overflow-x: clip;
+}
+.live-preview-canvas[data-device="mobile"] .rd-shell { padding-right: 0; }
+.live-preview-canvas[data-device="mobile"] .rd-index-rail { display: none; }
+.live-preview-canvas[data-device="mobile"] .rd-tricol,
+.live-preview-canvas[data-device="mobile"] .rd-record,
+.live-preview-canvas[data-device="mobile"] .ci-hero,
+.live-preview-canvas[data-device="mobile"] .ci-bento,
+.live-preview-canvas[data-device="mobile"] .ci-bottom-grid,
+.live-preview-canvas[data-device="mobile"] .om-lockup,
+.live-preview-canvas[data-device="mobile"] .kb-hero,
+.live-preview-canvas[data-device="mobile"] .kb-slabs,
+.live-preview-canvas[data-device="mobile"] .kb-about-grid,
+.live-preview-canvas[data-device="mobile"] .ag-grid,
+.live-preview-canvas[data-device="mobile"] .imp-hero,
+.live-preview-canvas[data-device="mobile"] .cel-hero,
+.live-preview-canvas[data-device="mobile"] .bg-hero,
+.live-preview-canvas[data-device="mobile"] .bg-projects,
+.live-preview-canvas[data-device="mobile"] .bg-lower {
+  grid-template-columns: 1fr !important;
+}
+.live-preview-canvas[data-device="mobile"] .ci-span-2 { grid-column: auto !important; }
+.live-preview-canvas[data-device="mobile"] .ci-cmd-pill,
+.live-preview-canvas[data-device="mobile"] .rd-nav,
+.live-preview-canvas[data-device="mobile"] .kb-nav,
+.live-preview-canvas[data-device="mobile"] .om-nav,
+.live-preview-canvas[data-device="mobile"] .imp-nav,
+.live-preview-canvas[data-device="mobile"] .cel-nav,
+.live-preview-canvas[data-device="mobile"] .es-topnav {
+  display: none !important;
+}
+.live-preview-canvas[data-device="mobile"] .om-side-left,
+.live-preview-canvas[data-device="mobile"] .om-side-right {
+  margin: 0 !important;
+  text-align: center !important;
+  font-size: clamp(2.1rem, 11vw, 3.2rem) !important;
+}
+.live-preview-canvas[data-device="mobile"] .rd-main,
+.live-preview-canvas[data-device="mobile"] .ci-main,
+.live-preview-canvas[data-device="mobile"] .rd-topbar,
+.live-preview-canvas[data-device="mobile"] .ci-topbar {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+@media (max-width: 640px) {
+  .portfolio-theme { overflow-x: clip; }
+  .portfolio-theme img { max-width: 100%; }
+
+  /* Executive layouts: Research Dossier & Carbon Index */
+  .rd-shell { padding-right: 0; }
+  .rd-index-rail { display: none; }
+  .rd-topbar, .ci-topbar { padding: 12px 16px; gap: 10px; }
+  .rd-main, .ci-main { padding: 20px 16px 56px; }
+  .rd-nav, .ci-cmd-pill { display: none; }
+  .rd-display-name { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+  .rd-tricol, .rd-record { grid-template-columns: 1fr; }
+  .rd-col { border-right: 0; border-bottom: 1px solid var(--rd-line); padding: 20px 0; }
+  .rd-dossier-row { grid-template-columns: 1fr auto; gap: 8px; }
+  .rd-row-meta { display: none; }
+  .rd-ledger-row { grid-template-columns: 1fr; gap: 4px; }
+  .rd-footer { flex-direction: column; gap: 8px; padding: 16px; }
+  .ci-topbar { grid-template-columns: 1fr auto; }
+  .ci-hero h1 { font-size: clamp(2.2rem, 10.5vw, 3.1rem); }
+  .ci-hero, .ci-bento, .ci-bottom-grid { grid-template-columns: 1fr; }
+  .ci-span-2 { grid-column: auto; }
+  .ci-drawer { width: 100%; padding: 20px 16px; }
+
+  /* Flagship & Royal layouts: prevent overlap/overflow on 390px phones */
+  .om-lockup, .kb-hero, .kb-slabs, .kb-about-grid, .imp-hero, .cel-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .om-side-left, .om-side-right {
+    margin: 0 !important;
+    text-align: center;
+    font-size: clamp(2.2rem, 11vw, 3.4rem);
+  }
+  .om-nav, .kb-nav, .imp-nav, .cel-nav, .es-topnav { display: none; }
+  .om-topbar, .kb-topbar, .imp-topbar, .cel-topbar {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .om-section, .kb-section, .imp-section, .cel-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .cel-constellation { display: none; }
+  .ag-grid { grid-template-columns: 1fr; }
+  .ag-dock { max-width: calc(100vw - 24px); overflow-x: auto; }
+
+  /* Earlier structural layouts: crisp spacing on narrow phones */
+  .bg-nav-links { gap: 10px; font-size: 12px; }
+  .bg-hero, .bg-projects, .bg-lower { grid-template-columns: 1fr; }
+  .bg-talk { display: none; }
+  .es-rail { display: none; }
+  .es-hero { grid-template-columns: 1fr; gap: 20px; }
+  .pc-row { grid-template-columns: 1fr; }
+  .ss-shell { grid-template-columns: 1fr; }
+  .live-preview-label { padding: 10px 12px; }
+  .live-device-toggle button { padding: 4px 8px; }
+}
