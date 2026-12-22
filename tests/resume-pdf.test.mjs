@@ -23,3 +23,19 @@ test("glassmorphism design style renders backdrop orbs and translucent frosted c
   assert.ok(text.includes("/A65 gs"), "draws ambient gradient glow orbs");
   assert.ok(text.includes(draft.basics.full_name), "keeps selectable candidate text");
 });
+
+test("all 15 visual design styles render valid styled PDFs", () => {
+  const styles = [
+    "minimalism", "maximalism", "glassmorphism", "neumorphism", "claymorphism",
+    "brutalism", "neo-brutalism", "skeuomorphism", "flat", "material",
+    "bento", "y2k", "retro", "cyberpunk", "editorial",
+  ];
+  for (const designStyle of styles) {
+    const bytes = buildResumePdfBytes(draft, { theme: "modern", presentation: { designStyle } });
+    const text = new TextDecoder("latin1").decode(bytes);
+    assert.ok(text.startsWith("%PDF-1.4\n"), `${designStyle}: valid PDF header`);
+    assert.ok(text.includes("%%EOF"), `${designStyle}: EOF marker`);
+    assert.ok(text.includes(draft.basics.full_name), `${designStyle}: selectable candidate name`);
+    assert.ok(text.includes("0 0 595.28 841.89 re f Q"), `${designStyle}: draws full-page backdrop`);
+  }
+});

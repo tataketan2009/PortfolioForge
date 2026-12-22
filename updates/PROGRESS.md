@@ -343,3 +343,16 @@
 - Upgraded `lib/resume-pdf.mjs` from a plain-white ATS-only layout to a card-based PDF 1.4 renderer supporting `presentation.designStyle` (`glassmorphism`, `neumorphism`, `claymorphism`, `brutalism`, `neo-brutalism`, `cyberpunk`) via PDF `ExtGState` alpha transparency (`A16`–`A90`), rounded translucent frosted cards, ambient glow orbs, and multi-page backdrop redraws while keeping all text selectable and ATS-readable.
 - Added a dedicated Glassmorphism test in `tests/resume-pdf.test.mjs` verifying `/ExtGState`, alpha operators (`/A16 gs`, `/A65 gs`), and selectable candidate text.
 - Verification: `tests/resume-pdf.test.mjs` 2/2 passed, `npm test` 29/29 passed.
+
+## 2026-12-22 - All 15 visual styles supported in direct PDF downloads
+
+- Added the remaining 9 visual styles to `DESIGN_PDF_STYLES` in `lib/resume-pdf.mjs` matching `app/design-styles.css` tokens (`minimalism`, `maximalism`, `skeuomorphism`, `flat`, `material`, `bento`, `y2k`, `retro`, `editorial`), including gradient orbs for `maximalism`, `skeuomorphism`, and `y2k`.
+- Added a test in `tests/resume-pdf.test.mjs` verifying all 15 visual design styles emit valid PDF 1.4 documents with full-page backdrops and selectable text.
+- Verification: `tests/resume-pdf.test.mjs` 3/3 passed, `npm test` 29/29 passed.
+
+## 2026-12-22 - Supabase schema & helper prep for expiring public links (/p/[slug])
+
+- Added `supabase/migrations/20261222151500_public_portfolio_links.sql` following existing RLS conventions: owner CRUD policies, anon column-scoped read policy for published non-expired links only, `plan_status` (`trial`, `active`, `expired`, `cancelled`), default 15-day `expires_at`, and `renewal_provider` (`razorpay` / `upi`) + `last_payment_ref` fields.
+- Added `lib/public-links.mjs` with slug normalization/validation, 15-day expiry calculation, live/expired/unpublished status evaluator, `/p/[slug]` path helper, and Razorpay/UPI renewal order stub (`buildRenewalOrderStub`).
+- Added `tests/public-links.test.mjs` covering slug validation, expiry checks, and renewal stub bounds.
+- Verification: `tests/public-links.test.mjs` + `tests/resume-pdf.test.mjs` 6/6 passed, `npm test` 29/29 passed.
