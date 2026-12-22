@@ -356,3 +356,9 @@
 - Added `lib/public-links.mjs` with slug normalization/validation, 15-day expiry calculation, live/expired/unpublished status evaluator, `/p/[slug]` path helper, and Razorpay/UPI renewal order stub (`buildRenewalOrderStub`).
 - Added `tests/public-links.test.mjs` covering slug validation, expiry checks, and renewal stub bounds.
 - Verification: `tests/public-links.test.mjs` + `tests/resume-pdf.test.mjs` 6/6 passed, `npm test` 29/29 passed.
+
+## 2026-12-22 - Unified npm test suite & Glassmorphism PDF spot-check
+
+- Added `tests/resume-pdf.test.mjs` and `tests/public-links.test.mjs` into the `npm test` script in `package.json`.
+- Generated and structurally verified a Glassmorphism PDF from `data/demo-draft.json` (`8,727` bytes, `1` page, `4` ambient orbs, `5` translucent frosted cards, `5` borders, valid `%PDF-1.4` header and `%%EOF`).
+- Verification: `npm test` passed **35/35**.
