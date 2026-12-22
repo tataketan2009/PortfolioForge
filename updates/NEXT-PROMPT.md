@@ -20,7 +20,7 @@ Continue PortfolioForge. Read `AGENTS.md`, `README.md`, and `updates/PROGRESS.md
   - Zero-dependency vector PDF 1.4 generator supporting **all 15 visual design styles** (including Glassmorphism backdrop orbs & translucent frosted cards via `ExtGState` alpha dictionaries `A16`–`A90`), clickable `/Subtype /Link` URI annotations (project GitHub/live URLs + header `mailto:`), style-matched Type1 fonts (`Times-Roman`/`Times-Bold` for `editorial`, `Courier-Bold` headings for `cyberpunk`), and bottom-rule-only dividers for `minimalism`.
 - **Supabase & expiring links prep**:
   - Existing drafts/images schema: `supabase/migrations/20261220170152_portfolio_drafts.sql`.
-  - Prepped expiring links schema: `supabase/migrations/20261222151500_public_portfolio_links.sql` (`public.public_portfolio_links` with `slug`, `is_published`, `plan_status`, 15-day `expires_at`, `renewal_provider`, `last_payment_ref`, owner CRUD + anon active-only column-scoped RLS).
+  - Prepped expiring links schema: `supabase/migrations/20261222151500_public_portfolio_links.sql` (`public.public_portfolio_links` with `slug`, `is_published`, `plan_status`, 6-month `expires_at`, `renewal_provider`, `last_payment_ref`, owner CRUD + anon active-only column-scoped RLS).
   - Helper module & stub: `lib/public-links.mjs` (`normalizePortfolioSlug`, `isValidPortfolioSlug`, `computeExpiryIso`, `evaluateLinkStatus`, `publicPortfolioPath`, `buildRenewalOrderStub`).
 - **`README.md`** updated for GitHub with all 12 layouts, 15 styles, PDF export, scripts, and roadmap.
 
@@ -31,7 +31,7 @@ Continue PortfolioForge. Read `AGENTS.md`, `README.md`, and `updates/PROGRESS.md
 
 ## Next milestone (tomorrow)
 1. Apply `supabase/migrations/20261222151500_public_portfolio_links.sql` to Supabase.
-2. Build the live **`/p/[slug]`** public portfolio route with 15-day expiry enforcement and clean expired state UI.
+2. Build the live **`/p/[slug]`** public portfolio route with 6-month expiry enforcement and clean expired state UI.
 3. Add a Publish / Copy Link panel in `/studio` wired to `public_portfolio_links`.
 4. Wire up **Razorpay / UPI** checkout order creation and webhook signature verification to replace `buildRenewalOrderStub`.
 5. Run `npm run build` and `git push origin main` locally (with `.env.local` loaded; sandbox blocks outbound git pushes and reading `.env*`).

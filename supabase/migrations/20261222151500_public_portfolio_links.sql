@@ -6,7 +6,7 @@ create table public.public_portfolio_links (
   slug text not null unique check (slug ~ '^[a-z0-9](?:[a-z0-9-]{1,62}[a-z0-9])$'),
   is_published boolean not null default true,
   plan_status text not null default 'trial' check (plan_status in ('trial', 'active', 'expired', 'cancelled')),
-  expires_at timestamptz not null default (now() + interval '15 days'),
+  expires_at timestamptz not null default (now() + interval '6 months'),
   renewal_provider text check (renewal_provider in ('razorpay', 'upi') or renewal_provider is null),
   last_payment_ref text check (last_payment_ref is null or char_length(last_payment_ref) <= 120),
   created_at timestamptz not null default now(),

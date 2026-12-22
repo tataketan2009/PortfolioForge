@@ -23,7 +23,7 @@ An AI-assisted résumé-to-portfolio web app built with **Next.js 16**, **React 
   - Optional AI extraction is disabled by default and requires explicit consent and configuration.
 - **Supabase accounts & RLS**:
   - Private draft saving and image uploads backed by Row-Level Security (`supabase/migrations/20261220170152_portfolio_drafts.sql`).
-  - Schema and helpers prepped for upcoming 15-day expiring public links (`/p/[slug]`) and Razorpay/UPI renewal (`supabase/migrations/20261222151500_public_portfolio_links.sql`, `lib/public-links.mjs`).
+  - Schema and helpers prepped for upcoming 6-month expiring public links (`/p/[slug]`) and Razorpay/UPI renewal (`supabase/migrations/20261222151500_public_portfolio_links.sql`, `lib/public-links.mjs`).
 
 ## Run locally
 
@@ -73,7 +73,7 @@ updates/        Ongoing progress log (PROGRESS.md)
 - [x] Studio Desktop / Tablet / Mobile preview toggle + mobile polish
 - [x] Direct one-click vector PDF résumé download
 - [x] Supabase migration & helper stubs for expiring public links
-- [ ] Live `/p/[slug]` public publishing route with 15-day expiry enforcement
+- [ ] Live `/p/[slug]` public publishing route with 6-month expiry enforcement
 - [ ] Razorpay / UPI checkout & webhook renewal flow
 
 ## Docs & notes

@@ -18,20 +18,20 @@ test("normalizePortfolioSlug and isValidPortfolioSlug handle safe URL slugs", ()
   assert.equal(publicPortfolioPath("Mira Rao"), "/p/mira-rao");
 });
 
-test("computeExpiryIso defaults to 15 days and evaluateLinkStatus flags live vs expired", () => {
+test("computeExpiryIso defaults to 180 days (~6 months) and evaluateLinkStatus flags live vs expired", () => {
   const start = new Date("2026-12-22T00:00:00.000Z");
   const expiresAt = computeExpiryIso(DEFAULT_TRIAL_DAYS, start);
-  assert.equal(expiresAt, "2027-01-06T00:00:00.000Z");
+  assert.equal(expiresAt, "2027-06-20T00:00:00.000Z");
 
   const live = evaluateLinkStatus(
     { is_published: true, plan_status: "trial", expires_at: expiresAt },
-    new Date("2026-12-27T00:00:00.000Z")
+    new Date("2027-06-10T00:00:00.000Z")
   );
   assert.deepEqual(live, { status: "trial", isLive: true, daysLeft: 10 });
 
   const expired = evaluateLinkStatus(
     { is_published: true, plan_status: "trial", expires_at: expiresAt },
-    new Date("2027-01-07T00:00:00.000Z")
+    new Date("2027-06-21T00:00:00.000Z")
   );
   assert.deepEqual(expired, { status: "expired", isLive: false, daysLeft: 0 });
 });

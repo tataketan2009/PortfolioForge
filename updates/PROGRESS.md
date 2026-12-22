@@ -387,3 +387,9 @@
 - Added `01`–`12` index numbers and frosted `N themes` pill badges on layout cards that include exclusive colour themes in `components/TemplateGallery.js`.
 - Polished `.template-card` and `.layout-card` in `app/studio/workflow.css` with consistent card heights, smooth hover lift (`translateY(-4px)` + shadow), and crisp `:focus-visible` keyboard outlines.
 - Verification: `npm test` passed **36/36**.
+
+## 2026-12-22 - Default public link expiry changed from 15 days to 6 months
+
+- Updated `supabase/migrations/20261222151500_public_portfolio_links.sql` default `expires_at` from `interval '15 days'` to `interval '6 months'`.
+- Updated `DEFAULT_TRIAL_DAYS` in `lib/public-links.mjs` from `15` to `180` (~6 months) and adjusted `tests/public-links.test.mjs`, `README.md`, and `updates/NEXT-PROMPT.md` to match.
+- Verification: `npm test` passed **36/36**.
