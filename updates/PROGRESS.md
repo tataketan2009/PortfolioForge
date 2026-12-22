@@ -368,3 +368,9 @@
 - Upgraded `lib/resume-pdf.mjs` with clickable PDF `/Subtype /Link` URI annotations (project GitHub/live URLs + header `mailto:`), style-matched Type1 fonts (`Times-Roman`/`Times-Bold` for `editorial`, `Courier-Bold` headings for `cyberpunk`), and bottom-rule-only dividers for `minimalism`.
 - Added test coverage in `tests/resume-pdf.test.mjs` verifying link annotations, serif fonts on `editorial`, and mono headings on `cyberpunk`.
 - Verification: `npm test` passed **36/36**.
+
+## 2026-12-22 - Mobile 390px polish sweep across all 12 layouts
+
+- Brought `.live-preview-canvas[data-device="mobile"]` into full parity with `@media (max-width: 640px)` in `app/layout-animations.css` across all 12 layouts: stacked `es-hero`, `pc-row`, `ss-shell`, `rd-ledger-row`; hid cramped `es-rail`, `bg-talk`, `cel-constellation`, `rd-status`, and `rd-row-meta`; reset `rd-col` borders and stacked `rd-footer`; fixed `ci-drawer` width, `ag-dock` horizontal scroll, and `bg-nav-links` gap.
+- Replaced `vw`-scaled headline sizes inside Studio's `390px` Mobile frame with fixed safe sizes and added `overflow-wrap: anywhere` on long display headings in both modes to prevent horizontal overflow.
+- Verification: `npm test` passed **36/36**.
