@@ -1,25 +1,37 @@
 # Continuation prompt
 
-Continue PortfolioForge. Read AGENTS.md, README.md and updates/PROGRESS.md first.
+Continue PortfolioForge. Read `AGENTS.md`, `README.md`, and `updates/PROGRESS.md` first.
 
-## Current state
-- `/` is a direct login / sign-up page; signed-in visitors go to `/studio`, signing in opens the editor, signing out returns to `/`. The sample portfolio lives at `/sample` and stays on `editorial-001` (Cobalt Studio).
-- Login / account panel (`components/StudioAccountPanel.js`): the **Sign in** and **Create account** buttons are rendered immediately in the server HTML, even before the account check resolves or if it fails ("Could not load your account. You can still sign in or create an account below."). Buttons stay disabled until React hydrates so a pre-hydration click can never fall back to a native GET submit. In the signed-in sidebar Account panel there are both **Create another account** (signs out and returns to `/` with the form) and **Sign out**.
-- Out of the box (no layout, colour theme or visual style chosen) the portfolio renders **Poster Checkerboard** with the **Poster Acid** palette: near-black `#090a0a` background, off-white `#f2f2ec` ink, muted `#a3a59e`, acid-lime `#c8f53e` accent. `defaultPortfolioLayout` is `"poster-checkerboard"`; `templates.portfolio[0]` is `["poster", "Poster Acid", ...]` (`defaultPortfolioTheme`). The `[data-theme="poster"]` palette in `app/presentation.css` applies to all 5 layouts by default; any other colour theme (7 others incl. Cobalt Studio, Editorial Paper, Red Signal, Aurora Grid, Mono Index, Sunset Studio, Gallery Frame) or any of the 15 visual design styles overrides it. `/sample` keeps the original Cobalt Studio Editorial / 001 look via explicit props in `SamplePortfolio.js`.
-- `poster-checkerboard` matches the user's GIF reference: near-black background, off-white condensed uppercase display type, off-white-framed monochrome portrait, round white `MENU` pill with full-screen overlay (Esc closes), acid-lime solid `GET IN TOUCH` pill + outlined `VIEW WORK` button, checkerboard project rows with a lime highlight strip behind the first word of each project title. Motion: horizontal scroll-scrub of the display lines, pixel/parallax portrait on load, rows sliding in from opposing outer edges (80ms delay), reduced-motion fallbacks.
-- Files: `templates/{split-sidebar,bento-grid,poster-checkerboard,editorial-strip}/index.js`, `templates/shared.js` (client helpers incl. `useStickyFit`, `scrollToId`, `ProjectMedia`), `templates/index.js` (registry), `app/templates.css` (all layout CSS), `app/presentation.css` (portfolio palettes incl. `data-theme="poster"`), `components/{PortfolioPreview,LiveDraftPreview,PortfolioMotion,TemplateGallery,AppearanceControls,SamplePortfolio}.js`, `app/icon.svg`.
+## Current state (as of 2026-12-22)
+- `/` is the direct login / sign-up page; signed-in visitors redirect to `/studio`, signing in opens the editor, signing out returns to `/`. `/sample` stays on `editorial-001` (Cobalt Studio).
+- **12 structural portfolio layouts** registered in `templates/index.js` and `lib/presentation.mjs`:
+  - `poster-checkerboard` (default, theme `poster`), `editorial-001`, `split-sidebar`, `bento-grid`, `editorial-strip`
+  - `obsidian-monolith`, `atelier-gallery`, `kinetic-blueprint`, `imperial-sovereign`, `celestial-throne`
+  - `research-dossier` (`dossier-alabaster`, `dossier-graphite`, `dossier-parchment`), `carbon-index` (`carbon-signal`, `carbon-ledger`, `carbon-titanium`)
+- **Universal motion & polish**:
+  - Top hairline scroll-progress bar, auto-discovered staggered scroll reveals, and accent-tinted click ripples across all 12 layouts (`components/PortfolioMotion.js`, `app/layout-animations.css`).
+  - Global `PortfolioForge.` brand-click & route-transition loader (`components/ForgeLoader.js`, `app/forge-loader.css`, `app/loading.js`, `app/studio/loading.js`).
+  - Respects `prefers-reduced-motion` for visitors while allowing Studio testing overrides (`data-force-motion="true"`).
+- **Studio UX & responsive polish**:
+  - Sticky, self-scrolling live preview (`app/studio/workflow.css`, `1380px` workspace width, `1fr : 1.05fr` split) with **Desktop / Tablet / Mobile** (`100%` / `768px` / `390px`) viewport toggle (`components/LiveDraftPreview.js`).
+  - Full `390px` mobile parity across all 12 layouts inside both `@media (max-width: 640px)` and `.live-preview-canvas[data-device="mobile"]` (`app/layout-animations.css`).
+  - Template gallery cards numbered `01`–`12` with frosted `N themes` pill badges on layouts with exclusive colour themes (`components/TemplateGallery.js`).
+- **Direct one-click PDF export (`lib/resume-pdf.mjs`, `components/ResumeResult.js`)**:
+  - Zero-dependency vector PDF 1.4 generator supporting **all 15 visual design styles** (including Glassmorphism backdrop orbs & translucent frosted cards via `ExtGState` alpha dictionaries `A16`–`A90`), clickable `/Subtype /Link` URI annotations (project GitHub/live URLs + header `mailto:`), style-matched Type1 fonts (`Times-Roman`/`Times-Bold` for `editorial`, `Courier-Bold` headings for `cyberpunk`), and bottom-rule-only dividers for `minimalism`.
+- **Supabase & expiring links prep**:
+  - Existing drafts/images schema: `supabase/migrations/20261220170152_portfolio_drafts.sql`.
+  - Prepped expiring links schema: `supabase/migrations/20261222151500_public_portfolio_links.sql` (`public.public_portfolio_links` with `slug`, `is_published`, `plan_status`, 15-day `expires_at`, `renewal_provider`, `last_payment_ref`, owner CRUD + anon active-only column-scoped RLS).
+  - Helper module & stub: `lib/public-links.mjs` (`normalizePortfolioSlug`, `isValidPortfolioSlug`, `computeExpiryIso`, `evaluateLinkStatus`, `publicPortfolioPath`, `buildRenewalOrderStub`).
+- **`README.md`** updated for GitHub with all 12 layouts, 15 styles, PDF export, scripts, and roadmap.
 
 ## Verified
-- `npm test` 29/29; production build; `node scripts/check-template.cjs --http`; `node --env-file=.env.local scripts/check-studio.mjs`.
-- Headless Chromium: default-look probe 14/14 (gallery preselects Poster Checkerboard + Poster Acid and no design style; live preview palette/CTA; all 5 layouts inherit the poster palette; Editorial Paper and Cyberpunk override it; Template default restores it; full preview 1440x900 + 390x844 without overflow; `/sample` stays cobalt `#91afff` + editorial-001). Layout geometry/overflow/persistence suite 32/32 and interaction suite 56/56 against the new defaults, no console errors.
-- Login page headless probe 6/6: form visible before the account check and when it fails (aborted server actions), Create account submits sign-up intent and shows the server response, Sign in opens `/studio`, signed-in `/` redirects to `/studio`, no console errors; sidebar probe confirmed "Create another account" switches back to `/` with the login form.
-- Test drafts created by checks were deleted. Credentials are in git-ignored `.env.local` (`PORTFOLIOFORGE_TEST_EMAIL` / `PORTFOLIOFORGE_TEST_PASSWORD`) - keep them private. Dev server: http://127.0.0.1:3000 (restart with `npm run dev -- -H 127.0.0.1 -p 3000`; stop it and delete `.next` before `npm run build`).
+- `npm test` now includes `tests/resume-pdf.test.mjs` and `tests/public-links.test.mjs` — **36/36 passed**.
+- Structurally spot-checked a Glassmorphism PDF from `data/demo-draft.json` (`8,727` bytes, `1` page, `4` ambient orbs, `5` translucent frosted cards, `5` borders, valid `%PDF-1.4` / `%%EOF`).
+- Local commits on `main`: `ad07f37` → `d24d22e` → `c524380` → `d230559` → `8d3f686` → `7dfca23` → `2f1aeaa` → `3b1c621` → `5bc4235` (exclude `.env.example`, `.env.local`, and `Microsoft/` from staging).
 
-## Still unverified / next
-- Every one of the 8 colour themes x 5 layouts x 15 visual design styles combination (spot checks: default poster palette on all 5 layouts, Cyberpunk on Bento and default, Editorial Paper on default), plus real phone-hardware review.
-- Live AI extraction (needs a real OpenAI key) and print/PDF output.
-- Next milestone: public publishing, or further studio polish from updates/PROGRESS.md.
-
-## Working notes
-- `page.evaluate` DOM `.click()` avoids the floating "Menu" pill and Next dev badge intercepting pointer clicks in headless checks.
-- Playwright locators and `page.click` support `:has-text(...)`; `document.querySelector` inside `page.evaluate` does not, so evaluate-based helpers rewrite it to a text search.
+## Next milestone (tomorrow)
+1. Apply `supabase/migrations/20261222151500_public_portfolio_links.sql` to Supabase.
+2. Build the live **`/p/[slug]`** public portfolio route with 15-day expiry enforcement and clean expired state UI.
+3. Add a Publish / Copy Link panel in `/studio` wired to `public_portfolio_links`.
+4. Wire up **Razorpay / UPI** checkout order creation and webhook signature verification to replace `buildRenewalOrderStub`.
+5. Run `npm run build` and `git push origin main` locally (with `.env.local` loaded; sandbox blocks outbound git pushes and reading `.env*`).
