@@ -374,3 +374,10 @@
 - Brought `.live-preview-canvas[data-device="mobile"]` into full parity with `@media (max-width: 640px)` in `app/layout-animations.css` across all 12 layouts: stacked `es-hero`, `pc-row`, `ss-shell`, `rd-ledger-row`; hid cramped `es-rail`, `bg-talk`, `cel-constellation`, `rd-status`, and `rd-row-meta`; reset `rd-col` borders and stacked `rd-footer`; fixed `ci-drawer` width, `ag-dock` horizontal scroll, and `bg-nav-links` gap.
 - Replaced `vw`-scaled headline sizes inside Studio's `390px` Mobile frame with fixed safe sizes and added `overflow-wrap: anywhere` on long display headings in both modes to prevent horizontal overflow.
 - Verification: `npm test` passed **36/36**.
+
+## 2026-12-22 - Studio live-preview ergonomics
+
+- Tuned `app/studio/workflow.css` so `.studio-wrap:has(.editor-workspace)` widens to `1380px` (`1fr : 1.05fr` split) giving Tablet/Desktop live previews more breathing room.
+- Made `.live-draft-preview` a sticky flex column (`top: 16px`, `max-height: calc(100vh - 32px)`) with a pinned translucent toolbar, hairline divider, subtle elevation, `overscroll-behavior: contain`, thin scrollbar styling, and crisp `:focus-visible` outlines on the device toggle.
+- Raised narrow-screen preview height slightly (`min-height: 220px`, `max-height: 38vh`) for easier mobile/tablet editing.
+- Verification: `npm test` passed **36/36**.
