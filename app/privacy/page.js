@@ -77,7 +77,9 @@ export default function PrivacyPage() {
           <ul>
             <li>You can delete any published public link immediately inside <strong>Menu → Live links</strong>.</li>
             <li>Published links expire automatically after 6 months unless renewed.</li>
-            <li>To delete your account and all saved drafts permanently, contact the site operator (or use account deletion once enabled).</li>
+            <li>To delete your account and all saved drafts permanently, email{" "}
+              <a href="mailto:tataketan2009@gmail.com">tataketan2009@gmail.com</a>.
+            </li>
           </ul>
         </section>
 
@@ -96,7 +98,8 @@ export default function PrivacyPage() {
             Depending on where you live (including under India&apos;s Digital Personal Data
             Protection Act, 2023), you have the right to access, correct, or request deletion of
             your personal data, and to withdraw consent by deleting your published links or closing
-            your account.
+            your account. You can reach us at{" "}
+            <a href="mailto:tataketan2009@gmail.com">tataketan2009@gmail.com</a>.
           </p>
           <p>
             <em>Note: This page is a plain-language policy starter and should be reviewed by a

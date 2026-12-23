@@ -105,9 +105,9 @@ export default function TermsPage() {
         <section className="legal-section">
           <h2>8. Contact</h2>
           <p>
-            Questions about these terms or requests to remove content should be sent to the site
-            operator before public commercial launch. <em>Note: This template is a plain-language
-            starting point and is not formal legal advice.</em>
+            Questions about these terms or requests to remove content can be emailed to{" "}
+            <a href="mailto:tataketan2009@gmail.com">tataketan2009@gmail.com</a>.{" "}
+            <em>Note: This page is a plain-language starting point and is not formal legal advice.</em>
           </p>
         </section>
 
