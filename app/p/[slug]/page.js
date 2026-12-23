@@ -161,6 +161,11 @@ export default async function PublicPortfolioPage({ params }) {
     projects.push(project.image ? { ...project, image: await resolveImage(project.image) } : project);
   }
 
+  // Record a lightweight view count without blocking or breaking rendering if the migration isn't applied yet.
+  try {
+    await admin.rpc("increment_public_link_view", { target_link_id: link.id });
+  } catch { /* Safe to ignore before the view-counter migration is run. */ }
+
   return (
     <PublicPortfolioView
       draft={{ ...payload.draft, projects }}

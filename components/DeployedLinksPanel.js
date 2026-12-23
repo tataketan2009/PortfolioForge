@@ -104,11 +104,13 @@ export default function DeployedLinksPanel({ onOpenDraft, onOpenAccount, onClose
                     {st.isLive ? `Live · ${st.daysLeft}d` : st.status === "expired" ? "Expired" : "Private"}
                   </span>
                 </div>
-                {expiry && (
-                  <p className="deployed-link-meta">
-                    {st.isLive ? `Expires ${expiry}` : `Ended ${expiry}`}
-                  </p>
-                )}
+                <p className="deployed-link-meta">
+                  <strong>{Number(row.view_count || 0)} {Number(row.view_count || 0) === 1 ? "view" : "views"}</strong>
+                  {row.last_viewed_at
+                    ? ` · Last viewed ${new Date(row.last_viewed_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`
+                    : ""}
+                  {expiry ? ` · ${st.isLive ? `Expires ${expiry}` : `Ended ${expiry}`}` : ""}
+                </p>
                 <div className="deployed-link-actions">
                   <a href={path} target="_blank" rel="noreferrer" className="studio-button secondary" onClick={onClose}>
                     Open ↗
