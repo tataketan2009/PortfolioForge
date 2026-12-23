@@ -36,8 +36,9 @@ export default function PortfolioStudio({ aiAvailable }) {
   const [savedId, setSavedId] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
-  const { openSidebar, registerDraftOpener } = useSiteSidebar();
+  const { openSidebar, registerDraftOpener, registerNewDraftCreator } = useSiteSidebar();
   const draftOpener = useRef(null);
+  const newDraftCreator = useRef(null);
   const imagePaths = useRef(new Map());
   useEffect(() => {
     const params = new URL(window.location.href).searchParams;
@@ -73,6 +74,27 @@ export default function PortfolioStudio({ aiAvailable }) {
   }
   draftOpener.current = openAccountDraft;
   useEffect(() => registerDraftOpener((...args) => draftOpener.current(...args)), [registerDraftOpener]);
+  function startNewDraft() {
+    setDraft(emptyPortfolio());
+    setSource("");
+    setFlags([]);
+    setPortrait("");
+    setFile(null);
+    setKind("resume");
+    setTheme("classic");
+    setPresentation(defaultPresentation());
+    setApproved(false);
+    setShowEmail(false);
+    setShowLinks(false);
+    setSavedId("");
+    setSaveMessage("");
+    setError("");
+    imagePaths.current.clear();
+    setStage("upload");
+    if (new URL(window.location.href).searchParams.has("draft")) window.history.replaceState(null, "", "/studio");
+  }
+  newDraftCreator.current = startNewDraft;
+  useEffect(() => registerNewDraftCreator?.(() => newDraftCreator.current()), [registerNewDraftCreator]);
   async function saveCurrentDraft() {
     setSaving(true); setError(""); setSaveMessage("");
     try {
@@ -223,6 +245,7 @@ export default function PortfolioStudio({ aiAvailable }) {
           <div className="studio-actions">
             <button type="button" className="studio-button" disabled={saving} onClick={saveCurrentDraft}>{saving ? "Saving…" : "Save private draft"}</button>
             <button type="button" className="studio-button secondary" onClick={() => { setError(""); setStage("template"); }}>Change template</button>
+            <button type="button" className="studio-button secondary" onClick={startNewDraft}>+ New draft</button>
           </div>
           {!browserSupabase() && <p className="studio-note">Connect Supabase to enable account saving. See the setup guide.</p>}
           <p className="studio-note">Open Menu and select Account to sign in or load a saved draft.</p>

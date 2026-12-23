@@ -23,6 +23,7 @@ export default function SiteSidebar({ children }) {
   const dialog = useRef(null);
   const trigger = useRef(null);
   const draftOpener = useRef(null);
+  const newDraftCreator = useRef(null);
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("settings");
   const [theme, setTheme] = useState("dark");
@@ -64,6 +65,10 @@ export default function SiteSidebar({ children }) {
     draftOpener.current = fn;
     return () => { if (draftOpener.current === fn) draftOpener.current = null; };
   }, []);
+  const registerNewDraftCreator = useCallback(fn => {
+    newDraftCreator.current = fn;
+    return () => { if (newDraftCreator.current === fn) newDraftCreator.current = null; };
+  }, []);
   function closeSidebar() { setOpen(false); }
   function handleSignedIn() {
     closeSidebar(); router.replace("/studio"); router.refresh();
@@ -82,7 +87,12 @@ export default function SiteSidebar({ children }) {
     router.push("/studio?draft=" + encodeURIComponent(id));
     return true;
   }
-  return <SidebarContext.Provider value={{ openSidebar, registerDraftOpener }}>
+  function startNewDraft() {
+    if (newDraftCreator.current) newDraftCreator.current();
+    else router.push("/studio");
+    closeSidebar();
+  }
+  return <SidebarContext.Provider value={{ openSidebar, registerDraftOpener, registerNewDraftCreator }}>
     <Suspense fallback={null}><SidebarRouteSync onRoute={syncRoute} /></Suspense>
     <div className="site-content">{children}</div>
     {!onLoginPage && <button ref={trigger} type="button" className="site-menu-trigger" aria-haspopup="dialog" aria-expanded={open}
@@ -99,7 +109,7 @@ export default function SiteSidebar({ children }) {
           <button type="button" aria-pressed={tab === "settings"} onClick={() => setTab("settings")}>Settings</button>
         </nav>
         {tab === "account" ? <div className="studio site-sidebar-account">
-          <StudioAccountPanel embedded onOpenDraft={openDraft} confirmationFailed={confirmationFailed} onClose={closeSidebar}
+          <StudioAccountPanel embedded onOpenDraft={openDraft} onNewDraft={startNewDraft} confirmationFailed={confirmationFailed} onClose={closeSidebar}
             onSignedIn={handleSignedIn} onSignedOut={handleSignedOut} />
         </div> : tab === "links" ? <DeployedLinksPanel onOpenDraft={openDraft} onOpenAccount={() => setTab("account")} onClose={closeSidebar} />
           : <section className="site-settings" aria-label="Website settings">

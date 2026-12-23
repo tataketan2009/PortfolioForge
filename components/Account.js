@@ -96,7 +96,10 @@ export default function Account() {
         <button className="studio-button secondary" onClick={signOut} disabled={busy}>Sign out</button></div>
         <div className="studio-panel"><h2>Saved drafts</h2>
           {drafts.length ? <ul>{drafts.map(d => <li key={d.id}><Link href={"/studio?draft=" + d.id}>{d.title}</Link> · {new Date(d.updated_at).toLocaleDateString()}</li>)}</ul> : <p>No saved drafts yet.</p>}
-          <Link className="studio-button" href="/studio">Open Studio</Link>
+          <div className="studio-actions">
+            <Link className="studio-button" href="/studio">+ New draft</Link>
+            <Link className="studio-button secondary" href="/studio">Open Studio</Link>
+          </div>
         </div></>
       : <form className="studio-panel" onSubmit={submit}><h2>{mode === "signup" ? "Create an account" : "Sign in"}</h2>
         <label className="studio-field"><span>Email</span><input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>

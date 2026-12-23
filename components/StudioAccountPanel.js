@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getStudioAccount, studioAuthenticate, studioSignOut, studioResend } from "../app/studio/account-actions";
 
-export default function StudioAccountPanel({ onOpenDraft, onClose, onSignedIn, onSignedOut, onAccountChange, confirmationFailed, embedded = false }) {
+export default function StudioAccountPanel({ onOpenDraft, onNewDraft, onClose, onSignedIn, onSignedOut, onAccountChange, confirmationFailed, embedded = false }) {
   const [account, setAccount] = useState(null);
   const [message, setMessage] = useState(confirmationFailed ? "The confirmation link could not be verified. Request a new email or sign in." : "");
   const [busy, setBusy] = useState(false);
@@ -100,6 +100,9 @@ export default function StudioAccountPanel({ onOpenDraft, onClose, onSignedIn, o
             <button type="button" className="studio-button secondary" disabled={busy} onClick={() => signOut("out")}>Sign out</button>
           </span></div>
         <h3>Saved drafts</h3>
+        <div className="studio-actions" style={{ marginTop: "6px", marginBottom: "10px" }}>
+          <button type="button" className="studio-button" disabled={busy} onClick={() => { onNewDraft?.(); onClose?.(); }}>+ New draft</button>
+        </div>
         {account.draftError ? <p>Could not load drafts. <button type="button" onClick={refresh}>Retry</button></p>
           : account.drafts?.length ? <ul className="studio-account-list">{account.drafts.map(d =>
             <li key={d.id}><span>{d.title}</span><button type="button" className="studio-button secondary" disabled={busy} onClick={() => openDraft(d.id)}>Open draft</button></li>)}</ul>
