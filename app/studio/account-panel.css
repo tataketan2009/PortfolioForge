@@ -8,3 +8,14 @@
 .studio-account-actions .studio-button { white-space: nowrap; }
 
 @media print { .studio-account-wrap, .studio-top { display: none; } }
+
+.deployed-links-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.deployed-links-head h3 { margin: 0; }
+.deployed-empty { padding: 14px 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.deployed-links-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.deployed-link-card { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.03); }
+.deployed-link-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.deployed-link-top strong { font: 700 0.86rem/1.3 ui-monospace, monospace; overflow-wrap: anywhere; }
+.deployed-link-meta { margin: 6px 0 10px; font-size: 0.78rem; color: var(--muted); }
+.deployed-link-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.deployed-link-actions .studio-button { padding: 6px 10px; font-size: 0.78rem; }

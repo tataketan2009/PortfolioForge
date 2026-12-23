@@ -2,6 +2,7 @@
 import { Suspense, createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import StudioAccountPanel from "./StudioAccountPanel";
+import DeployedLinksPanel from "./DeployedLinksPanel";
 import "../app/studio/studio.css";
 import "../app/studio/account-panel.css";
 
@@ -56,7 +57,8 @@ export default function SiteSidebar({ children }) {
     if (!open && el.open) el.close();
   }, [open, onLoginPage]);
   const openSidebar = useCallback((section = "settings") => {
-    setTab(section === "account" ? "account" : "settings"); setOpen(true);
+    setTab(section === "account" || section === "links" ? section : "settings");
+    setOpen(true);
   }, []);
   const registerDraftOpener = useCallback(fn => {
     draftOpener.current = fn;
@@ -93,12 +95,14 @@ export default function SiteSidebar({ children }) {
           <button type="button" className="site-sidebar-close" aria-label="Close menu" onClick={closeSidebar}>×</button></header>
         <nav className="site-sidebar-tabs" aria-label="Menu sections">
           <button type="button" aria-pressed={tab === "account"} onClick={() => setTab("account")}>Account</button>
+          <button type="button" aria-pressed={tab === "links"} onClick={() => setTab("links")}>Live links</button>
           <button type="button" aria-pressed={tab === "settings"} onClick={() => setTab("settings")}>Settings</button>
         </nav>
         {tab === "account" ? <div className="studio site-sidebar-account">
           <StudioAccountPanel embedded onOpenDraft={openDraft} confirmationFailed={confirmationFailed} onClose={closeSidebar}
             onSignedIn={handleSignedIn} onSignedOut={handleSignedOut} />
-        </div> : <section className="site-settings" aria-label="Website settings">
+        </div> : tab === "links" ? <DeployedLinksPanel onOpenDraft={openDraft} onOpenAccount={() => setTab("account")} onClose={closeSidebar} />
+          : <section className="site-settings" aria-label="Website settings">
           <h3>Appearance</h3><p>Choose the website color theme.</p>
           <div className="site-choice-group" role="group" aria-label="Color theme">
             {themes.map(t => <button type="button" key={t} aria-pressed={theme === t} onClick={() => updatePreferences(t, size)}>{t === "dark" ? "Dark" : "Light"}</button>)}

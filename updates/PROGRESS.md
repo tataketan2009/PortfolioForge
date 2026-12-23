@@ -401,3 +401,10 @@
 - Added `components/PublishPortfolioPanel.js` + `.publish-*` styles in `app/studio/workflow.css`, wired into `components/PortfolioStudio.js` (`saveCurrentDraft` now returns the saved draft ID so publishing auto-saves first when needed).
 - Added `app/api/public-links/renew/route.js` returning `buildRenewalOrderStub` (`501`) ready for live Razorpay/UPI checkout & webhook verification.
 - Verification: `npm test` passed **36/36**.
+
+## 2026-12-23 - Menu "Live links" tab for deployed portfolios
+
+- Added `listMyPublicLinks()` in `lib/supabase/public-links-client.js` to fetch all published/expired/private portfolio links owned by the signed-in user.
+- Added `components/DeployedLinksPanel.js` + `.deployed-*` styles in `app/studio/account-panel.css`, listing every deployed `/p/[slug]` link with status badge (`Live · Xd` / `Expired` / `Private`), expiry date, and **Open ↗**, **Copy**, and **Edit** buttons.
+- Wired the new **Live links** tab directly into the Menu drawer in `components/SiteSidebar.js`.
+- Verification: `npm test` passed **36/36**.
