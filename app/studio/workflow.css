@@ -220,3 +220,16 @@
 .photo-color-control legend { padding: 0; margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; }
 .photo-color-control .control-hint { margin: 10px 0 0; }
 @media (max-width: 480px) { .animation-fields { grid-template-columns: 1fr; } }
+
+.publish-panel .publish-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.publish-panel h3 { margin: 4px 0 0; font-size: 1.2rem; }
+.publish-badge { padding: 4px 10px; border-radius: 999px; font: 700 0.72rem/1.2 ui-monospace, monospace; letter-spacing: 0.03em; border: 1px solid var(--line); }
+.publish-badge.is-trial, .publish-badge.is-active { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.48); color: #6ee7b7; }
+.publish-badge.is-expired { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); color: #fda4af; }
+.publish-badge.is-unpublished, .publish-badge.is-cancelled { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
+.publish-slug-input { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #141722; }
+.publish-slug-input span { padding: 9px 10px; font: 600 0.82rem/1 ui-monospace, monospace; color: var(--muted); border-right: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); }
+.publish-slug-input input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); padding: 9px 10px; font: 500 0.875rem/1.2 ui-monospace, monospace; }
+.publish-slug-input input:focus { outline: none; }
+.publish-slug-input:focus-within { border-color: #a992ff; box-shadow: 0 0 0 2px rgba(169, 146, 255, 0.25); }
+.publish-notice { color: #6ee7b7; font-size: 0.85rem; margin: 8px 0; }

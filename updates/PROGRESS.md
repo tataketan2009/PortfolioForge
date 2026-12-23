@@ -393,3 +393,11 @@
 - Updated `supabase/migrations/20261222151500_public_portfolio_links.sql` default `expires_at` from `interval '15 days'` to `interval '6 months'`.
 - Updated `DEFAULT_TRIAL_DAYS` in `lib/public-links.mjs` from `15` to `180` (~6 months) and adjusted `tests/public-links.test.mjs`, `README.md`, and `updates/NEXT-PROMPT.md` to match.
 - Verification: `npm test` passed **36/36**.
+
+## 2026-12-23 - Live 6-month expiring public portfolio link (/p/[slug]) & Studio Publish panel
+
+- Added `lib/supabase/public-links-client.js` (browser CRUD: `getPublicLinkForDraft`, `publishDraftLink` preserving active expiry or starting a fresh 6-month window, `unpublishDraftLink`, duplicate-slug handling).
+- Added `components/PublicPortfolioView.js` and server route `app/p/[slug]/page.js` (`force-dynamic`) enforcing 6-month expiry with clean status cards for missing, private/unpublished, expired, and live portfolios. Falls back gracefully if `SUPABASE_SERVICE_ROLE_KEY` is not configured yet.
+- Added `components/PublishPortfolioPanel.js` + `.publish-*` styles in `app/studio/workflow.css`, wired into `components/PortfolioStudio.js` (`saveCurrentDraft` now returns the saved draft ID so publishing auto-saves first when needed).
+- Added `app/api/public-links/renew/route.js` returning `buildRenewalOrderStub` (`501`) ready for live Razorpay/UPI checkout & webhook verification.
+- Verification: `npm test` passed **36/36**.

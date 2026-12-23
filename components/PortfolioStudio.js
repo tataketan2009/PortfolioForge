@@ -7,6 +7,7 @@ import TemplateGallery from "./TemplateGallery";
 import LiveDraftPreview from "./LiveDraftPreview";
 import ResumeResult from "./ResumeResult";
 import AppearanceControls from "./AppearanceControls";
+import PublishPortfolioPanel from "./PublishPortfolioPanel";
 import ImageAnimationControls from "./ImageAnimationControls";
 import { useSiteSidebar } from "./SiteSidebar";
 import { defaultPresentation } from "../lib/presentation.mjs";
@@ -81,7 +82,8 @@ export default function PortfolioStudio({ aiAvailable }) {
       url.searchParams.set("draft", id);
       window.history.replaceState(null, "", url);
       setSaveMessage("Draft saved to your account.");
-    } catch (err) { setError(err.message || "Could not save your draft."); }
+      return id;
+    } catch (err) { setError(err.message || "Could not save your draft."); return ""; }
     finally { setSaving(false); }
   }
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [stage]);
@@ -263,6 +265,9 @@ export default function PortfolioStudio({ aiAvailable }) {
           </div>
           <LiveDraftPreview draft={draft} kind={kind} theme={theme} presentation={presentation} portrait={portrait} showEmail={showEmail} showLinks={showLinks} />
         </div>
+        {kind === "portfolio" && (
+          <PublishPortfolioPanel draftName={draft.basics.full_name} savedId={savedId} onEnsureSaved={saveCurrentDraft} />
+        )}
         <div className="studio-panel">
           <div className="studio-options">
             <label><input type="checkbox" checked={approved} onChange={e => setApproved(e.target.checked)} /> I have reviewed these details for accuracy.</label>
