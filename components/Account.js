@@ -10,6 +10,7 @@ export default function Account() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mode, setMode] = useState("login");
+  const [acceptedLegal, setAcceptedLegal] = useState(false);
   const [drafts, setDrafts] = useState([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -58,10 +59,22 @@ export default function Account() {
     return () => { active = false; };
   }, [client, user?.id]);
   async function submit(event) {
-    event.preventDefault(); setBusy(true); setMessage("");
+    event.preventDefault();
+    if (mode === "signup" && !acceptedLegal) {
+      setMessage("Please agree to the Terms of Service and Privacy Policy before creating an account.");
+      return;
+    }
+    setBusy(true); setMessage("");
     try {
       const result = mode === "signup"
-        ? await client.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/auth/callback" } })
+        ? await client.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: window.location.origin + "/auth/callback",
+              data: { accepted_legal_at: new Date().toISOString() },
+            },
+          })
         : await client.auth.signInWithPassword({ email, password });
       if (result.error) throw result.error;
       setPassword("");
@@ -88,7 +101,13 @@ export default function Account() {
       : <form className="studio-panel" onSubmit={submit}><h2>{mode === "signup" ? "Create an account" : "Sign in"}</h2>
         <label className="studio-field"><span>Email</span><input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
         <label className="studio-field"><span>Password</span><input type="password" required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} /></label>
-        <div className="studio-actions"><button className="studio-button" disabled={busy}>{mode === "signup" ? "Create account" : "Sign in"}</button>
+        {mode === "signup" && (
+          <label className="studio-consent">
+            <input type="checkbox" checked={acceptedLegal} onChange={e => setAcceptedLegal(e.target.checked)} />
+            <span>I agree to the <Link href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</Link> and <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.</span>
+          </label>
+        )}
+        <div className="studio-actions"><button className="studio-button" disabled={busy || (mode === "signup" && !acceptedLegal)}>{mode === "signup" ? "Create account" : "Sign in"}</button>
           <button type="button" className="studio-button secondary" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); }}>{mode === "signup" ? "Back to sign in" : "Create account"}</button></div>
       </form>}
     {message && <p role="status">{message}</p>}

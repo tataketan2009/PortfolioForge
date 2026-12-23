@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { getStudioAccount, studioAuthenticate, studioSignOut, studioResend } from "../app/studio/account-actions";
 
 export default function StudioAccountPanel({ onOpenDraft, onClose, onSignedIn, onSignedOut, onAccountChange, confirmationFailed, embedded = false }) {
@@ -9,6 +10,7 @@ export default function StudioAccountPanel({ onOpenDraft, onClose, onSignedIn, o
   const [checking, setChecking] = useState(true);
   const [ready, setReady] = useState(false);
   const [pendingDraft, setPendingDraft] = useState("");
+  const [acceptedLegal, setAcceptedLegal] = useState(false);
   useEffect(() => { onAccountChange?.(account); }, [account, onAccountChange]);
   useEffect(() => { setReady(true); }, []);
   const mounted = useRef(true);
@@ -37,6 +39,10 @@ export default function StudioAccountPanel({ onOpenDraft, onClose, onSignedIn, o
   async function authenticate(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget, event.nativeEvent.submitter);
+    if (form.get("intent") === "signup" && !acceptedLegal) {
+      setMessage("Please agree to the Terms of Service and Privacy Policy before creating an account.");
+      return;
+    }
     setBusy(true); setMessage("");
     try {
       const result = await studioAuthenticate(form);
@@ -104,9 +110,13 @@ export default function StudioAccountPanel({ onOpenDraft, onClose, onSignedIn, o
       </> : <form onSubmit={authenticate}>
         <label className="studio-field"><span>Email</span><input name="email" type="email" required autoComplete="email" /></label>
         <label className="studio-field"><span>Password</span><input name="password" type="password" required minLength={8} maxLength={256} autoComplete="current-password" /></label>
+        <label className="studio-consent">
+          <input type="checkbox" name="acceptedLegal" checked={acceptedLegal} onChange={e => setAcceptedLegal(e.target.checked)} />
+          <span>I agree to the <Link href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</Link> and <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link> (required to create an account).</span>
+        </label>
         <div className="studio-actions">
           <button className="studio-button" name="intent" value="login" disabled={busy || !ready}>Sign in</button>
-          <button className="studio-button secondary" name="intent" value="signup" disabled={busy || !ready}>Create account</button>
+          <button className="studio-button secondary" name="intent" value="signup" disabled={busy || !ready || !acceptedLegal}>Create account</button>
         </div>
       </form>}
     {account?.configured && !account.user && <details className="studio-resend">

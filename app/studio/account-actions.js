@@ -17,14 +17,25 @@ export async function studioAuthenticate(form) {
   const email = String(form.get("email") || "").trim();
   const password = String(form.get("password") || "");
   const signup = form.get("intent") === "signup";
+  const acceptedLegal = form.get("acceptedLegal") === "on";
   if (!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(email) || password.length < 8 || password.length > 256) {
     return { error: "Enter a valid email and a password of at least 8 characters." };
+  }
+  if (signup && !acceptedLegal) {
+    return { error: "Please agree to the Terms of Service and Privacy Policy before creating an account." };
   }
   const client = await serverSupabase();
   if (!client) return { error: "Supabase is not configured." };
   try {
     const result = signup
-      ? await client.auth.signUp({ email, password, options: { emailRedirectTo: siteOrigin() + "/auth/callback" } })
+      ? await client.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: siteOrigin() + "/auth/callback",
+            data: { accepted_legal_at: new Date().toISOString() },
+          },
+        })
       : await client.auth.signInWithPassword({ email, password });
     if (result.error) {
       if (result.error.status === 429) return { error: "Email rate limit reached. Please try again later." };

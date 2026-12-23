@@ -30,6 +30,25 @@
 .login-card .studio-account-panel > p { color: var(--muted); }
 .login-card .studio-actions { margin-top: 22px; }
 .login-card .studio-button { min-height: 42px; }
+.studio-consent {
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 14px;
+  font-size: .84rem; line-height: 1.5; color: var(--muted); cursor: pointer;
+}
+.studio-consent input[type="checkbox"] {
+  width: 16px; height: 16px; margin-top: 2px; flex: 0 0 16px;
+  accent-color: var(--accent); cursor: pointer;
+}
+.studio-consent a {
+  color: var(--ink); text-decoration: underline; text-underline-offset: 2px;
+}
+.login-legal-links {
+  margin: 24px 0 0; font-size: .85rem; color: var(--muted);
+}
+.login-legal-links a {
+  color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+}
+.login-legal-links a:hover { color: var(--ink); }
+.login-card .studio-button:disabled { opacity: .5; cursor: not-allowed; }
 [data-site-theme="light"] .studio .login-card .studio-account-panel { background: transparent; border: 0; }
 @media (max-width: 860px) {
   .login-shell { grid-template-columns: minmax(0, 1fr); }
