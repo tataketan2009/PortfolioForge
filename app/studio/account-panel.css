@@ -19,3 +19,5 @@
 .deployed-link-meta { margin: 6px 0 10px; font-size: 0.78rem; color: var(--muted); }
 .deployed-link-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .deployed-link-actions .studio-button { padding: 6px 10px; font-size: 0.78rem; }
+.deployed-link-actions .deployed-delete-btn { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+.deployed-link-actions .deployed-delete-btn:hover:not(:disabled) { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.75); }

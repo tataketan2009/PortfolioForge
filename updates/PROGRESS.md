@@ -408,3 +408,10 @@
 - Added `components/DeployedLinksPanel.js` + `.deployed-*` styles in `app/studio/account-panel.css`, listing every deployed `/p/[slug]` link with status badge (`Live · Xd` / `Expired` / `Private`), expiry date, and **Open ↗**, **Copy**, and **Edit** buttons.
 - Wired the new **Live links** tab directly into the Menu drawer in `components/SiteSidebar.js`.
 - Verification: `npm test` passed **36/36**.
+
+## 2026-12-23 - Live link Delete button, SUPABASE_SECRET_KEY fallback, & Carbon Index Ctrl/Cmd+K
+
+- Added `deletePublicLink(linkId)` in `lib/supabase/public-links-client.js`, a red **Delete** button (with `window.confirm` guard so saved Studio drafts stay safe) in `components/DeployedLinksPanel.js`, and danger styling in `app/studio/account-panel.css`.
+- Updated `app/p/[slug]/page.js` to accept both `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_SECRET_KEY` (and `SUPABASE_URL`), and to display real Supabase query errors separately from 404s.
+- Updated the Carbon Index command pill label in `templates/carbon-index/index.js` from `CMD+K` to `Ctrl / Cmd + K` (listener already handled both `metaKey` and `ctrlKey`).
+- Verification: `npm test` passed **36/36**.

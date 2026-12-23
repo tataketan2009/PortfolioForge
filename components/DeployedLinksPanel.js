@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { evaluateLinkStatus, publicPortfolioPath } from "../lib/public-links.mjs";
 import { browserSupabase } from "../lib/supabase/browser";
-import { listMyPublicLinks } from "../lib/supabase/public-links-client";
+import { deletePublicLink, listMyPublicLinks } from "../lib/supabase/public-links-client";
 
 export default function DeployedLinksPanel({ onOpenDraft, onOpenAccount, onClose }) {
   const [loading, setLoading] = useState(true);
@@ -10,6 +10,7 @@ export default function DeployedLinksPanel({ onOpenDraft, onOpenAccount, onClose
   const [links, setLinks] = useState([]);
   const [error, setError] = useState("");
   const [copiedId, setCopiedId] = useState("");
+  const [deletingId, setDeletingId] = useState("");
   const supabaseReady = Boolean(browserSupabase());
 
   async function refresh() {
@@ -40,6 +41,21 @@ export default function DeployedLinksPanel({ onOpenDraft, onOpenAccount, onClose
       setTimeout(() => setCopiedId(""), 1800);
     } catch {
       setError("Copy failed — open the link and copy it from your browser bar.");
+    }
+  }
+
+  async function handleDelete(row) {
+    const path = publicPortfolioPath(row.slug);
+    if (!window.confirm(`Delete live link ${path}? Your saved draft in Studio will stay safe.`)) return;
+    setDeletingId(row.id);
+    setError("");
+    try {
+      await deletePublicLink(row.id);
+      setLinks((current) => current.filter((item) => item.id !== row.id));
+    } catch (err) {
+      setError(err.message || "Could not delete this live link.");
+    } finally {
+      setDeletingId("");
     }
   }
 
@@ -109,6 +125,14 @@ export default function DeployedLinksPanel({ onOpenDraft, onOpenAccount, onClose
                     }}
                   >
                     Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-button secondary deployed-delete-btn"
+                    disabled={deletingId === row.id}
+                    onClick={() => handleDelete(row)}
+                  >
+                    {deletingId === row.id ? "Deleting…" : "Delete"}
                   </button>
                 </div>
               </li>

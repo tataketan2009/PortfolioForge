@@ -30,8 +30,8 @@ function StatusCard({ kicker, title, body, ctaHref = "/studio", ctaLabel = "Open
 }
 
 function adminSupabase() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!url || !serviceKey) return null;
   return createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 }
@@ -93,7 +93,17 @@ export default async function PublicPortfolioPage({ params }) {
     .eq("slug", slug)
     .maybeSingle();
 
-  if (linkErr || !link) {
+  if (linkErr) {
+    return (
+      <StatusCard
+        kicker="Database error"
+        title="Could not check this portfolio link"
+        body={`Supabase returned: ${linkErr.message}. Double-check SUPABASE_SERVICE_ROLE_KEY in .env.local and restart the dev server.`}
+      />
+    );
+  }
+
+  if (!link) {
     return (
       <StatusCard
         kicker="404 · Not found"

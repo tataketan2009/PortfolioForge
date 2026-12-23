@@ -96,7 +96,7 @@ export function PortfolioShell({ data, basePath = "", active = "home", children,
           </LinkComponent>
 
           <button type="button" className="ci-cmd-pill" onClick={() => setCmdOpen(true)}>
-            <kbd>CMD+K</kbd>
+            <kbd>Ctrl / Cmd + K</kbd>
             <span>Jump to systems, record, stack…</span>
           </button>
 
