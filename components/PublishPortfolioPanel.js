@@ -1,7 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { evaluateAtsReadiness } from "../lib/ats-readiness.mjs";
 import {
   evaluateLinkStatus,
+  isValidCustomDomain,
+  normalizeCustomDomain,
   normalizePortfolioSlug,
   publicPortfolioPath,
 } from "../lib/public-links.mjs";
@@ -12,13 +15,15 @@ import {
   unpublishDraftLink,
 } from "../lib/supabase/public-links-client";
 
-export default function PublishPortfolioPanel({ draftName, savedId, onEnsureSaved }) {
+export default function PublishPortfolioPanel({ draft, draftName, savedId, onEnsureSaved }) {
   const [slug, setSlug] = useState(() => normalizePortfolioSlug(draftName || "portfolio"));
   const [linkRow, setLinkRow] = useState(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [jobDescription, setJobDescription] = useState("");
+  const [customDomain, setCustomDomain] = useState("");
   const supabaseReady = Boolean(browserSupabase());
 
   useEffect(() => {
@@ -40,6 +45,14 @@ export default function PublishPortfolioPanel({ draftName, savedId, onEnsureSave
       .catch(() => {});
     return () => { active = false; };
   }, [savedId, supabaseReady]);
+
+  const readiness = useMemo(
+    () => evaluateAtsReadiness(draft || { basics: { full_name: draftName || "" } }, jobDescription),
+    [draft, draftName, jobDescription]
+  );
+
+  const normalizedDomain = normalizeCustomDomain(customDomain);
+  const domainValid = !normalizedDomain || isValidCustomDomain(normalizedDomain);
 
   const statusInfo = linkRow ? evaluateLinkStatus(linkRow) : null;
   const sharePath = linkRow ? publicPortfolioPath(linkRow.slug) : publicPortfolioPath(slug);
@@ -129,6 +142,49 @@ export default function PublishPortfolioPanel({ draftName, savedId, onEnsureSave
         )}
       </div>
 
+      <details className="ats-readiness" open={readiness.score < 85}>
+        <summary className="ats-summary">
+          <span>ATS &amp; publish readiness</span>
+          <span className={`ats-score-pill ${readiness.score >= 85 ? "is-good" : readiness.score >= 60 ? "is-mid" : "is-low"}`}>
+            {readiness.score}/100 · {readiness.label}
+          </span>
+        </summary>
+        <div className="ats-body">
+          <ul className="ats-check-list">
+            {readiness.checks.map((item) => (
+              <li key={item.id} className={item.passed ? "is-pass" : "is-warn"}>
+                <span className="ats-check-mark" aria-hidden="true">{item.passed ? "✓" : "!"}</span>
+                <div>
+                  <strong>{item.label}</strong>
+                  <span className="ats-check-hint">{item.hint}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <label className="studio-field ats-jd-field">
+            <span>Optional: paste a target job description to check keywords</span>
+            <textarea
+              rows={2}
+              value={jobDescription}
+              onChange={(e) => setJobDescription(e.target.value)}
+              placeholder="Paste role requirements (e.g. React, PostgreSQL, Docker, REST APIs)..."
+            />
+          </label>
+          {readiness.keywordMatch && (
+            <div className="ats-keywords">
+              <p className="control-hint">
+                Keyword match: <strong>{readiness.keywordMatch.matchPercent}%</strong> ({readiness.keywordMatch.matched.length}/{readiness.keywordMatch.total})
+              </p>
+              {readiness.keywordMatch.missing.length > 0 && (
+                <p className="ats-missing">
+                  Missing: {readiness.keywordMatch.missing.slice(0, 8).join(", ")}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      </details>
+
       {!supabaseReady ? (
         <p className="studio-note">Connect Supabase in <code>.env.local</code> and apply the <code>public_portfolio_links</code> migration to enable live public links.</p>
       ) : (
@@ -146,6 +202,29 @@ export default function PublishPortfolioPanel({ draftName, savedId, onEnsureSave
                 maxLength={64}
               />
             </div>
+          </label>
+
+          <label className="studio-field custom-domain-field">
+            <span>Custom domain <small>(coming soon)</small></span>
+            <input
+              type="text"
+              value={customDomain}
+              onChange={(e) => setCustomDomain(e.target.value)}
+              placeholder="yourname.com"
+              disabled={busy}
+              maxLength={253}
+            />
+            {!domainValid ? (
+              <span className="ats-domain-error">Enter a valid hostname like <code>yourname.com</code>.</span>
+            ) : normalizedDomain ? (
+              <span className="control-hint">
+                Format looks good. DNS verification and domain attachment for <code>{normalizedDomain}</code> will unlock after launch.
+              </span>
+            ) : (
+              <span className="control-hint">
+                Optional custom domain support is prepped and will connect via DNS verification later.
+              </span>
+            )}
           </label>
 
           {expiryLabel && (

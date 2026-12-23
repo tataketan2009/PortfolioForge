@@ -233,3 +233,37 @@
 .publish-slug-input input:focus { outline: none; }
 .publish-slug-input:focus-within { border-color: #a992ff; box-shadow: 0 0 0 2px rgba(169, 146, 255, 0.25); }
 .publish-notice { color: #6ee7b7; font-size: 0.85rem; margin: 8px 0; }
+
+.ats-readiness { margin: 14px 0 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.02); }
+.ats-summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; cursor: pointer; font-size: 0.875rem; font-weight: 600; list-style: none;
+}
+.ats-summary::-webkit-details-marker { display: none; }
+.ats-score-pill {
+  padding: 3px 9px; border-radius: 999px; font: 700 0.72rem/1.25 ui-monospace, monospace;
+  border: 1px solid var(--line);
+}
+.ats-score-pill.is-good { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+.ats-score-pill.is-mid { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+.ats-score-pill.is-low { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+.ats-body { padding: 0 12px 12px; border-top: 1px solid var(--line); }
+.ats-check-list { list-style: none; padding: 0; margin: 10px 0 12px; display: grid; gap: 6px; }
+.ats-check-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8125rem; line-height: 1.4; }
+.ats-check-list li > div { display: flex; flex-direction: column; gap: 1px; }
+.ats-check-mark {
+  display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: 0 0 18px;
+  border-radius: 999px; font: 700 0.7rem/1 ui-monospace, monospace; margin-top: 1px;
+}
+.ats-check-list li.is-pass .ats-check-mark { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+.ats-check-list li.is-warn .ats-check-mark { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+.ats-check-hint { color: var(--muted); font-size: 0.75rem; }
+.ats-jd-field textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #141722;
+  color: var(--ink); padding: 8px 10px; font: inherit; font-size: 0.8125rem; resize: vertical;
+}
+.ats-keywords { margin-top: 8px; }
+.ats-keywords .control-hint { margin: 0; }
+.ats-missing { margin: 4px 0 0; font-size: 0.78rem; color: #fcd34d; }
+.custom-domain-field small { color: var(--muted); font-weight: 400; }
+.ats-domain-error { display: block; margin-top: 4px; font-size: 0.78rem; color: #fda4af; }

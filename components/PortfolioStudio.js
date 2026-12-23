@@ -266,7 +266,7 @@ export default function PortfolioStudio({ aiAvailable }) {
           <LiveDraftPreview draft={draft} kind={kind} theme={theme} presentation={presentation} portrait={portrait} showEmail={showEmail} showLinks={showLinks} />
         </div>
         {kind === "portfolio" && (
-          <PublishPortfolioPanel draftName={draft.basics.full_name} savedId={savedId} onEnsureSaved={saveCurrentDraft} />
+          <PublishPortfolioPanel draft={draft} draftName={draft.basics.full_name} savedId={savedId} onEnsureSaved={saveCurrentDraft} />
         )}
         <div className="studio-panel">
           <div className="studio-options">
