@@ -9,7 +9,21 @@
 5. Edit the extracted fields while watching the live preview. Use the original-text panel to check the source. Choose whether to show email and profile links.
 6. Confirm the details and open the final preview. Résumés can be printed or saved as PDF using the browser print dialog. Portfolio previews include navigation and project pages.
 
-Without saving, the draft lives in the current tab and is lost on refresh. With Supabase configured, sign in through Account / drafts and select Save private draft in the editor. Open saved drafts from the account page. See [Supabase setup](supabase-setup.md). Public publishing is not implemented yet. Files are processed in memory by the server and are not written to application storage. Local extraction uses common headings and patterns and can miss or misclassify information. Review all fields before use. Optional AI extraction can improve coverage.
+Without saving, the draft lives in the current tab and is lost on refresh. With Supabase configured, sign in through Account / drafts and select Save private draft in the editor. Open saved drafts from the account page. See [Supabase setup](supabase-setup.md). Files are processed in memory by the server and are not written to application storage. Local extraction uses common headings and patterns and can miss or misclassify information. Review all fields before use. Optional AI extraction can improve coverage.
+
+## Publishing a live link
+
+In the portfolio editor, the **Publish your portfolio** panel (below the live preview) turns the current portfolio into a public link at `/p/<slug>`:
+
+- The custom link address defaults to your name and accepts 3–64 lowercase letters, numbers or hyphens. Publishing auto-saves the private draft first if needed.
+- Links stay live for **6 months** from publishing. Republishing an already-live link keeps its existing expiry; publishing an expired or private link starts a fresh 6-month window.
+- While a link is live you can **Copy link**, **Open ↗**, **Update public link** or **Unpublish** it. The **ATS & publish readiness** checklist inside the panel scores your draft (contact details, links, projects, experience, skills) and can match keywords from an optional pasted job description.
+- Public rendering requires `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`) on the server, plus the `public_portfolio_links`, public link views migrations applied in Supabase. Without them, `/p/<slug>` shows a setup/unavailable status card instead of crashing.
+- Visitors to a live link see one of five states: the rendered portfolio (using the saved layout, theme, style, photos and motion), *Private*, *Expired*, *Not found* or a setup/unavailable card. Private and expired links do not render the portfolio.
+
+**Menu → Live links** lists every link you have published (live, expired or private). Each card shows the `/p/<slug>` path, a `Live · Nd` / `Expired` / `Private` badge, its expiry date, and its **view count plus last-viewed date** (e.g. `3 views · Last viewed 24 Dec`). Buttons let you **Open ↗**, **Copy**, **Edit** (opens the linked draft in Studio) or **Delete** (removes the live link and its stats; the saved draft is kept).
+
+The view counter is intentionally lightweight: each request to a live `/p/<slug>` page increments `view_count` and updates `last_viewed_at` through the service-role-only `increment_public_link_view` RPC (`supabase/migrations/20261224004000_public_link_views.sql`). It counts every visit (including refreshes and bots) and is not unique-visitor analytics; private/unpublished and expired links never increment it. If the view migration has not been applied, the page still renders and the Live links list falls back to the base columns without view counts.
 
 ## Optional AI extraction
 
@@ -49,7 +63,7 @@ The design uses original wave graphics, animated portrait reveals, project illus
 
 ## Design library and customization
 
-The gallery includes seven résumé designs and eight portfolio colour themes. For portfolio websites, a structural layout library lets you pick Poster Checkerboard (the default, with condensed poster type, a framed monochrome portrait and alternating checkerboard project rows), Editorial / 001, Split Sidebar, Bento Grid or Editorial Strip. If you do not change the layout or colour theme, the portfolio uses Poster Checkerboard with the Poster Acid palette (near-black, off-white and acid lime); any other colour theme or visual design style you choose overrides the palette. In the editor, Design controls let you choose an accent color, typeface and spacing, show or hide sections, and rename section headings. Résumé sections can be reordered. Portfolio layouts also offer centered and left-portrait hero arrangements. The `/sample` site keeps the original Cobalt Studio Editorial / 001 look.
+The gallery includes résumé templates and eight portfolio colour themes. For portfolio websites, a structural layout library offers **12 layouts**: Poster Checkerboard (the default, with condensed poster type, a framed monochrome portrait and alternating checkerboard project rows), Editorial / 001, Split Sidebar, Bento Grid, Editorial Strip, Obsidian Monolith, Atelier Gallery, Kinetic Blueprint, Imperial Sovereign, Celestial Throne, Research Dossier (with Dossier Alabaster / Graphite / Parchment themes) and Carbon Index (with Carbon Signal / Ledger / Titanium themes). Layouts with their own colour themes also appear as theme cards in the gallery. If you do not change the layout or colour theme, the portfolio uses Poster Checkerboard with the Poster Acid palette (near-black, off-white and acid lime); any other colour theme or visual design style you choose overrides the palette. In the editor, Design controls let you choose an accent color, typeface and spacing, show or hide sections, and rename section headings. Résumé sections can be reordered. Portfolio layouts also offer centered and left-portrait hero arrangements. The `/sample` site keeps the original Cobalt Studio Editorial / 001 look.
 
 Individual entries can be duplicated, reordered or removed. The live preview and final preview use the same design controls. Hidden sections remain editable in the draft. Changes reset on refresh.
 

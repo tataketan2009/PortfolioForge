@@ -21,9 +21,12 @@ An AI-assisted résumé-to-portfolio web app built with **Next.js 16**, **React 
 - **Local-first parsing & optional AI**:
   - Reads text-based PDF (`unpdf`) and DOCX (`mammoth`) files locally with `zod` validation.
   - Optional AI extraction is disabled by default and requires explicit consent and configuration.
-- **Supabase accounts & RLS**:
+- **Supabase accounts, live public links & RLS**:
   - Private draft saving and image uploads backed by Row-Level Security (`supabase/migrations/20261220170152_portfolio_drafts.sql`).
-  - Schema and helpers prepped for upcoming 6-month expiring public links (`/p/[slug]`) and Razorpay/UPI renewal (`supabase/migrations/20261222151500_public_portfolio_links.sql`, `lib/public-links.mjs`).
+  - **Publish your portfolio** from Studio to a live `/p/[slug]` page with a 6-month expiry window, update/unpublish controls, and clean expired/private status pages (`app/p/[slug]/page.js`, `components/PublishPortfolioPanel.js`, `supabase/migrations/20261222151500_public_portfolio_links.sql`).
+  - **Live links** tab in the Menu drawer lists every published, expired or private link with its expiry date, and supports Open, Copy, Edit and Delete (`components/DeployedLinksPanel.js`).
+  - **Lightweight view counter**: each visit to a live `/p/[slug]` page increments `view_count` and updates `last_viewed_at` via a service-role-only RPC (`supabase/migrations/20261224004000_public_link_views.sql`), shown as "N views · Last viewed …" on each Live links card. Private and expired links do not count views.
+  - Server-side rendering of public links uses `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`) and the migrations above; keep these server-only in `.env.local`.
 
 ## Run locally
 
@@ -72,9 +75,13 @@ updates/        Ongoing progress log (PROGRESS.md)
 - [x] Universal scroll-progress, staggered scroll reveals, and click ripples
 - [x] Studio Desktop / Tablet / Mobile preview toggle + mobile polish
 - [x] Direct one-click vector PDF résumé download
-- [x] Supabase migration & helper stubs for expiring public links
-- [ ] Live `/p/[slug]` public publishing route with 6-month expiry enforcement
-- [ ] Razorpay / UPI checkout & webhook renewal flow
+- [x] Live `/p/[slug]` public publishing route with 6-month expiry enforcement
+- [x] Live links menu with Open / Copy / Edit / Delete
+- [x] Lightweight view counter on `/p/[slug]` shown in Menu → Live links
+- [x] ATS & publish readiness checklist and optional job-description keyword match in the Publish panel
+- [x] Terms of Service, Privacy Policy and signup consent
+- [ ] Razorpay / UPI checkout & webhook renewal flow (renewal endpoint currently returns a `501` stub)
+- [ ] Custom domains (validation prepped; DNS verification not connected)
 
 ## Docs & notes
 
