@@ -9,24 +9,150 @@ export default function LoginLanding({ confirmationFailed = false }) {
     router.replace("/studio");
     router.refresh();
   }
-  return <main className="studio login-landing">
-    <div className="login-shell">
-      <section className="login-intro" aria-labelledby="login-title">
-        <p className="login-brand">PortfolioForge<span>.</span></p>
-        <p className="studio-kicker">Student portfolio studio</p>
-        <h1 id="login-title">Welcome to your portfolio studio.</h1>
-        <p className="studio-lede">Sign in or create an account with your email to open the portfolio editor. Your drafts and photos stay private to your account.</p>
-        <p className="login-legal-links">
-          <Link href="/terms">Terms of Service</Link>
-          <span aria-hidden="true"> · </span>
-          <Link href="/privacy">Privacy Policy</Link>
-        </p>
-      </section>
-      <section className="login-card" aria-label="Sign in or create an account">
-        <h2>Sign in or create an account</h2>
-        <p className="login-card-sub">New here? Check the agreement box and select <strong>Create account</strong> below. We will email you a confirmation link.</p>
-        <StudioAccountPanel embedded confirmationFailed={confirmationFailed} onSignedIn={handleSignedIn} />
-      </section>
-    </div>
-  </main>;
+
+  return (
+    <main className="studio landing-page">
+      <div className="landing-shell">
+        <header className="landing-nav">
+          <Link href="/" className="landing-brand">
+            PortfolioForge<span>.</span>
+          </Link>
+          <nav className="landing-nav-links" aria-label="Primary navigation">
+            <Link href="/sample">Sample portfolio</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+            <a href="#get-started" className="landing-nav-cta">Sign in</a>
+          </nav>
+        </header>
+
+        <section className="landing-hero" aria-labelledby="landing-title">
+          <div>
+            <p className="landing-eyebrow">Student &amp; developer portfolio studio</p>
+            <h1 id="landing-title">Your résumé, turned into a real portfolio site and styled PDF.</h1>
+            <p className="landing-lede">
+              Upload a PDF or DOCX résumé, pick from 12 structural layouts and 15 visual styles,
+              check ATS readiness before you publish, and export a clickable vector PDF you keep
+              forever.
+            </p>
+            <div className="landing-hero-actions">
+              <Link href="/sample" className="landing-sample-link">Explore live sample portfolio ↗</Link>
+              <span className="landing-hero-note">Drafts and photos stay private until you publish.</span>
+            </div>
+          </div>
+
+          <section id="get-started" className="landing-auth" aria-label="Sign in or create an account">
+            <h2>Sign in or create an account</h2>
+            <p className="landing-auth-sub">
+              New here? Check the agreement box and select <strong>Create account</strong>. We will
+              email you a confirmation link.
+            </p>
+            <StudioAccountPanel embedded confirmationFailed={confirmationFailed} onSignedIn={handleSignedIn} />
+          </section>
+        </section>
+
+        <section className="landing-specs" aria-label="Key product numbers">
+          <div className="landing-spec">
+            <strong>12</strong>
+            <span>Structural portfolio layouts with exclusive colour themes</span>
+          </div>
+          <div className="landing-spec">
+            <strong>15</strong>
+            <span>Visual styles shared across web preview and PDF export</span>
+          </div>
+          <div className="landing-spec">
+            <strong>6 mo</strong>
+            <span>Hosted public link window under /p/your-name</span>
+          </div>
+          <div className="landing-spec">
+            <strong>Vector</strong>
+            <span>Clickable PDF 1.4 export with working mailto and project URLs</span>
+          </div>
+        </section>
+
+        <section className="landing-section" aria-labelledby="how-title">
+          <h2 id="how-title">From uploaded résumé to live link in three steps.</h2>
+          <p className="landing-section-lede">
+            No blank canvas or hours of CSS tweaking. Your data stays structured so you can switch
+            layouts or regenerate a styled PDF without retyping anything.
+          </p>
+          <ol className="landing-steps">
+            <li>
+              <span className="landing-step-num">01</span>
+              <h3>Upload your PDF or DOCX</h3>
+              <p>
+                Common fields like name, summary, skills, projects, and education are extracted
+                locally into an editable draft you can fix before anyone sees it.
+              </p>
+            </li>
+            <li>
+              <span className="landing-step-num">02</span>
+              <h3>Pick a layout, style, and check ATS</h3>
+              <p>
+                Preview Desktop, Tablet, and Mobile widths live while switching templates. Run the
+                built-in readiness score and paste a job description to spot missing keywords.
+              </p>
+            </li>
+            <li>
+              <span className="landing-step-num">03</span>
+              <h3>Publish your link or export your PDF</h3>
+              <p>
+                Push a 6-month public URL, track total views from Menu → Live links, delete links
+                whenever you want, and download a matching vector PDF to attach to applications.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <section className="landing-section" aria-labelledby="inside-title">
+          <h2 id="inside-title">Built for job seekers who care how their work looks.</h2>
+          <div className="landing-two-col">
+            <div className="landing-col">
+              <h3>Inside the studio</h3>
+              <ul className="landing-list">
+                <li><strong>Multiple saved drafts:</strong> create a fresh draft per role from Account or the Studio toolbar.</li>
+                <li><strong>Live device toggle:</strong> inspect Desktop, Tablet, and 390px Mobile views side by side while editing.</li>
+                <li><strong>Photo controls:</strong> upload a portrait or project image and switch between black &amp; white and full colour.</li>
+                <li><strong>ATS readiness checker:</strong> 7 weighted section checks plus stopword-filtered keyword matching against any job description.</li>
+              </ul>
+            </div>
+            <div className="landing-col">
+              <h3>Publishing &amp; ownership</h3>
+              <ul className="landing-list">
+                <li><strong>Private by default:</strong> drafts and uploaded photos are protected by authentication and row-level security.</li>
+                <li><strong>Live link management:</strong> open, copy, edit, track total views, or delete published links from Menu → Live links.</li>
+                <li><strong>Zero lock-in PDF:</strong> download a real vector PDF with selectable text and clickable links anytime.</li>
+                <li><strong>Clear legal terms:</strong> plain-language Terms of Service and Privacy Policy required before creating an account.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="landing-section" aria-label="Ownership note">
+          <div className="landing-callout">
+            <div>
+              <blockquote>
+                You own your résumé, your projects, and the PDF you export—even if you unpublish your link.
+              </blockquote>
+              <p>
+                Hosted portfolio platforms can shut down or change pricing overnight. Keep your
+                PortfolioForge live link for applications and always walk away with a permanent,
+                clickable vector PDF stored on your own device.
+              </p>
+            </div>
+            <a href="#get-started" className="landing-cta-btn">Create free account</a>
+          </div>
+        </section>
+
+        <footer className="landing-footer">
+          <span>PortfolioForge.</span>
+          <div className="landing-footer-links">
+            <Link href="/sample">Sample portfolio</Link>
+            <Link href="/terms">Terms of Service</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <a href="mailto:tataketan2009@gmail.com">tataketan2009@gmail.com</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+  );
 }

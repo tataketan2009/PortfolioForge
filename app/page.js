@@ -2,9 +2,13 @@ import { redirect } from "next/navigation";
 import { serverSupabase } from "../lib/supabase/server";
 import LoginLanding from "../components/LoginLanding";
 import "./login.css";
+import "./landing.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Sign in — PortfolioForge" };
+export const metadata = {
+  title: "PortfolioForge — Turn your résumé into a real portfolio and styled PDF",
+  description: "Upload a PDF or DOCX résumé, pick from 12 layouts and 15 styles, check ATS readiness, publish a 6-month live link, and export a clickable vector PDF.",
+};
 
 export default async function HomePage({ searchParams }) {
   const params = await searchParams;

@@ -1,0 +1,396 @@
+/* PortfolioForge editorial landing page — zero orbs, zero purple glow, crisp print-inspired rules */
+
+.studio.landing-page {
+  min-height: 100vh;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.landing-shell {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4.5vw, 48px);
+}
+
+/* Header */
+.landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.landing-brand span {
+  color: var(--accent);
+}
+
+.landing-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.9rem;
+}
+
+.landing-nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.landing-nav-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.landing-nav-links a.landing-nav-cta {
+  color: var(--ink);
+  font-weight: 600;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.landing-nav-links a.landing-nav-cta:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+
+/* Hero split — auth right above the fold */
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  padding: clamp(40px, 6vw, 76px) 0 clamp(44px, 6vw, 68px);
+  border-bottom: 2px solid var(--ink);
+}
+
+.landing-eyebrow {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.landing-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, calc(4.8vw * var(--site-text-scale, 1)), 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin: 0 0 20px;
+  color: var(--ink);
+}
+
+.landing-lede {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--muted);
+  max-width: 48ch;
+  margin: 0 0 26px;
+}
+
+.landing-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.landing-sample-link {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.landing-hero-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Auth card on right */
+.landing-auth {
+  background: var(--surface, #161822);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 3vw, 32px);
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+
+.landing-auth h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+}
+
+.landing-auth-sub {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.studio .landing-auth .studio-account-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+[data-site-theme="light"] .studio .landing-auth .studio-account-panel {
+  background: transparent;
+  border: 0;
+}
+
+.landing-auth .studio-actions {
+  margin-top: 18px;
+}
+
+.landing-auth .studio-button {
+  min-height: 42px;
+}
+
+.landing-auth .studio-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Spec strip (open hairlines, no card boxes) */
+.landing-specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-spec strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.landing-spec span {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Sections */
+.landing-section {
+  padding: clamp(44px, 6vw, 72px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  max-width: 26ch;
+}
+
+.landing-section-lede {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 58ch;
+  margin: 0 0 32px;
+}
+
+/* 3-step horizontal list (open columns, top hairline only) */
+.landing-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.landing-steps li {
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+
+.landing-step-num {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.landing-steps h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.landing-steps p {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* 2-column capability breakdown */
+.landing-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.landing-col {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.landing-col h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.landing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.landing-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.landing-list li strong {
+  color: var(--ink);
+}
+
+/* Editorial anti-lock-in strip */
+.landing-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 40px;
+  align-items: center;
+}
+
+.landing-callout blockquote {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 34ch;
+}
+
+.landing-callout p {
+  margin: 12px 0 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+  max-width: 58ch;
+  line-height: 1.6;
+}
+
+.landing-cta-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.landing-cta-btn:hover {
+  opacity: 0.88;
+}
+
+/* Footer */
+.landing-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 28px 0 44px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.landing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.landing-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.landing-footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .landing-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-callout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .landing-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
