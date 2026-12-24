@@ -18,7 +18,9 @@ import { browserSupabase } from "../lib/supabase/browser";
 
 export default function PortfolioStudio({ aiAvailable }) {
   const [stage, setStage] = useState("upload");
+  const [inputMode, setInputMode] = useState("file");
   const [file, setFile] = useState(null);
+  const [pastedText, setPastedText] = useState("");
   const [useAI, setUseAI] = useState(false);
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -140,10 +142,17 @@ export default function PortfolioStudio({ aiAvailable }) {
   }
   async function upload(event) {
     event.preventDefault();
-    if (!file) { setError("Choose a résumé first."); return; }
+    const trimmedText = pastedText.trim();
+    if (inputMode === "text") {
+      if (trimmedText.length < 20) { setError("Paste at least 20 characters of your résumé text."); return; }
+    } else if (!file) {
+      setError("Choose a résumé first."); return;
+    }
     if (useAI && !consent) { setError("Confirm permission to send the text to OpenAI."); return; }
     const form = new FormData();
-    form.set("file", file); form.set("mode", useAI ? "ai" : "manual");
+    if (inputMode === "text") form.set("rawText", trimmedText);
+    else form.set("file", file);
+    form.set("mode", useAI ? "ai" : "manual");
     if (useAI) form.set("consent", "yes");
     const abort = new AbortController(); controller.current = abort;
     setBusy(true); setError("");
@@ -153,6 +162,7 @@ export default function PortfolioStudio({ aiAvailable }) {
       if (!response.ok) throw Error(result.message || "The résumé could not be read.");
       acceptDraft(result.data, result.text, result.flags);
       setFile(null);
+      setPastedText("");
     } catch (err) {
       setError(err.name === "AbortError" ? "Upload cancelled." : err.message || "Upload failed. Try again.");
     } finally { setBusy(false); controller.current = null; }
@@ -226,14 +236,26 @@ export default function PortfolioStudio({ aiAvailable }) {
       {error && <p className="studio-error" role="alert">{error}</p>}
       {stage === "upload" ? <form className="studio-panel" onSubmit={upload}>
         <h2>Start with your résumé</h2>
-        <p>Choose a text-based PDF or DOCX up to 5 MB. Files are processed for this request and are not saved by the studio.</p>
-        <label className="studio-field"><span>Résumé file</span><input type="file" accept=".pdf,.docx" onChange={selectFile} disabled={busy} /></label>
+        <p>Upload a text-based PDF or DOCX up to 5 MB, or paste plain text from Google Docs or Notion. Nothing is saved until you click Save.</p>
+        <div className="site-choice-group" role="tablist" aria-label="Résumé input method" style={{ marginBottom: "16px" }}>
+          <button type="button" role="tab" aria-selected={inputMode === "file"} aria-pressed={inputMode === "file"}
+            disabled={busy} onClick={() => { setInputMode("file"); setError(""); }}>Upload PDF / DOCX</button>
+          <button type="button" role="tab" aria-selected={inputMode === "text"} aria-pressed={inputMode === "text"}
+            disabled={busy} onClick={() => { setInputMode("text"); setError(""); }}>Paste résumé text</button>
+        </div>
+        {inputMode === "file" ? (
+          <label className="studio-field"><span>Résumé file</span><input type="file" accept=".pdf,.docx" onChange={selectFile} disabled={busy} /></label>
+        ) : (
+          <label className="studio-field"><span>Paste your résumé text</span>
+            <textarea rows={9} value={pastedText} onChange={e => { setPastedText(e.target.value); setError(""); }} disabled={busy}
+              placeholder={"Your Name\nRole · City · email@example.com\n\nSummary\n...\n\nSkills\n...\n\nProjects\n...\n\nExperience\n...\n\nEducation\n..."} /></label>
+        )}
         {aiAvailable ? <div className="studio-options">
           <label><input type="checkbox" checked={useAI} onChange={e => { setUseAI(e.target.checked); setConsent(false); }} disabled={busy} /> Extract fields with OpenAI</label>
           {useAI && <label><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} disabled={busy} /> I agree to send the extracted résumé text to OpenAI. API charges may apply.</label>}
         </div> : <p className="studio-note">Common fields are filled locally when possible. You can review and correct them afterward.</p>}
         <div className="studio-actions">
-          <button className="studio-button" disabled={busy || !file}>{busy ? "Reading résumé…" : "Choose a template →"}</button>
+          <button className="studio-button" disabled={busy || (inputMode === "file" ? !file : pastedText.trim().length < 20)}>{busy ? "Reading résumé…" : "Choose a template →"}</button>
           {busy ? <button type="button" className="studio-button secondary" onClick={() => controller.current?.abort()}>Cancel</button>
             : <button type="button" className="studio-button secondary" onClick={loadDemo}>Try fictional example</button>}
         </div>

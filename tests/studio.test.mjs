@@ -80,3 +80,21 @@ test("local AI configuration and rate window", () => {
   assert.equal(limit(), true); assert.equal(limit(), false);
   time = 100; assert.equal(limit(), true);
 });
+test("plain-text paste uploads extract locally and reject short input", async () => {
+  const makeTextReq = (text) => {
+    const form = new FormData();
+    form.set("rawText", text);
+    form.set("mode", "manual");
+    return new Request("http://localhost/api/resume", {
+      method: "POST",
+      headers: { origin: "http://localhost", host: "localhost" },
+      body: form,
+    });
+  };
+  await assert.rejects(() => processUpload(makeTextReq("too short")), /20 characters/);
+  const result = await processUpload(makeTextReq("Aarav Mehta\nFrontend Developer\naarav@example.com\n\nSkills\nReact, Next.js, TypeScript"));
+  assert.equal(result.format, "text");
+  assert.equal(result.mode, "manual");
+  assert.equal(result.data.basics.full_name, "Aarav Mehta");
+  assert.equal(result.data.basics.email, "aarav@example.com");
+});
