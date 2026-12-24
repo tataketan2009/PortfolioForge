@@ -179,6 +179,63 @@ export default function LoginLanding({ confirmationFailed = false }) {
           </div>
         </section>
 
+        <section className="landing-section" aria-labelledby="compare-title">
+          <div data-reveal="mask">
+            <h2 id="compare-title">Plain PDF vs. PortfolioForge.</h2>
+            <p className="landing-section-lede">
+              You shouldn&apos;t have to pick between sending a file or sharing a site. PortfolioForge
+              gives you both from one structured draft.
+            </p>
+          </div>
+          <div className="landing-compare-grid">
+            <div className="landing-compare-card is-plain" data-reveal="left">
+              <p className="landing-compare-label">Plain résumé PDF</p>
+              <h3>Static file, zero context</h3>
+              <ul className="landing-compare-list">
+                <li data-reveal="row" style={{ "--d": "60ms" }}>
+                  <span className="cmp-mark is-minus" aria-hidden="true">–</span>
+                  <span>Re-attached and re-formatted every time you apply</span>
+                </li>
+                <li data-reveal="row" style={{ "--d": "120ms" }}>
+                  <span className="cmp-mark is-minus" aria-hidden="true">–</span>
+                  <span>Plain text bullets with no live project preview</span>
+                </li>
+                <li data-reveal="row" style={{ "--d": "180ms" }}>
+                  <span className="cmp-mark is-minus" aria-hidden="true">–</span>
+                  <span>No way to know if anyone opened your work</span>
+                </li>
+                <li data-reveal="row" style={{ "--d": "240ms" }}>
+                  <span className="cmp-mark is-minus" aria-hidden="true">–</span>
+                  <span>Fixed look—changing layouts means redoing everything</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="landing-compare-card is-forge" data-reveal="right">
+              <p className="landing-compare-label">PortfolioForge</p>
+              <h3>Live link + clickable vector PDF</h3>
+              <ul className="landing-compare-list">
+                <li data-reveal="row" style={{ "--d": "90ms" }}>
+                  <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
+                  <span><strong>Both formats in one click:</strong> a hosted <code>/p/your-name</code> link and a style-matched vector PDF</span>
+                </li>
+                <li data-reveal="row" style={{ "--d": "150ms" }}>
+                  <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
+                  <span><strong>Working links &amp; selectable text:</strong> clickable mailto, GitHub, and live project URLs in the PDF</span>
+                </li>
+                <li data-reveal="row" style={{ "--d": "210ms" }}>
+                  <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
+                  <span><strong>Built-in view counter:</strong> see total views from Menu → Live links</span>
+                </li>
+                <li data-reveal="row" style={{ "--d": "270ms" }}>
+                  <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
+                  <span><strong>Switch anytime:</strong> 12 layouts and 15 styles without retyping a single line</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section className="landing-section" aria-labelledby="gallery-title">
           <div className="landing-gallery-head" data-reveal="mask">
             <div>

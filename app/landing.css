@@ -1053,6 +1053,101 @@
   padding-top: 2px;
 }
 
+/* Plain PDF vs PortfolioForge comparison block */
+.landing-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.landing-compare-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(20px, 3vw, 28px);
+  background: var(--surface, transparent);
+}
+
+.landing-compare-card.is-plain {
+  opacity: 0.92;
+}
+
+.landing-compare-card.is-forge {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 8%, var(--surface, transparent)),
+    var(--surface, transparent) 60%
+  );
+}
+
+.landing-compare-label {
+  margin: 0 0 6px;
+  font: 700 0.72rem/1.2 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.landing-compare-card.is-forge .landing-compare-label {
+  color: var(--accent);
+}
+
+.landing-compare-card h3 {
+  margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.landing-compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.landing-compare-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.landing-compare-list li strong {
+  color: var(--ink);
+}
+
+.landing-compare-list code {
+  font-size: 0.84em;
+  color: var(--ink);
+}
+
+.cmp-mark {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 0.75rem/1 ui-monospace, monospace;
+  margin-top: 2px;
+}
+
+.cmp-mark.is-minus {
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+  color: var(--muted);
+}
+
+.cmp-mark.is-plus {
+  background: rgba(16, 185, 129, 0.18);
+  color: #10b981;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .landing-hero {
@@ -1065,6 +1160,9 @@
   }
   .landing-specs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .landing-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .landing-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
