@@ -870,6 +870,18 @@
   transform: translate3d(0, -1px, 0) scale(0.99);
 }
 
+/* Continuous scroll-driven progress vars & hardware acceleration */
+.landing-page [data-reveal] {
+  will-change: transform, opacity;
+}
+
+.landing-steps::before {
+  transform: scaleX(var(--pf-steps-p, 0));
+}
+.landing-steps.is-in::before {
+  transform: scaleX(1);
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .landing-hero {
@@ -903,32 +915,5 @@
   }
   .landing-gallery-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Accessibility: full reduced-motion safety */
-@media (prefers-reduced-motion: reduce) {
-  .pf-scroll-bar {
-    display: none;
-  }
-  .pf-mount,
-  .pf-mount-0,
-  .pf-mount-1,
-  .pf-mount-2,
-  .pf-mount-3,
-  .pf-mount-4,
-  .pf-mount-card {
-    animation: none !important;
-  }
-  .landing-hero-copy,
-  .landing-auth,
-  [data-reveal],
-  .pf-tilt-card,
-  .landing-spec::after,
-  .landing-steps::before {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    transition: none !important;
   }
 }

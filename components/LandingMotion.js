@@ -4,23 +4,58 @@ import { useEffect, useRef } from "react";
 export function ScrollProgressBar() {
   useEffect(() => {
     let raf = 0;
+
+    const getScrollTop = () =>
+      window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+    const sectionProgress = (el) => {
+      if (!el) return 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // 0 when top enters bottom of viewport, 1 when bottom passes top
+      const total = Math.max(1, vh + r.height * 0.4);
+      return Math.min(1, Math.max(0, (vh - r.top) / total));
+    };
+
     const update = () => {
       raf = 0;
       const doc = document.documentElement;
+      const scrollTop = getScrollTop();
       const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / max));
+      const progress = Math.min(1, Math.max(0, scrollTop / max));
+      const heroP = Math.min(1, Math.max(0, scrollTop / Math.max(380, window.innerHeight * 0.72)));
+
       doc.style.setProperty("--pf-scroll-progress", progress.toFixed(4));
-      doc.style.setProperty("--pf-scroll-y", `${Math.min(900, window.scrollY).toFixed(1)}px`);
-      doc.style.setProperty("--pf-hero-p", Math.min(1, Math.max(0, window.scrollY / 620)).toFixed(4));
+      doc.style.setProperty("--pf-scroll-y", `${scrollTop.toFixed(1)}px`);
+      doc.style.setProperty("--pf-hero-p", heroP.toFixed(4));
+
+      const gallery = document.querySelector(".landing-gallery-grid");
+      const steps = document.querySelector(".landing-steps");
+      const callout = document.querySelector(".landing-callout");
+
+      if (gallery) {
+        doc.style.setProperty("--pf-gallery-p", sectionProgress(gallery).toFixed(4));
+      }
+      if (steps) {
+        doc.style.setProperty("--pf-steps-p", sectionProgress(steps).toFixed(4));
+      }
+      if (callout) {
+        doc.style.setProperty("--pf-callout-p", sectionProgress(callout).toFixed(4));
+      }
     };
+
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
     };
+
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onScroll, { passive: true });
+
     return () => {
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("resize", onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
@@ -34,20 +69,12 @@ export function ScrollRevealObserver() {
     const root = document.querySelector(".landing-page");
     if (!root) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
-      root.querySelectorAll("[data-count-to]").forEach((el) => {
-        el.textContent = el.getAttribute("data-count-to");
-      });
-      return;
-    }
-
     const animateCount = (el) => {
       if (el.dataset.counted === "1") return;
       el.dataset.counted = "1";
       const target = Number(el.getAttribute("data-count-to"));
       if (!Number.isFinite(target)) return;
-      const duration = 900;
+      const duration = 950;
       const start = performance.now();
       const tick = (now) => {
         const t = Math.min(1, (now - start) / duration);
@@ -60,27 +87,45 @@ export function ScrollRevealObserver() {
       window.requestAnimationFrame(tick);
     };
 
+    const reveal = (el) => {
+      if (el.classList.contains("is-in")) return;
+      el.classList.add("is-in");
+      el.querySelectorAll?.("[data-count-to]").forEach(animateCount);
+      if (el.hasAttribute("data-count-to")) animateCount(el);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const el = entry.target;
-          el.classList.add("is-in");
-          el.querySelectorAll?.("[data-count-to]").forEach(animateCount);
-          if (el.hasAttribute("data-count-to")) animateCount(el);
-          observer.unobserve(el);
+          reveal(entry.target);
+          observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -48px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
 
     const targets = root.querySelectorAll("[data-reveal]");
     targets.forEach((el) => observer.observe(el));
-
-    // Also observe counters directly in case they live inside an already-visible section.
     root.querySelectorAll("[data-count-to]").forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    // Safety sweep: ensure anything already in viewport on scroll also reveals
+    const onScrollCheck = () => {
+      const vh = window.innerHeight || 800;
+      targets.forEach((el) => {
+        if (el.classList.contains("is-in")) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.94 && r.bottom > 0) reveal(el);
+      });
+    };
+    window.addEventListener("scroll", onScrollCheck, { passive: true });
+    const timer = window.setTimeout(onScrollCheck, 120);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollCheck);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return null;
@@ -92,12 +137,11 @@ export function TiltPreviewCard({ className = "", style, children }) {
   const handleMove = (e) => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = el.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
-    const rx = (0.5 - y) * 14;
-    const ry = (x - 0.5) * 16;
+    const rx = (0.5 - y) * 16;
+    const ry = (x - 0.5) * 18;
     el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
     el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
     el.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
