@@ -248,6 +248,23 @@
 .ats-score-pill.is-mid { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
 .ats-score-pill.is-low { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
 .ats-body { padding: 0 12px 12px; border-top: 1px solid var(--line); }
+.ats-meter { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 12px 0 10px; }
+.ats-meter-fill { height: 100%; border-radius: 999px; transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ats-meter-fill.is-good { background: #10b981; }
+.ats-meter-fill.is-mid { background: #f59e0b; }
+.ats-meter-fill.is-low { background: #f43f5e; }
+.ats-fixes {
+  margin: 0 0 12px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.32); background: rgba(245, 158, 11, 0.08);
+  font-size: 0.8rem; line-height: 1.45;
+}
+.ats-fixes strong { display: block; margin-bottom: 5px; font-size: 0.78rem; color: var(--ink); }
+.ats-fixes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ats-fixes li { color: var(--muted); }
+.ats-gain {
+  display: inline-block; font: 700 0.72rem/1.2 ui-monospace, monospace;
+  color: #fcd34d; margin-right: 4px;
+}
 .ats-check-list { list-style: none; padding: 0; margin: 10px 0 12px; display: grid; gap: 6px; }
 .ats-check-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8125rem; line-height: 1.4; }
 .ats-check-list li > div { display: flex; flex-direction: column; gap: 1px; }

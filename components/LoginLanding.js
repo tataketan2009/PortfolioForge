@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import StudioAccountPanel from "./StudioAccountPanel";
-import { ScrollProgressBar, ScrollRevealObserver, TiltPreviewCard } from "./LandingMotion";
+import { ScrollProgressBar, ScrollRevealObserver, TiltPreviewCard, LandingAtsDemo } from "./LandingMotion";
 
 const designPreviews = [
   {
@@ -282,6 +282,17 @@ export default function LoginLanding({ confirmationFailed = false }) {
               </p>
             </li>
           </ol>
+        </section>
+
+        <section className="landing-section" aria-labelledby="ats-title">
+          <div data-reveal="mask">
+            <h2 id="ats-title">Catch missing sections before recruiters do.</h2>
+            <p className="landing-section-lede">
+              PortfolioForge scores your draft on 7 weighted checks and matches keywords against any
+              pasted job description—inside the studio, right before you publish.
+            </p>
+          </div>
+          <LandingAtsDemo />
         </section>
 
         <section className="landing-section" aria-labelledby="inside-title">

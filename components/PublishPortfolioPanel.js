@@ -150,13 +150,36 @@ export default function PublishPortfolioPanel({ draft, draftName, savedId, onEns
           </span>
         </summary>
         <div className="ats-body">
+          <div className="ats-meter" aria-hidden="true">
+            <div
+              className={`ats-meter-fill ${readiness.score >= 85 ? "is-good" : readiness.score >= 60 ? "is-mid" : "is-low"}`}
+              style={{ width: `${readiness.score}%` }}
+            />
+          </div>
+          {readiness.score < 100 && (
+            <div className="ats-fixes">
+              <strong>Top fixes to reach 100/100</strong>
+              <ul>
+                {readiness.checks
+                  .filter((c) => c.points < c.maxPoints)
+                  .sort((a, b) => (b.maxPoints - b.points) - (a.maxPoints - a.points))
+                  .slice(0, 3)
+                  .map((item) => (
+                    <li key={item.id}>
+                      <span className="ats-gain">+{item.maxPoints - item.points} pts</span>{" "}
+                      <span>{item.label}: {item.hint}</span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
           <ul className="ats-check-list">
             {readiness.checks.map((item) => (
               <li key={item.id} className={item.passed ? "is-pass" : "is-warn"}>
                 <span className="ats-check-mark" aria-hidden="true">{item.passed ? "✓" : "!"}</span>
                 <div>
                   <strong>{item.label}</strong>
-                  <span className="ats-check-hint">{item.hint}</span>
+                  <span className="ats-check-hint">{item.hint} ({item.points}/{item.maxPoints})</span>
                 </div>
               </li>
             ))}

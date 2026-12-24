@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function ScrollProgressBar() {
   useEffect(() => {
@@ -169,5 +169,92 @@ export function TiltPreviewCard({ className = "", style, children }) {
       <div className="pf-tilt-glare" aria-hidden="true" />
       {children}
     </figure>
+  );
+}
+
+const ATS_DEMO_BASE = 45; // Name+Headline (15) + short summary (8) + contact (10) + 1 project (12)
+const ATS_DEMO_FIXES = [
+  { id: "summary", label: "Expand summary to 60+ chars", hint: "Crisp 1–2 sentence role pitch.", gain: 7 },
+  { id: "links", label: "Add GitHub or LinkedIn URL", hint: "Gives recruiters instant proof.", gain: 10 },
+  { id: "projects", label: "Add 2nd project with live link", hint: "Moves project check from 12 → 20.", gain: 8 },
+  { id: "background", label: "Add experience or education", hint: "Populates timeline section.", gain: 15 },
+  { id: "skills", label: "List 5+ specific skills", hint: "Unlocks full JD keyword matching.", gain: 15 },
+];
+
+export function LandingAtsDemo() {
+  const [checked, setChecked] = useState(() => ({
+    summary: true,
+    links: true,
+    projects: true,
+    background: true,
+    skills: false,
+  }));
+
+  const score = ATS_DEMO_FIXES.reduce(
+    (sum, item) => sum + (checked[item.id] ? item.gain : 0),
+    ATS_DEMO_BASE
+  );
+  const label = score >= 85 ? "Ready to publish" : score >= 60 ? "Almost ready" : "Needs polish";
+  const tone = score >= 85 ? "is-good" : score >= 60 ? "is-mid" : "is-low";
+
+  const toggle = (id) => setChecked((cur) => ({ ...cur, [id]: !cur[id] }));
+  const setPreset = (mode) => {
+    const next = {};
+    for (const item of ATS_DEMO_FIXES) next[item.id] = mode === "after";
+    setChecked(next);
+  };
+
+  return (
+    <div className="landing-ats-card" data-reveal="rise">
+      <div className="landing-ats-top">
+        <div>
+          <p className="landing-ats-kicker">Interactive preview · real publish rubric</p>
+          <h3>See what moves your score from 45 → 100.</h3>
+        </div>
+        <div className="landing-ats-presets" role="group" aria-label="ATS demo presets">
+          <button type="button" onClick={() => setPreset("before")} aria-pressed={score === ATS_DEMO_BASE}>
+            Before ({ATS_DEMO_BASE})
+          </button>
+          <button type="button" onClick={() => setPreset("after")} aria-pressed={score === 100}>
+            After (100)
+          </button>
+        </div>
+      </div>
+
+      <div className="landing-ats-score-row">
+        <div className="landing-ats-compare">
+          <div className="landing-ats-num is-before">
+            <span>Raw draft</span>
+            <strong>{ATS_DEMO_BASE}</strong>
+          </div>
+          <span className="landing-ats-arrow" aria-hidden="true">→</span>
+          <div className={`landing-ats-num ${tone}`}>
+            <span>{label}</span>
+            <strong>{score}</strong>
+          </div>
+        </div>
+        <div className="landing-ats-meter" aria-label={`Readiness score ${score} out of 100`}>
+          <div className={`landing-ats-meter-fill ${tone}`} style={{ width: `${score}%` }} />
+        </div>
+      </div>
+
+      <ul className="landing-ats-checklist">
+        {ATS_DEMO_FIXES.map((item) => {
+          const on = Boolean(checked[item.id]);
+          return (
+            <li key={item.id}>
+              <label className={`landing-ats-item ${on ? "is-checked" : ""}`}>
+                <input type="checkbox" checked={on} onChange={() => toggle(item.id)} />
+                <span className="landing-ats-item-text">
+                  <strong>{item.label}</strong>
+                  <span>{item.hint}</span>
+                </span>
+                <span className="landing-ats-gain">+{item.gain} pts</span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
