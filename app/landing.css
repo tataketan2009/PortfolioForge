@@ -87,19 +87,19 @@
 .landing-hero h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: clamp(2.5rem, calc(4.8vw * var(--site-text-scale, 1)), 4.1rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  margin: 0 0 20px;
+  font-size: clamp(2rem, calc(3.4vw * var(--site-text-scale, 1)), 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 18px;
   color: var(--ink);
 }
 
 .landing-lede {
-  font-size: 1.0625rem;
-  line-height: 1.62;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--muted);
   max-width: 48ch;
-  margin: 0 0 26px;
+  margin: 0 0 22px;
 }
 
 .landing-hero-actions {
