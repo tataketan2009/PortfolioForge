@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import StudioAccountPanel from "./StudioAccountPanel";
-import { ScrollProgressBar, ScrollRevealObserver, TiltPreviewCard, LandingAtsDemo } from "./LandingMotion";
+import { ScrollProgressBar, ScrollRevealObserver, TiltPreviewCard, LandingAtsDemo, ScrollLitQuote } from "./LandingMotion";
 
 const designPreviews = [
   {
@@ -180,8 +180,12 @@ export default function LoginLanding({ confirmationFailed = false }) {
         </section>
 
         <section className="landing-section" aria-labelledby="compare-title">
-          <div data-reveal="mask">
-            <h2 id="compare-title">Plain PDF vs. PortfolioForge.</h2>
+          <div data-reveal="strike">
+            <h2 id="compare-title" className="pf-strike-replace">
+              <span className="pf-strike-old">Plain PDF</span>{" "}
+              <span className="pf-strike-arrow" aria-hidden="true">→</span>{" "}
+              <span className="pf-strike-new">Live link + Vector PDF.</span>
+            </h2>
             <p className="landing-section-lede">
               You shouldn&apos;t have to pick between sending a file or sharing a site. PortfolioForge
               gives you both from one structured draft.
@@ -379,9 +383,7 @@ export default function LoginLanding({ confirmationFailed = false }) {
         <section className="landing-section" aria-label="Ownership note">
           <div className="landing-callout" data-reveal="callout">
             <div>
-              <blockquote>
-                You own your résumé, your projects, and the PDF you export—even if you unpublish your link.
-              </blockquote>
+              <ScrollLitQuote text="You own your résumé, your projects, and the PDF you export—even if you unpublish your link." />
               <p>
                 Hosted portfolio platforms can shut down or change pricing overnight. Keep your
                 PortfolioForge live link for applications and always walk away with a permanent,

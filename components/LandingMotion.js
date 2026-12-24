@@ -258,3 +258,52 @@ export function LandingAtsDemo() {
     </div>
   );
 }
+
+export function ScrollLitQuote({ text }) {
+  const ref = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const words = text.split(" ");
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // Starts lighting as quote enters lower 85% of viewport, completes by upper 35%
+      const start = vh * 0.88;
+      const end = vh * 0.34;
+      const p = Math.min(1, Math.max(0, (start - r.top) / Math.max(1, start - end)));
+      setProgress(p);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <blockquote ref={ref} className="pf-lit-quote">
+      {words.map((word, idx) => {
+        const threshold = idx / Math.max(1, words.length);
+        const lit = progress >= threshold;
+        return (
+          <span key={idx} className={`pf-lit-word ${lit ? "is-lit" : ""}`}>
+            {word}{idx < words.length - 1 ? " " : ""}
+          </span>
+        );
+      })}
+    </blockquote>
+  );
+}

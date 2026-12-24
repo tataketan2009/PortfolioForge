@@ -11,6 +11,13 @@ export default function StudioAccountPanel({ onOpenDraft, onNewDraft, onClose, o
   const [ready, setReady] = useState(false);
   const [pendingDraft, setPendingDraft] = useState("");
   const [acceptedLegal, setAcceptedLegal] = useState(false);
+  const [errorTick, setErrorTick] = useState(0);
+  const [isError, setIsError] = useState(Boolean(confirmationFailed));
+  const showError = (text) => {
+    setMessage(text);
+    setIsError(true);
+    setErrorTick((n) => n + 1);
+  };
   useEffect(() => { onAccountChange?.(account); }, [account, onAccountChange]);
   useEffect(() => { setReady(true); }, []);
   const mounted = useRef(true);
@@ -29,7 +36,7 @@ export default function StudioAccountPanel({ onOpenDraft, onNewDraft, onClose, o
       if (mounted.current) setAccount(result || { configured: true, user: null, drafts: [] });
     } catch {
       // The sign-in / create-account form stays available even if the account check fails.
-      if (mounted.current) setMessage("Could not load your account. You can still sign in or create an account below.");
+      if (mounted.current) showError("Could not load your account. You can still sign in or create an account below.");
     } finally {
       window.clearTimeout(timeoutId);
       if (mounted.current) setChecking(false);
@@ -40,57 +47,63 @@ export default function StudioAccountPanel({ onOpenDraft, onNewDraft, onClose, o
     event.preventDefault();
     const form = new FormData(event.currentTarget, event.nativeEvent.submitter);
     if (form.get("intent") === "signup" && !acceptedLegal) {
-      setMessage("Please agree to the Terms of Service and Privacy Policy before creating an account.");
+      showError("Please agree to the Terms of Service and Privacy Policy before creating an account.");
       return;
     }
-    setBusy(true); setMessage("");
+    setBusy(true); setMessage(""); setIsError(false);
     try {
       const result = await studioAuthenticate(form);
-      if (result.error) setMessage(result.error);
+      if (result.error) showError(result.error);
       else {
+        setIsError(false);
         setMessage(result.confirm ? "Check your email to confirm, then sign in." : "Signed in.");
         await refresh();
         if (!result.confirm) onSignedIn?.();
       }
-    } catch { setMessage("Could not sign in. Please try again."); }
+    } catch { showError("Could not sign in. Please try again."); }
     finally { setBusy(false); }
   }
   async function resend(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    setBusy(true); setMessage("");
+    setBusy(true); setMessage(""); setIsError(false);
     try {
       const result = await studioResend(form);
-      setMessage(result.error || "If the address can receive a confirmation, check your inbox and spam folder.");
-    } catch { setMessage("Could not request a confirmation. Please try again later."); }
+      if (result.error) showError(result.error);
+      else { setIsError(false); setMessage("If the address can receive a confirmation, check your inbox and spam folder."); }
+    } catch { showError("Could not request a confirmation. Please try again later."); }
     finally { setBusy(false); }
   }
   async function signOut(reason = "out") {
-    setBusy(true); setMessage("");
+    setBusy(true); setMessage(""); setIsError(false);
     try {
       const result = await studioSignOut();
-      if (result.error) setMessage(result.error);
+      if (result.error) showError(result.error);
       else {
         setAccount({ configured: true, user: null, drafts: [] });
         setMessage(reason === "switch" ? "Signed out. Enter the new details below, then select Create account." : "Signed out.");
         onSignedOut?.(reason);
       }
-    } catch { setMessage("Could not sign out. Please try again."); }
+    } catch { showError("Could not sign out. Please try again."); }
     finally { setBusy(false); }
   }
   async function openDraft(id) {
-    setBusy(true); setMessage("");
+    setBusy(true); setMessage(""); setIsError(false);
     try {
       const opened = await onOpenDraft(id, Boolean(pendingDraft));
       if (opened) { setPendingDraft(""); onClose(); }
       else setPendingDraft(id);
-    } catch (error) { setMessage(error.message || "Could not open the draft."); }
+    } catch (error) { showError(error.message || "Could not open the draft."); }
     finally { setBusy(false); }
   }
   return <section className="studio-panel studio-account-panel" aria-label="Account and saved drafts">
     {!embedded && <div className="studio-account-heading"><h2>Account / drafts</h2>
       <button type="button" className="studio-button secondary" onClick={onClose}>Close</button></div>}
-    {message && <p role="status">{message}</p>}
+    {message && (
+      <p key={isError ? `err-${errorTick}` : "status"} role={isError ? "alert" : "status"} className={isError ? "studio-account-error" : undefined}>
+        {message}
+      </p>
+    )}
     {account?.configured === false ? <p>Connect Supabase to use your account.</p>
       : account?.error ? <><p>{account.error}</p><button type="button" onClick={refresh} disabled={checking} className="studio-button secondary">Retry</button></>
       : account?.user ? <>
@@ -110,7 +123,7 @@ export default function StudioAccountPanel({ onOpenDraft, onNewDraft, onClose, o
         {pendingDraft && <div className="studio-warning"><p>Opening this draft replaces the current editor contents. Save your current work first if you need it.</p>
           <div className="studio-actions"><button type="button" className="studio-button" disabled={busy} onClick={() => openDraft(pendingDraft)}>Replace editor contents</button>
             <button type="button" className="studio-button secondary" onClick={() => setPendingDraft("")}>Cancel</button></div></div>}
-      </> : <form onSubmit={authenticate}>
+      </> : <form key={isError ? `form-err-${errorTick}` : "form-ok"} className={isError ? "studio-account-form is-shaking" : "studio-account-form"} onSubmit={authenticate}>
         <label className="studio-field"><span>Email</span><input name="email" type="email" required autoComplete="email" /></label>
         <label className="studio-field"><span>Password</span><input name="password" type="password" required minLength={8} maxLength={256} autoComplete="current-password" /></label>
         <label className="studio-consent">

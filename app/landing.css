@@ -1148,6 +1148,82 @@
   color: #10b981;
 }
 
+/* Strike-and-replace heading (comparison block) */
+.pf-strike-replace {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+
+.pf-strike-old {
+  position: relative;
+  color: var(--muted);
+  display: inline-block;
+  transition: color 500ms ease 260ms;
+}
+
+.pf-strike-old::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 54%;
+  height: 3px;
+  background: #f43f5e;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+
+[data-reveal="strike"].is-in .pf-strike-old::after {
+  transform: scaleX(1);
+}
+
+.pf-strike-arrow {
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 420ms ease 420ms, transform 420ms cubic-bezier(0.16, 1, 0.3, 1) 420ms;
+}
+
+[data-reveal="strike"].is-in .pf-strike-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.pf-strike-new {
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms ease 520ms, transform 520ms cubic-bezier(0.16, 1, 0.3, 1) 520ms;
+}
+
+[data-reveal="strike"].is-in .pf-strike-new {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll-lit word-by-word ownership quote */
+.pf-lit-quote {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+}
+
+.pf-lit-word {
+  color: var(--ink);
+  opacity: 0.22;
+  transition: opacity 260ms ease;
+}
+
+.pf-lit-word.is-lit {
+  opacity: 1;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .landing-hero {
