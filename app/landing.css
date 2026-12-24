@@ -370,12 +370,217 @@
   text-underline-offset: 3px;
 }
 
+/* Visual design preview gallery */
+.landing-gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+
+.landing-gallery-head .landing-section-lede {
+  margin-bottom: 0;
+}
+
+.landing-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.landing-design-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface, transparent);
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-mini {
+  background: var(--mini-bg);
+  color: var(--mini-ink);
+  border-bottom: 1px solid var(--mini-line);
+  padding: 14px;
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.landing-mini--kinetic-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.landing-mini--atelier-gallery,
+.landing-mini--research-dossier {
+  background-image: linear-gradient(to right, rgba(35, 31, 27, 0.06) 1px, transparent 1px);
+  background-size: 48px 100%;
+}
+
+.mini-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mini-muted);
+  border-bottom: 1px solid var(--mini-line);
+  padding-bottom: 8px;
+}
+
+.mini-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mini-accent);
+  flex-shrink: 0;
+}
+
+.mini-label {
+  font-family: "Courier New", Courier, monospace;
+}
+
+.mini-pill {
+  margin-left: auto;
+  font-size: 0.62rem;
+  padding: 2px 6px;
+  border: 1px solid var(--mini-line);
+  border-radius: 999px;
+  color: var(--mini-ink);
+  background: var(--mini-surface);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.mini-body {
+  padding-top: 12px;
+}
+
+.mini-headline {
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--mini-ink);
+  margin-bottom: 4px;
+}
+
+.landing-mini--poster-checkerboard .mini-headline {
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.landing-mini--kinetic-blueprint .mini-headline {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.mini-subline {
+  font-size: 0.72rem;
+  color: var(--mini-muted);
+  margin-bottom: 14px;
+}
+
+.mini-blocks {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.7fr;
+  gap: 7px;
+}
+
+.mini-block {
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid var(--mini-line);
+  background: var(--mini-surface);
+}
+
+.landing-mini--poster-checkerboard .mini-block,
+.landing-mini--atelier-gallery .mini-block,
+.landing-mini--research-dossier .mini-block {
+  border-radius: 0;
+}
+
+.mini-block--primary {
+  background: var(--mini-ink);
+  opacity: 0.14;
+}
+
+.mini-block--accent {
+  background: var(--mini-accent);
+  border-color: var(--mini-accent);
+}
+
+.landing-design-meta {
+  padding: 14px 16px 16px;
+}
+
+.landing-design-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.landing-design-meta h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.landing-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.landing-swatches span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.landing-design-theme {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.landing-design-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.landing-gallery-foot {
+  margin: 18px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .landing-hero {
     grid-template-columns: minmax(0, 1fr);
   }
   .landing-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .landing-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .landing-steps {
@@ -391,6 +596,9 @@
 
 @media (max-width: 520px) {
   .landing-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-gallery-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

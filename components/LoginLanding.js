@@ -3,6 +3,111 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import StudioAccountPanel from "./StudioAccountPanel";
 
+const designPreviews = [
+  {
+    id: "poster-checkerboard",
+    name: "Poster Checkerboard",
+    theme: "Poster Acid",
+    tag: "01 / POSTER",
+    typeLabel: "Condensed Sans",
+    font: 'Arial, Helvetica, sans-serif',
+    sampleTitle: "BUILD & SHIP.",
+    sampleRole: "Frontend · Systems · Product",
+    desc: "Condensed poster type and alternating project rows",
+    bg: "#0d0e0d",
+    ink: "#f2f2ec",
+    accent: "#d7ff47",
+    muted: "#9ca398",
+    line: "#262925",
+    surface: "#151715",
+  },
+  {
+    id: "obsidian-monolith",
+    name: "Obsidian Monolith",
+    theme: "Obsidian Gold",
+    tag: "02 / MONOLITH",
+    typeLabel: "Display Serif",
+    font: 'Georgia, "Times New Roman", serif',
+    sampleTitle: "Selected Works",
+    sampleRole: "Design Engineer · 2026",
+    desc: "Luxury dark serif monolith with marquee & frosted cards",
+    bg: "#070709",
+    ink: "#f3f1ec",
+    accent: "#d4af37",
+    muted: "#9c978d",
+    line: "#23201b",
+    surface: "#111013",
+  },
+  {
+    id: "atelier-gallery",
+    name: "Atelier Gallery",
+    theme: "Alabaster Stone",
+    tag: "03 / ATELIER",
+    typeLabel: "Swiss Serif",
+    font: 'Georgia, "Times New Roman", serif',
+    sampleTitle: "Archive Index",
+    sampleRole: "Architecture & Digital Craft",
+    desc: "Swiss architectural stone canvas with hairline grid & dock",
+    bg: "#f3f1ec",
+    ink: "#231f1b",
+    accent: "#8b6f4e",
+    muted: "#6d655b",
+    line: "#d7d0c4",
+    surface: "#eae6de",
+  },
+  {
+    id: "kinetic-blueprint",
+    name: "Kinetic Blueprint",
+    theme: "Carbon Sapphire",
+    tag: "04 / BLUEPRINT",
+    typeLabel: "Tech Mono",
+    font: '"Courier New", Courier, monospace',
+    sampleTitle: "SYS.PORTFOLIO()",
+    sampleRole: "Full-Stack · Cloud · Infra",
+    desc: "Precision micro-grid, CMD+K palette & 3D tilt slabs",
+    bg: "#060a12",
+    ink: "#e6eefc",
+    accent: "#3b82f6",
+    muted: "#7f93b5",
+    line: "#18243a",
+    surface: "#0d1526",
+  },
+  {
+    id: "research-dossier",
+    name: "Research Dossier",
+    theme: "Parchment Vermilion",
+    tag: "05 / DOSSIER",
+    typeLabel: "Editorial Serif",
+    font: 'Georgia, "Times New Roman", serif',
+    sampleTitle: "Case Monograph",
+    sampleRole: "ML Research · Publications",
+    desc: "Swiss hairline monograph, count-up metrics & expandable dossier",
+    bg: "#f4f1ea",
+    ink: "#181716",
+    accent: "#b93822",
+    muted: "#676058",
+    line: "#d5cec2",
+    surface: "#ebe6db",
+  },
+  {
+    id: "carbon-index",
+    name: "Carbon Index",
+    theme: "Titanium Paper",
+    tag: "06 / INDEX",
+    typeLabel: "Clean Sans",
+    font: 'Arial, Helvetica, sans-serif',
+    sampleTitle: "Projects Index",
+    sampleRole: "Software Engineer · Open Source",
+    desc: "Matte carbon bento, CMD+K palette & spotlight borders",
+    bg: "#f4f4f5",
+    ink: "#09090b",
+    accent: "#059669",
+    muted: "#52525b",
+    line: "#d4d4d8",
+    surface: "#ffffff",
+  },
+];
+
 export default function LoginLanding({ confirmationFailed = false }) {
   const router = useRouter();
   function handleSignedIn() {
@@ -67,6 +172,72 @@ export default function LoginLanding({ confirmationFailed = false }) {
             <strong>Vector</strong>
             <span>Clickable PDF 1.4 export with working mailto and project URLs</span>
           </div>
+        </section>
+
+        <section className="landing-section" aria-labelledby="gallery-title">
+          <div className="landing-gallery-head">
+            <div>
+              <h2 id="gallery-title">Preview 6 of 12 real layouts before you sign up.</h2>
+              <p className="landing-section-lede">
+                Every layout ships with its own colour themes and pairs with 15 visual styles
+                shared between web preview and clickable vector PDF export.
+              </p>
+            </div>
+            <Link href="/sample" className="landing-sample-link">Open full sample ↗</Link>
+          </div>
+
+          <div className="landing-gallery-grid">
+            {designPreviews.map((item) => (
+              <figure key={item.id} className="landing-design-card">
+                <div
+                  className={`landing-mini landing-mini--${item.id}`}
+                  style={{
+                    "--mini-bg": item.bg,
+                    "--mini-ink": item.ink,
+                    "--mini-accent": item.accent,
+                    "--mini-muted": item.muted,
+                    "--mini-line": item.line,
+                    "--mini-surface": item.surface,
+                  }}
+                  aria-hidden="true"
+                >
+                  <div className="mini-topbar">
+                    <span className="mini-dot" />
+                    <span className="mini-label">{item.tag}</span>
+                    <span className="mini-pill">{item.typeLabel}</span>
+                  </div>
+                  <div className="mini-body">
+                    <div className="mini-headline" style={{ fontFamily: item.font }}>
+                      {item.sampleTitle}
+                    </div>
+                    <div className="mini-subline">{item.sampleRole}</div>
+                    <div className="mini-blocks">
+                      <span className="mini-block mini-block--primary" />
+                      <span className="mini-block" />
+                      <span className="mini-block mini-block--accent" />
+                    </div>
+                  </div>
+                </div>
+                <figcaption className="landing-design-meta">
+                  <div className="landing-design-row">
+                    <h3>{item.name}</h3>
+                    <span className="landing-swatches" aria-label={`Palette: ${item.theme}`}>
+                      <span style={{ background: item.bg }} />
+                      <span style={{ background: item.ink }} />
+                      <span style={{ background: item.accent }} />
+                    </span>
+                  </div>
+                  <p className="landing-design-theme">{item.theme} · {item.typeLabel}</p>
+                  <p className="landing-design-desc">{item.desc}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <p className="landing-gallery-foot">
+            Plus 6 more layouts (Editorial / 001, Split Sidebar, Bento Grid, Editorial Strip,
+            Imperial Sovereign, and Celestial Throne) and 15 global styles inside the studio.
+          </p>
         </section>
 
         <section className="landing-section" aria-labelledby="how-title">
