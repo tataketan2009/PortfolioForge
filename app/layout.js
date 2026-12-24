@@ -15,6 +15,7 @@ import SiteSidebar from "../components/SiteSidebar";
 import ForgeLoader from "../components/ForgeLoader";
 
 export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://portfolioforge.vercel.app"),
   title: "EDITORIAL / 001 — PortfolioForge",
   description: "A student portfolio generated from structured data.",
 };
