@@ -52,3 +52,15 @@
   border-color: #fb7185;
   color: #be123c;
 }
+[data-site-theme="light"] .deployed-link-card {
+  background: #f8f7fb;
+  border-color: var(--line);
+}
+[data-site-theme="light"] .deployed-link-actions .deployed-delete-btn {
+  border-color: rgba(190, 18, 60, 0.45);
+  color: #be123c;
+}
+[data-site-theme="light"] .deployed-link-actions .deployed-delete-btn:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.1);
+  border-color: #be123c;
+}

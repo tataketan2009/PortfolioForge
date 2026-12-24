@@ -284,3 +284,38 @@
 .ats-missing { margin: 4px 0 0; font-size: 0.78rem; color: #fcd34d; }
 .custom-domain-field small { color: var(--muted); font-weight: 400; }
 .ats-domain-error { display: block; margin-top: 4px; font-size: 0.78rem; color: #fda4af; }
+
+/* Light-mode contrast overrides for studio cards, Publish, and ATS panels */
+[data-site-theme="light"] .studio .style-card { background: #fff; color: var(--ink); }
+[data-site-theme="light"] .publish-slug-input { background: #fff; border-color: var(--line); }
+[data-site-theme="light"] .publish-slug-input span { background: #f2f1f6; color: var(--muted); }
+[data-site-theme="light"] .publish-slug-input input { color: var(--ink); }
+[data-site-theme="light"] .publish-slug-input:focus-within { border-color: #6549b4; box-shadow: 0 0 0 2px rgba(101, 73, 180, 0.2); }
+[data-site-theme="light"] .ats-readiness { background: #f8f7fb; border-color: var(--line); }
+[data-site-theme="light"] .ats-meter { background: rgba(36, 36, 43, 0.12); }
+[data-site-theme="light"] .ats-jd-field textarea { background: #fff; color: var(--ink); border-color: var(--line); }
+[data-site-theme="light"] .ats-fixes { background: #fffbeb; border-color: #f59e0b; }
+[data-site-theme="light"] .publish-badge.is-trial,
+[data-site-theme="light"] .publish-badge.is-active,
+[data-site-theme="light"] .ats-score-pill.is-good,
+[data-site-theme="light"] .ats-check-list li.is-pass .ats-check-mark {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(5, 150, 105, 0.45);
+  color: #047857;
+}
+[data-site-theme="light"] .publish-notice { color: #047857; }
+[data-site-theme="light"] .ats-score-pill.is-mid,
+[data-site-theme="light"] .ats-check-list li.is-warn .ats-check-mark {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(180, 83, 9, 0.4);
+  color: #b45309;
+}
+[data-site-theme="light"] .ats-gain,
+[data-site-theme="light"] .ats-missing { color: #b45309; }
+[data-site-theme="light"] .publish-badge.is-expired,
+[data-site-theme="light"] .ats-score-pill.is-low {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(190, 18, 60, 0.4);
+  color: #be123c;
+}
+[data-site-theme="light"] .ats-domain-error { color: #be123c; }
