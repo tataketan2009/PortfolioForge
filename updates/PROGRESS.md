@@ -441,3 +441,10 @@
 - **Production launch files (`79abdd2`)**: Added custom branded `app/not-found.js` (404 page), `app/robots.js` (`/robots.txt`), `app/sitemap.js` (`/sitemap.xml`), `app/opengraph-image.js` (`1200×630` social share card), and `metadataBase` in `app/layout.js` using `NEXT_PUBLIC_SITE_URL` with safe fallback. `npm run build` exited cleanly with **code 0** (`19/19` static pages generated).
 - **Light-mode contrast fixes (`cf9f200`)**: Added `[data-site-theme="light"]` overrides in `app/studio/workflow.css` and `app/studio/account-panel.css` fixing dark backgrounds on `.style-card`, `.publish-slug-input`, and `.ats-jd-field textarea`, faint tracks/fills on `.ats-readiness`, `.ats-meter`, and `.deployed-link-card`, and low-contrast pastel badges/errors (switched to `#047857`, `#b45309`, `#be123c`).
 - **Status**: Code-complete for initial launch. Push `main` to GitHub, deploy on Vercel with `.env.local` values + `NEXT_PUBLIC_SITE_URL`, and add live `/auth/callback` & `/auth/confirm` redirect URLs in Supabase.
+
+## 2026-12-25 - Render deployment notes, pitch deck & comparative research paper
+
+- **Live deployment & hosting review**: Confirmed PortfolioForge is live on Render (`https://portfolioforge-b1qz.onrender.com`) and documented Free (`$0/mo`, ₹0/mo, sleeps after idle) vs. Starter (`$7/mo`, ~₹650/mo, always on) compute plans in INR.
+- **Pitch deck (`portfolioforge-pitch-deck.pptx`)**: Added the 13-slide keynote-style project pitch deck (`4,854,551` bytes) covering highlighted features, Artfolio comparison, tech stack, Render roadmap, and references.
+- **Research paper (`Portfolioforge Research Paper.pdf`)**: Added the 6-page comparative research paper (`165,314` bytes) surveying 7 2024–2026 AI résumé/ATS papers alongside PortfolioForge v1 architecture, security/fairness considerations, and v1.1 evaluation roadmap.
+- **Repo hygiene**: Excluded untracked `Microsoft/` (`PowerShell/ModuleAnalysisCache`) and modified `.env.example` from the commit.
