@@ -24,7 +24,7 @@
 }
 
 .landing-brand {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-weight: 700;
   font-size: 1.45rem;
   letter-spacing: -0.045em;
@@ -85,7 +85,7 @@
 }
 
 .landing-hero h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-weight: 700;
   font-size: clamp(2rem, calc(3.4vw * var(--site-text-scale, 1)), 3rem);
   line-height: 1.1;
@@ -133,7 +133,7 @@
 }
 
 .landing-auth h2 {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
   font-weight: 700;
   font-size: 1.35rem;
   letter-spacing: -0.025em;
@@ -185,7 +185,7 @@
 
 .landing-spec strong {
   display: block;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.3rem);
   font-weight: 700;
   line-height: 1.05;
@@ -207,7 +207,7 @@
 }
 
 .landing-section h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 700;
   line-height: 1.15;
@@ -248,7 +248,7 @@
 }
 
 .landing-steps h3 {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   margin: 0 0 8px;
@@ -274,7 +274,7 @@
 }
 
 .landing-col h3 {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0 0 12px;
@@ -308,7 +308,7 @@
 
 .landing-callout blockquote {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
   line-height: 1.32;
   letter-spacing: -0.02em;
@@ -909,7 +909,7 @@
 
 .landing-ats-top h3 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-size: clamp(1.25rem, 2.2vw, 1.65rem);
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -962,7 +962,7 @@
 }
 
 .landing-ats-num strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-size: 2.2rem;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -1094,7 +1094,7 @@
 
 .landing-compare-card h3 {
   margin: 0 0 16px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-size: clamp(1.2rem, 2vw, 1.5rem);
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -1207,7 +1207,7 @@
 /* Scroll-lit word-by-word ownership quote */
 .pf-lit-quote {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
   line-height: 1.32;
   letter-spacing: -0.02em;
