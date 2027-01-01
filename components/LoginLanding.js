@@ -7,20 +7,20 @@ import { ScrollProgressBar, ScrollRevealObserver, TiltPreviewCard, LandingAtsDem
 const designPreviews = [
   {
     id: "poster-checkerboard",
-    name: "Poster Checkerboard",
-    theme: "Poster Acid",
+    name: "Swiss Brutal Poster",
+    theme: "Swiss Brutal",
     tag: "01 / POSTER",
-    typeLabel: "Condensed Sans",
+    typeLabel: "Bold Grotesk",
     font: 'Arial, Helvetica, sans-serif',
     sampleTitle: "BUILD & SHIP.",
-    sampleRole: "Frontend · Systems · Product",
-    desc: "Condensed poster type and alternating project rows",
-    bg: "#0d0e0d",
-    ink: "#f2f2ec",
-    accent: "#d7ff47",
-    muted: "#9ca398",
-    line: "#262925",
-    surface: "#151715",
+    sampleRole: "Archival Paper · Red · Ink",
+    desc: "Hard offset shadows, Bauhaus kinetic grid & scrolling ticker",
+    bg: "#f2ede4",
+    ink: "#0a0a0a",
+    accent: "#e11d2a",
+    muted: "#57534e",
+    line: "#0a0a0a",
+    surface: "#ffffff",
   },
   {
     id: "obsidian-monolith",
@@ -221,19 +221,19 @@ export default function LoginLanding({ confirmationFailed = false }) {
               <ul className="landing-compare-list">
                 <li data-reveal="row" style={{ "--d": "90ms" }}>
                   <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
-                  <span><strong>Both formats in one click:</strong> a hosted <code>/p/your-name</code> link and a style-matched vector PDF</span>
+                  <span>Get a hosted <code>/p/your-name</code> link and a matching vector PDF from one draft</span>
                 </li>
                 <li data-reveal="row" style={{ "--d": "150ms" }}>
                   <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
-                  <span><strong>Working links &amp; selectable text:</strong> clickable mailto, GitHub, and live project URLs in the PDF</span>
+                  <span>Every mailto, GitHub, and project link stays selectable and clickable in the PDF</span>
                 </li>
                 <li data-reveal="row" style={{ "--d": "210ms" }}>
                   <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
-                  <span><strong>Built-in view counter:</strong> see total views from Menu → Live links</span>
+                  <span>Track total opens directly from Menu → Live links</span>
                 </li>
                 <li data-reveal="row" style={{ "--d": "270ms" }}>
                   <span className="cmp-mark is-plus" aria-hidden="true">✓</span>
-                  <span><strong>Switch anytime:</strong> 12 layouts and 15 styles without retyping a single line</span>
+                  <span>Swap across all 12 layouts and 15 styles without retyping a line</span>
                 </li>
               </ul>
             </div>

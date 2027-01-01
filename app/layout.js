@@ -16,8 +16,8 @@ import ForgeLoader from "../components/ForgeLoader";
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://portfolioforge.vercel.app"),
-  title: "EDITORIAL / 001 — PortfolioForge",
-  description: "A student portfolio generated from structured data.",
+  title: "PortfolioForge — Turn your résumé into a live portfolio",
+  description: "Upload a PDF or DOCX résumé, check ATS readiness against any job description, pick from 12 layouts, and publish a live link plus clickable vector PDF.",
 };
 
 export default function RootLayout({ children }) {
