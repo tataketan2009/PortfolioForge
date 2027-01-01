@@ -46,15 +46,55 @@ export default function PublicPortfolioView({ draft, showEmail, showLinks, portr
   const active = page === "ProjectDetail" ? "projects" : page.toLowerCase();
 
   return (
-    <template.PortfolioShell
-      data={data}
-      active={active}
-      LinkComponent={PublicLink}
-      theme={theme}
-      presentation={presentation}
-      portrait={portrait}
-    >
-      <Page data={data} project={project} portrait={portrait} basePath="" LinkComponent={PublicLink} />
-    </template.PortfolioShell>
+    <>
+      <template.PortfolioShell
+        data={data}
+        active={active}
+        LinkComponent={PublicLink}
+        theme={theme}
+        presentation={presentation}
+        portrait={portrait}
+      >
+        <Page data={data} project={project} portrait={portrait} basePath="" LinkComponent={PublicLink} />
+      </template.PortfolioShell>
+      <a
+        href="/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Built with PortfolioForge"
+        style={{
+          position: "fixed",
+          right: "14px",
+          bottom: "14px",
+          zIndex: 9999,
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "7px",
+          padding: "7px 12px",
+          borderRadius: "999px",
+          background: "rgba(9, 9, 11, 0.88)",
+          color: "#ffffff",
+          border: "1px solid rgba(255, 255, 255, 0.16)",
+          backdropFilter: "blur(8px)",
+          fontFamily: "var(--font-body), Arial, sans-serif",
+          fontSize: "12px",
+          fontWeight: 600,
+          letterSpacing: "0.01em",
+          textDecoration: "none",
+          boxShadow: "0 4px 16px rgba(0, 0, 0, 0.25)",
+        }}
+      >
+        <span
+          aria-hidden="true"
+          style={{
+            width: "7px",
+            height: "7px",
+            borderRadius: "999px",
+            background: "#2563eb",
+          }}
+        />
+        Built with PortfolioForge ↗
+      </a>
+    </>
   );
 }
